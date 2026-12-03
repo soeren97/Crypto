@@ -43,6 +43,16 @@ breakdowns, flag-off checks and controls. With the 3 logged fingerprints that is
 deflated Sharpe ratio falls from 92% to **89%** (the luck bar rises from a Sharpe of 0.86 to 0.92). The
 audit score (76) was not recomputed; the method fingerprint is unchanged.
 
+## Follow-up: a selector that picks the strategy
+
+[selector-oracle.md](selector-oracle.md): could one function that decides which of these strategies to run
+do better? With perfect hindsight, yes on paper, but only by knowing the market's direction in advance
+(pick the higher-exposure variant in rising years, the short pool or cash in falling ones). Hindsight over
+five near-identical versions already adds 0.6–2.5 points a year, so much of any such ceiling is noise. A
+real selector, holding last period's winner, makes 11–13% a year (Sharpe 0.87–1.00) long-only and 3–11%
+with the short pools included, well below the current method. Its 4 settings are counted:
+`research.prior_trials` 64 → 68, deflated Sharpe 88.9%.
+
 ## Findings that matter beyond the seven ideas
 
 - **The hour of day matters, partly through the fit.** The unchanged method run on daily candles closing

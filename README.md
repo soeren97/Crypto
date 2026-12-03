@@ -114,6 +114,12 @@ picking a different stop at different hours (with fixed parameters, growth is 16
 but worst drawdown still ranges 12.3–17.1%, and the audit's old clue that late fills help turned out to
 be luck. A future idea is more believable if its gain holds at several hours.
 
+**A selector that picks among these strategies does not help either**
+([selector-oracle.md](research/experiments/selector-oracle.md)). With perfect hindsight it would, but only
+by knowing in advance whether the market will rise (hold more) or fall (short or cash). A real selector
+that holds last period's winner makes 11–13% a year long-only (Sharpe about 0.9–1.0), below the current
+method's 18.2%. Its 4 settings bring `research.prior_trials` to 68 (71 attempts, deflated Sharpe 88.9%).
+
 ### Measured, not built: spot plus short futures (collecting funding)
 
 Holding a coin and shorting the same amount in perpetual futures was simulated on Binance funding-rate

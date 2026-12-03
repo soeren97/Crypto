@@ -20,7 +20,8 @@ switch to a point-in-time coin universe, and what is still open.
   real risk limit. *(Corrected: this said history never tripped the breaker.)*
 - **The result is borderline significant once all attempts are counted:** 43 method variants had been
   tried; the Sharpe ratio cleared the luck threshold with 92% probability (95% wanted). *Update:* after the
-  seven ideas below (23 more variants, 67 attempts) it is 89%.
+  seven ideas below (23 more variants, 67 attempts) it is 89%, and 88.9% after the strategy-selector
+  check (71 attempts).
 - **Seven candidate methods were tested; none was adopted** (see "Trading methods tested" below). The most
   useful by-product: trading at a different hour of the day moves the walk-forward Sharpe between 1.19 and
   1.52, partly because calibration picks a different stop at each hour.
@@ -202,8 +203,13 @@ What came out of it:
 - **Fewer orders is worth its own test.** The breakout variants cut orders by 10–22% as a side effect;
   after Danish tax that matters more than fees suggest. A wider rebalance band would test it directly
   (one more counted attempt).
+- **A strategy selector does not help.** With perfect hindsight, picking the best of these strategies
+  each year would add 8.6 points a year long-only, but only by knowing the market's direction in advance;
+  a real selector (hold last period's winner) makes 11–13% a year, below the current method.
+  See [selector-oracle.md](../research/experiments/selector-oracle.md).
 - **Trial count:** 23 variants (diagnostic and control runs not counted), `research.prior_trials`
-  41 → 64, 67 attempts in total, deflated Sharpe 92% → 89%. The audit score was not recomputed; the method
+  41 → 64, 67 attempts in total, deflated Sharpe 92% → 89%. The selector's 4 settings bring it to 68
+  (71 attempts, 88.9%). The audit score was not recomputed; the method
   fingerprint is unchanged. Code is kept on local branches `experiment/<name>`.
 
 ## Other improvements still open
