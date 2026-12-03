@@ -86,6 +86,34 @@ None had a usable edge: Sharpe ratios between −0.15 and 0.40, t-statistics all
 flip sign between years, and profits that vanish when costs are doubled. Combined with the trend method
 they left its Sharpe ratio unchanged or lower. It was therefore **not** added.
 
+### Tried and rejected: seven more ideas (December 2026)
+
+The candidates listed in the strategy review were each built behind a switch and measured against the
+same baseline (walk-forward Sharpe 1.39) with one shared harness. To be adopted, a variant needed about
++0.05 Sharpe without deeper drawdown, holding up with doubled costs and late fills. **Six did not; tranches is
+a judgement call and was not adopted either.** The code was not merged (it stays on local branches
+`experiment/<name>`); details and figures are in [research/experiments/](research/experiments/README.md).
+
+| Idea | Variants | Best walk-forward Sharpe | Main reason |
+|---|---|---|---|
+| Rebalancing BTC/ETH/cash | 4 | 1.40 | Braked by the same BTC filter, so it is only invested when the trend method already is |
+| Funding rate as a warning | 4 | 1.36 | High funding barely precedes weak returns here, and it was never high in the flat years |
+| Strength relative to BTC | 3 | 1.31 | No better at predicting returns; ETH/BTC rotation and an all-coin basket were worse |
+| Trading-time tranches | 3 | 1.44–1.46 | About the average hour's result with the hour lottery removed; no return edge, 6x the (smaller) orders, live side not built |
+| Donchian breakouts | 2 | 1.41 | Correlates 0.83 with the moving averages; mostly just holds less |
+| 4-hour candles for exits | 4 | 1.38 | Whipsaws; the tail gain reverses with higher costs |
+| Short futures in bear markets | 3 | ≤1.37 | Fills 2022, gives it back in bull-market rebounds; breaks "cannot go below zero" |
+
+Covered calls, grid bots, arbitrage and market making were ruled out without building. The 23 variants
+raise `research.prior_trials` to 64 (67 attempts with the logged ones), and the deflated Sharpe ratio falls
+from 92% to 89%.
+
+The tranche measurement is the most useful result: the same method run on daily candles closing at six
+different hours gives walk-forward Sharpe ratios from 1.19 to 1.52. Much of that comes from calibration
+picking a different stop at different hours (with fixed parameters, growth is 16.3–18.6% at every hour),
+but worst drawdown still ranges 12.3–17.1%, and the audit's old clue that late fills help turned out to
+be luck. A future idea is more believable if its gain holds at several hours.
+
 ### Measured, not built: spot plus short futures (collecting funding)
 
 Holding a coin and shorting the same amount in perpetual futures was simulated on Binance funding-rate
@@ -141,13 +169,19 @@ No trading system can guarantee it never loses money. What this one does guarant
   intraday spike does not make the limits stricter than what was tested.
 - At most `max_weight` per coin and `max_exposure` invested in total.
 
-History never once tripped the circuit breaker, so the audit injects crashes on the days the strategy
-held the most and measures the loss with each protection switched off in turn (see "Crash tests" in the
+The full-history backtest trips the circuit breaker once (May 2020; three times with doubled costs), so
+the audit injects crashes on the days the strategy held the most and measures the loss with each protection switched off in turn (see "Crash tests" in the
 report). Result so far: the trend and market filters sell before the breaker or stop fire, so the
 protections change the loss by under one percentage point (a 39% market-wide slide over six days cost
 about 9.5% with them and 10.0% without). They stay as cheap backup; live, loss limits are also checked
 every poll, which the daily backtest cannot show. A single-day gap of 35% would cost about 23% at the
 strategy's highest historical exposure – no rule acts within a day.
+
+That intraday check makes the live bot differ a little from what is tested. Estimated on 4-hour candles
+with the trader's rule (December 2026; live polls every 30 minutes, so this is an approximation), checking the breaker between daily closes costs about 1.1 points a year over the full
+history (15.2% instead of 16.3%), almost all from one extra trip on 19 October 2023. In exchange, a 35% fall
+spread across one day costs about 13% instead of 22%; a gap that happens all at once is not helped. See
+[research/experiments/intraday-exits.md](research/experiments/intraday-exits.md).
 
 Limits are in [config.json](config.json). A sudden gap can still carry a loss past a limit before the bot
 can sell.
@@ -410,5 +444,6 @@ How live orders are protected (tested only against a simulated exchange in `test
 | `cryptobot/research.py` | Trial log, method fingerprint, design freeze |
 | `cryptobot/tax.py` | After-tax estimate: FIFO ledger in DKK, tax rules, trade-log reader |
 | `research/` | `trials.jsonl` and `freeze.json` – keep these |
+| `research/experiments/` | Write-ups of tested and rejected ideas, and the harness that scored them |
 | `cryptobot/trader.py`, `broker.py`, `alerts.py` | Unattended loop; paper and live execution; alerts |
 | `data/`, `state/`, `reports/` | Price cache, bot state and logs, audit output |

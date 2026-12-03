@@ -1,0 +1,69 @@
+# Experiments, December 2026
+
+Seven trading ideas from the [strategy review](../../docs/strategy-review-2026-12.md), each built and
+measured on its own branch against the same baseline with the same harness ([harness.py](harness.py)).
+**None was adopted.** Six failed the bar; the seventh (tranches) is a judgement call, described below.
+The code stays on local branches `experiment/<name>`, not in `cryptobot/`, so the method fingerprint is
+unchanged. Each write-up lists its variants, which were declared and committed before any result was seen.
+Most runner scripts were not kept (only `short_trend_sim.py`, which reruns from here and reproduces its
+JSON exactly); the JSON files hold the raw harness output.
+
+| Branch | Code |
+|---|---|
+| `experiment/rebalancing-sleeve` | `risk.sleeve` in `Engine.decide`, trader state for the sleeve share |
+| `experiment/funding-warning` | `risk.funding_*`, `funding_dial` in `compute_signals`, funding loader in `data.py` |
+| `experiment/relative-strength-btc` | `risk.rank_by` (`relative_btc`, `eth_btc`) |
+| `experiment/tranches` | `cryptobot/tranches.py` (`shifted_panel`: daily candles closing at any 4-hour mark) |
+| `experiment/donchian-breakout` | `risk.breakout`, `breakout_state` / `breakout_share` |
+| `experiment/intraday-exits` | `risk.intraday_*`, `Engine.intraday_check`, 4-hour loop in `backtest.py`, `data.load_intraday` |
+| `experiment/short-trend` | standalone simulation only (also copied here) |
+
+Baseline (dynamic universe, walk-forward 2020-03-04 to 2026-12-02): 18.2% a year, Sharpe 1.39, worst
+drawdown 12.4%. To count as helpful, a variant needed a walk-forward Sharpe at least about 0.05 higher, no
+more than 2 points of extra drawdown, a gain that survives doubled costs and fills a day late and is not
+carried by one year, and no explosion in orders (after Danish tax every sale is taxed separately).
+
+| Idea | Write-up | Variants | Best walk-forward Sharpe | Why it was not adopted |
+|---|---|---|---|---|
+| Threshold rebalancing BTC/ETH/cash | [rebalancing-sleeve.md](rebalancing-sleeve.md) | 4 | 1.40 | The brake it needs is the trend method's own BTC filter, so the sleeve holds coins on only 3% of the days the trend method is in cash. It adds BTC/ETH on the same signal (daily P&L correlation 0.78): more return for proportionally more risk, 2022/2025/2026 not improved, breaker trips 1 → 5. |
+| Funding rate as a warning signal | [funding-warning.md](funding-warning.md) | 4 | 1.36 | Weak premise: high funding barely precedes weak returns in this data. Funding was never high in 2022, 2025 or 2026, so it cannot help the flat years; it mostly cut 2021. Open interest (free archive from Sep 2020, BTC only) and stablecoin supply (free, but revised rather than point-in-time) could be tested but were not: they measure the same crowding. |
+| Strength relative to Bitcoin | [relative-strength-btc.md](relative-strength-btc.md) | 3 | 1.31 | Ranking against BTC barely reorders coins and has no more predictive power (rank correlation −0.037). The ETH/BTC rotation (1.22) and the equal-risk basket of all eligible coins (1.18) were clearly worse. |
+| Trading-time tranches | [tranches.md](tranches.md) | 3 | 1.46 (K=3), 1.44 (K=6) | Not adopted, a judgement call. It does what it promises: roughly the average hour's result with the "which hour" lottery removed (K=6 drawdown 14.5% against a mean single hour of 14.0%; 00:00 happened to have one of the smallest, 12.4%). It adds no return edge, needs 6x the orders (each 1/6 the size; fees +8%, tax not measured) and the live side is not built. |
+| Donchian breakout as a second voice | [donchian-breakout.md](donchian-breakout.md) | 2 | 1.41 | The breakout share correlates 0.83 with the moving-average share, so it is not a second opinion; it mostly made the method more cautious (2.4–2.7 points less growth). Side effect worth testing on its own: 10–22% fewer orders. |
+| 4-hour candles for exits | [intraday-exits.md](intraday-exits.md) | 4 | 1.38 | No variant improves Sharpe. The best tail gain reverses with doubled costs or late fills, and about 45% of intraday stop-outs were whipsaws (re-bought higher within 30 days). |
+| Short futures in bear markets (simulation only) | [short_trend.md](short_trend.md), [short_trend_sim.py](short_trend_sim.py) | 3 | ≤1.37 combined | The short pool earned about zero with a 44–55% drawdown: it fills 2022 and 2026 but gives it back in the rebounds of 2021, 2023 and 2024. No better than holding the same money as cash, loses at 2x costs, and would give up "cannot go below zero". |
+
+Ruled out without building: covered calls (cap the upside, which is where this method earns), grid bots
+(close cousins of the rejected dip-buying sleeve), arbitrage and market making (not workable at retail
+speed).
+
+**23 variants** were run in total; `research.prior_trials` was raised from 41 to 64. Diagnostic runs are
+not counted: the baseline at the six hours (a measurement of the unchanged method), fixed-parameter
+breakdowns, flag-off checks and controls. With the 3 logged fingerprints that is 67 attempts, and the
+deflated Sharpe ratio falls from 92% to **89%** (the luck bar rises from a Sharpe of 0.86 to 0.92). The
+audit score (76) was not recomputed; the method fingerprint is unchanged.
+
+## Findings that matter beyond the seven ideas
+
+- **The hour of day matters, partly through the fit.** The unchanged method run on daily candles closing
+  at 00, 04, 08, 12, 16 and 20 UTC gives walk-forward Sharpe 1.19 to 1.52 (growth 15.3% to 21.5%). Much
+  of that spread comes from calibration choosing a different stop at different hours: with the same
+  parameters at every hour, full-history growth is 16.3–18.6% (five of six hours within 16.3–16.8%) and
+  Sharpe 1.30–1.42, while worst drawdown still ranges 12.3–17.1%. The current 00:00 is 4th of 6 on
+  walk-forward growth and 2nd best on drawdown. This spread is not the same thing as the noise of a
+  variant-versus-baseline difference at one hour, so it is no hard threshold; but a candidate's gain is
+  more believable if it holds at most hours (`tranches.shifted_panel` on `experiment/tranches`).
+- **The audit's "a day late is better" clue was luck.** Filling a day late adds 1.8 points at 00:00 but
+  changes growth by −1.4 to +1.7 points at the other hours.
+- **The backtest does trip the circuit breaker**, once in the full history (May 2020) at current costs and
+  three times at doubled costs. Earlier text said it never had.
+- **The live trader and the backtest apply the breaker differently.** Live checks it on live prices every
+  poll (30 minutes); the backtest only on daily closes. Estimated on 4-hour closes with the same rule as
+  `trader.py` (live equity, peaks not raised intraday, sell everything on a trip) at the live parameters, the live rule
+  costs about 1.1 points a year over the full history (15.2% / Sharpe 1.25 against 16.3% / 1.32). Almost
+  all of it is one extra trip on 19 October 2023. The same check cuts the loss from a 35% fall spread across one day
+  from about 22% to 13% (a gap within the first 4 hours is not helped). Nothing was changed; whether tested and traded rules should match is a decision still open.
+
+Data downloaded for these experiments (gitignored, in the main checkout's `data/`): `intraday_4h/` (4-hour
+candles for the 79 coins ever in the universe), `funding/` (funding-rate history) and `futures_short/`
+(BTC/ETH futures and mark-price candles).

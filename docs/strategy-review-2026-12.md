@@ -15,10 +15,15 @@ switch to a point-in-time coin universe, and what is still open.
   chosen day by day from what was most traded *then*, including coins that later collapsed or were delisted.
 - **Position sizing now accounts for correlation.** The old sizing ran the portfolio at about half its
   stated volatility budget.
-- **The circuit breaker and trailing stop are backup only.** History never tripped the breaker, and in
-  injected crashes the trend and market filters sell first. A one-day gap is the real risk limit.
-- **The result is borderline significant once all attempts are counted:** 43 method variants have been
-  tried; the Sharpe ratio clears the luck threshold with 92% probability (95% wanted).
+- **The circuit breaker and trailing stop are backup only.** The full-history backtest trips the breaker
+  once (May 2020), and in injected crashes the trend and market filters sell first. A one-day gap is the
+  real risk limit. *(Corrected: this said history never tripped the breaker.)*
+- **The result is borderline significant once all attempts are counted:** 43 method variants had been
+  tried; the Sharpe ratio cleared the luck threshold with 92% probability (95% wanted). *Update:* after the
+  seven ideas below (23 more variants, 67 attempts) it is 89%.
+- **Seven candidate methods were tested; none was adopted** (see "Trading methods tested" below). The most
+  useful by-product: trading at a different hour of the day moves the walk-forward Sharpe between 1.19 and
+  1.52, partly because calibration picks a different stop at each hour.
 - **Ranking coins adds nothing.** On the honest universe, momentum rank does not predict next-week returns.
   The edge comes from *when* to be invested, not *which* coins.
 - **No unseen data is left.** Every past day has been looked at while designing. Only a frozen design and
@@ -72,7 +77,7 @@ Partial exits leave a reduced position that keeps falling. The code was removed 
 
 ### 3. Crash tests (added to the audit)
 
-Because history never tripped the breaker, the audit now injects crashes on the three days the strategy
+Because history barely tested the breaker (one trip, May 2020), the audit now injects crashes on the three days the strategy
 held the most (on the current universe: 27 Jul 2025, 4 Mar 2024, 27 Oct 2020, with 73%, 57% and 56%
 invested) and measures the largest fall in equity over the next 60 days:
 
@@ -148,7 +153,7 @@ Point-in-time universe, walk-forward 2020-03-04 to 2026-12-02:
 |---|---|
 | Growth per year / volatility | 18.2% / 12.5% |
 | Sharpe / t-statistic | 1.40 / 3.64 |
-| Deflated Sharpe (43 attempts) | 92% |
+| Deflated Sharpe (43 attempts; 89% after the 23 variants tested below, 67 attempts) | 92% |
 | Worst drawdown / longest time without a new high | 12.3% / 731 days |
 | Average invested / days with any position | 12.3% / 54% |
 | Resampled year: chance of a loss / 5th percentile | 12.9% / −5.9% |
@@ -162,27 +167,44 @@ Open findings in the audit: the long flat stretch (serious), coin ranking withou
 (serious), significance short of 95% after counting attempts, and no unseen data until the design is
 frozen.
 
-## Trading methods not yet considered
+## Trading methods tested (none adopted)
 
-From the initial review, roughly in order of fit with spot-only, long-only trading. **Each one tested is
-another attempt** and lowers the deflated Sharpe ratio; test only what would be adopted if it worked.
+The list from the initial review, each built behind a switch on its own branch and measured with one
+shared harness against the baseline (walk-forward 18.2%, Sharpe 1.39, worst drawdown 12.4%). Bar for
+adoption: about +0.05 walk-forward Sharpe, no more than 2 points of extra drawdown, holding up with doubled
+costs and fills a day late, not carried by one year, and no explosion in orders. Variants were declared
+before any result was seen. Full write-ups: [research/experiments/](../research/experiments/README.md).
 
-1. **Threshold rebalancing between a few coins and cash** – earns a little in sideways markets, where the
-   trend method sits idle. Needs the Bitcoin trend filter as a brake in long declines.
-2. **Funding rates as a crowding signal** – very high funding tends to precede weak returns; use it to
-   trim exposure. The data was already collected for the funding-trade study; no futures account needed.
-3. **Strength relative to Bitcoin** – rank by return against BTC, or rotate BTC/ETH on the ratio's trend.
-   Now more relevant: the current ranking has no predictive power on the honest universe.
-4. **Several trading-time tranches** – the audit showed results move noticeably with fill timing.
-5. **Breakout entries and exits** (Donchian channels) as another voice in the ensemble.
-6. **Faster candles for exits only** (4-hour or 1-hour).
-7. **Short or futures trend-following for bear markets** – would fill 2022-type years but gives up the
-   "cannot go below zero" guarantee.
-8. Poor fits, noted only to rule them out: covered calls (cap the upside where this method earns), grid
-   bots (close to the rejected dip-buying), arbitrage and market making (not workable at retail speed).
+| # | Idea | Variants | Best walk-forward Sharpe | Verdict |
+|---|---|---|---|---|
+| 1 | Threshold rebalancing BTC/ETH/cash, braked by the BTC filter | 4 | 1.40 | Rejected. The brake is the trend method's own filter, so the sleeve holds coins on only 3% of the days the trend method is in cash; it adds BTC/ETH on the same signal and does not improve 2022, 2025 or 2026. |
+| 2 | Funding rates as a crowding signal (trim only) | 4 | 1.36 | Rejected. High funding barely precedes weak returns in this data, and it was never high in the flat years. Funding data had to be downloaded again (it had not been kept). Open interest (free from Sep 2020, BTC only) and stablecoin supply (free but revised) could be tested; not done, as they measure the same crowding. |
+| 3 | Strength relative to Bitcoin | 3 | 1.31 | Rejected. Ranking against BTC predicts next-week returns no better (−0.037); ETH/BTC rotation 1.22; the suggested equal-risk basket of all eligible coins 1.18. |
+| 4 | Trading-time tranches | 3 | 1.44 (K=6) | Not adopted; a judgement call. Gives about the average hour's result with the "which hour" lottery removed (drawdown 14.5% against 14.0% for the mean hour; 00:00's 12.4% was among the luckiest). No return edge, six times the orders at 1/6 the size (fees +8%, tax not measured), live side not built. |
+| 5 | Donchian breakouts as a second voice | 2 | 1.41 | Rejected. Correlates 0.83 with the moving-average signal; mostly makes the method more cautious. |
+| 6 | 4-hour candles for exits | 4 | 1.38 | Rejected. About 45% of intraday stop-outs are whipsaws; the tail gain reverses with higher costs. |
+| 7 | Short futures trend-following (simulation only) | 3 | ≤1.37 combined | Rejected. Fills 2022 and 2026 but gives it back in 2021, 2023 and 2024; no better than cash; gives up "cannot go below zero". |
+| 8 | Covered calls, grid bots, arbitrage, market making | – | – | Ruled out without building, for the reasons given in the initial review. |
 
-A simpler option the audit itself suggests, given that ranking adds nothing: hold a broader equal-risk
-basket of all eligible coins when the market filter is on.
+What came out of it:
+
+- **The hour of day matters.** The unchanged method on daily candles closing at 00, 04, 08, 12, 16 and 20
+  UTC gives walk-forward Sharpe 1.19–1.52 and growth 15.3–21.5%. Much of that is calibration choosing a
+  different stop at different hours: with fixed parameters, full-history growth is 16.3–18.6% and Sharpe
+  1.30–1.42, but worst drawdown still ranges 12.3–17.1%. 00:00 (current) is 4th of 6 on walk-forward growth
+  and 2nd best on drawdown. The audit's earlier clue that filling a day late helps was luck: at other hours
+  the same delay changes growth by −1.4 to +1.7 points. The spread is not a hard threshold for a
+  same-hour comparison, but a candidate's gain is more believable if it holds at most hours.
+- **The live breaker check differs from the backtest.** Live checks loss limits on live prices every poll.
+  Estimated on 4-hour candles with the trader's rule, that costs about 1.1 points a year over full history, almost all from one
+  extra trip on 19 October 2023, and cuts the loss from a 35% fall spread across one day from about 22% to
+  13%. Not changed; listed under open items.
+- **Fewer orders is worth its own test.** The breakout variants cut orders by 10–22% as a side effect;
+  after Danish tax that matters more than fees suggest. A wider rebalance band would test it directly
+  (one more counted attempt).
+- **Trial count:** 23 variants (diagnostic and control runs not counted), `research.prior_trials`
+  41 → 64, 67 attempts in total, deflated Sharpe 92% → 89%. The audit score was not recomputed; the method
+  fingerprint is unchanged. Code is kept on local branches `experiment/<name>`.
 
 ## Other improvements still open
 
@@ -240,4 +262,7 @@ market impact, which changes the method fingerprint.
 2. **Paper-trade the frozen design** and let the fading-edge check judge it after 30 days or more.
 3. Fix the live-execution items before any real money, starting with balance reconciliation, BNB fees and
    alerts.
-4. Treat new trading methods as experiments with a cost: each one tried is counted.
+4. Treat new trading methods as experiments with a cost: each one tried is counted. The seven listed in
+   the review have now been tried and rejected (see above).
+5. Decide whether the backtest should model the live intraday breaker check, or the trader should check
+   only on daily closes, so that what is tested is what runs.

@@ -1,0 +1,1497 @@
+{
+  "checks": {
+    "coins_in_panel": 186,
+    "coins_with_4h": 80,
+    "complete_coin_days": 153626,
+    "close_mismatch_rate": 0.0,
+    "open_mismatch_rate": 0.0,
+    "coin_days_with_daily_close": 329603,
+    "coin_days_with_any_4h": 153874,
+    "baseline_equals_harness": true
+  },
+  "whipsaw_days": 30,
+  "variants": [
+    {
+      "label": "baseline",
+      "params": {
+        "trend_window": [
+          30,
+          50,
+          100,
+          150,
+          200
+        ],
+        "mom_window": [
+          20,
+          30,
+          60,
+          90,
+          120
+        ],
+        "regime_window": [
+          50,
+          100,
+          150,
+          200
+        ],
+        "top_k": 5,
+        "trail_stop": 0.2
+      },
+      "walk_forward": {
+        "cagr": 0.1816,
+        "volatility": 0.1252,
+        "sharpe": 1.3943,
+        "max_drawdown": 0.1243,
+        "longest_underwater_days": 731.0,
+        "start": "2020-03-04",
+        "end": "2026-12-02",
+        "years": {
+          "2020": 0.23,
+          "2021": 0.558,
+          "2022": -0.0218,
+          "2023": 0.1621,
+          "2024": 0.2569,
+          "2025": 0.0571,
+          "2026": 0.0647
+        },
+        "worst_day": -0.0382,
+        "worst_day_date": "2024-03-19",
+        "worst_week": -0.0573,
+        "worst_week_end": "2020-09-08"
+      },
+      "full": {
+        "cagr": 0.1634,
+        "volatility": 0.1201,
+        "sharpe": 1.3194,
+        "max_drawdown": 0.123,
+        "longest_underwater_days": 452.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1454,
+          "2020": 0.3486,
+          "2021": 0.5177,
+          "2022": -0.0206,
+          "2023": 0.1666,
+          "2024": 0.2569,
+          "2025": 0.0571,
+          "2026": 0.0647
+        },
+        "orders": 2136,
+        "turnover_per_year": 7.55,
+        "fees": 1481.01,
+        "avg_invested": 0.1232,
+        "worst_day": -0.0382,
+        "worst_day_date": "2024-03-19",
+        "worst_week": -0.0593,
+        "worst_week_end": "2020-09-08",
+        "breaker_trips": 1,
+        "exposure_without_4h": 0.0,
+        "rebuys": {
+          "closed_positions": 532,
+          "reentered_within_30d": 324
+        }
+      },
+      "full_2x_costs": {
+        "cagr": 0.1441,
+        "volatility": 0.1192,
+        "sharpe": 1.1884,
+        "max_drawdown": 0.1292,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0088,
+          "2019": 0.1387,
+          "2020": 0.3394,
+          "2021": 0.5011,
+          "2022": -0.0224,
+          "2023": 0.1587,
+          "2024": 0.1492,
+          "2025": 0.0406,
+          "2026": 0.0562
+        },
+        "orders": 2126,
+        "turnover_per_year": 7.52,
+        "fees": 2768.54,
+        "breaker_trips": 3
+      },
+      "full_delay_1d": {
+        "cagr": 0.1817,
+        "volatility": 0.1256,
+        "sharpe": 1.3912,
+        "max_drawdown": 0.1324,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0075,
+          "2019": 0.1833,
+          "2020": 0.4404,
+          "2021": 0.6732,
+          "2022": -0.0538,
+          "2023": 0.1844,
+          "2024": 0.2405,
+          "2025": 0.0402,
+          "2026": 0.0517
+        },
+        "orders": 2781,
+        "turnover_per_year": 7.73,
+        "fees": 1768.47,
+        "breaker_trips": 2
+      },
+      "exits": {
+        "intraday_exit_orders": 0,
+        "by_reason": {},
+        "by_bar": {},
+        "rebought_within_30d": 0,
+        "whipsaws": 0,
+        "median_rebuy_vs_exit": null
+      },
+      "exits_2x_costs": {
+        "intraday_exit_orders": 0
+      },
+      "wf_selected": [
+        "2020-03-04 top_k=8 trail=0.2",
+        "2020-08-31 top_k=8 trail=0.2",
+        "2021-02-27 top_k=5 trail=0.3",
+        "2021-08-26 top_k=5 trail=0.3",
+        "2022-02-22 top_k=5 trail=0.3",
+        "2022-08-21 top_k=5 trail=0.3",
+        "2023-02-17 top_k=5 trail=0.3",
+        "2023-08-16 top_k=5 trail=0.2",
+        "2024-02-12 top_k=5 trail=0.2",
+        "2024-08-10 top_k=5 trail=0.2",
+        "2025-02-06 top_k=5 trail=0.2",
+        "2025-08-05 top_k=5 trail=0.2",
+        "2026-02-01 top_k=5 trail=0.2",
+        "2026-07-31 top_k=5 trail=0.2"
+      ],
+      "seconds": 26.8
+    },
+    {
+      "label": "V1 stop 4h, daily peaks",
+      "params": {
+        "trend_window": [
+          30,
+          50,
+          100,
+          150,
+          200
+        ],
+        "mom_window": [
+          20,
+          30,
+          60,
+          90,
+          120
+        ],
+        "regime_window": [
+          50,
+          100,
+          150,
+          200
+        ],
+        "top_k": 5,
+        "trail_stop": 0.3
+      },
+      "walk_forward": {
+        "cagr": 0.1794,
+        "volatility": 0.1252,
+        "sharpe": 1.3802,
+        "max_drawdown": 0.1195,
+        "longest_underwater_days": 731.0,
+        "start": "2020-03-04",
+        "end": "2026-12-02",
+        "years": {
+          "2020": 0.2152,
+          "2021": 0.5444,
+          "2022": -0.0218,
+          "2023": 0.1953,
+          "2024": 0.2619,
+          "2025": 0.0343,
+          "2026": 0.0626
+        },
+        "worst_day": -0.0367,
+        "worst_day_date": "2025-10-10",
+        "worst_week": -0.0519,
+        "worst_week_end": "2020-09-08"
+      },
+      "full": {
+        "cagr": 0.171,
+        "volatility": 0.1202,
+        "sharpe": 1.3726,
+        "max_drawdown": 0.1195,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1563,
+          "2020": 0.3894,
+          "2021": 0.539,
+          "2022": -0.0218,
+          "2023": 0.1953,
+          "2024": 0.2619,
+          "2025": 0.0343,
+          "2026": 0.0626
+        },
+        "orders": 2066,
+        "turnover_per_year": 7.16,
+        "fees": 1477.69,
+        "avg_invested": 0.1226,
+        "worst_day": -0.0376,
+        "worst_day_date": "2019-06-27",
+        "worst_week": -0.0576,
+        "worst_week_end": "2020-09-08",
+        "breaker_trips": 0,
+        "exposure_without_4h": 0.0,
+        "rebuys": {
+          "closed_positions": 462,
+          "reentered_within_30d": 264
+        }
+      },
+      "full_2x_costs": {
+        "cagr": 0.1467,
+        "volatility": 0.1189,
+        "sharpe": 1.2101,
+        "max_drawdown": 0.1348,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0088,
+          "2019": 0.1504,
+          "2020": 0.3567,
+          "2021": 0.525,
+          "2022": -0.0237,
+          "2023": 0.1755,
+          "2024": 0.1388,
+          "2025": 0.0181,
+          "2026": 0.0544
+        },
+        "orders": 2061,
+        "turnover_per_year": 7.14,
+        "fees": 2705.24,
+        "breaker_trips": 3
+      },
+      "full_delay_1d": {
+        "cagr": 0.1797,
+        "volatility": 0.1243,
+        "sharpe": 1.3913,
+        "max_drawdown": 0.1511,
+        "longest_underwater_days": 732.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0075,
+          "2019": 0.183,
+          "2020": 0.4166,
+          "2021": 0.6567,
+          "2022": -0.0493,
+          "2023": 0.199,
+          "2024": 0.2355,
+          "2025": 0.0438,
+          "2026": 0.0474
+        },
+        "orders": 2694,
+        "turnover_per_year": 7.36,
+        "fees": 1655.98,
+        "breaker_trips": 2
+      },
+      "exits": {
+        "intraday_exit_orders": 41,
+        "intraday_exit_orders_wf_period": 34,
+        "by_reason": {
+          "stop": 41
+        },
+        "by_bar": {
+          "0": 3,
+          "1": 13,
+          "2": 9,
+          "3": 7,
+          "4": 9
+        },
+        "rebought_within_30d": 22,
+        "whipsaws": 18,
+        "median_rebuy_vs_exit": 0.1199,
+        "median_fill_vs_same_day_close": -0.0106,
+        "mean_fill_vs_same_day_close": -0.0091
+      },
+      "exits_2x_costs": {
+        "intraday_exit_orders": 41
+      },
+      "wf_selected": [
+        "2020-03-04 top_k=12 trail=0.2",
+        "2020-08-31 top_k=8 trail=0.0",
+        "2021-02-27 top_k=5 trail=0.3",
+        "2021-08-26 top_k=5 trail=0.3",
+        "2022-02-22 top_k=5 trail=0.3",
+        "2022-08-21 top_k=5 trail=0.3",
+        "2023-02-17 top_k=5 trail=0.3",
+        "2023-08-16 top_k=5 trail=0.3",
+        "2024-02-12 top_k=5 trail=0.3",
+        "2024-08-10 top_k=5 trail=0.3",
+        "2025-02-06 top_k=5 trail=0.3",
+        "2025-08-05 top_k=5 trail=0.3",
+        "2026-02-01 top_k=5 trail=0.3",
+        "2026-07-31 top_k=5 trail=0.3"
+      ],
+      "seconds": 28.6
+    },
+    {
+      "label": "V2 stop 4h, 4h peaks",
+      "params": {
+        "trend_window": [
+          30,
+          50,
+          100,
+          150,
+          200
+        ],
+        "mom_window": [
+          20,
+          30,
+          60,
+          90,
+          120
+        ],
+        "regime_window": [
+          50,
+          100,
+          150,
+          200
+        ],
+        "top_k": 5,
+        "trail_stop": 0.3
+      },
+      "walk_forward": {
+        "cagr": 0.1718,
+        "volatility": 0.124,
+        "sharpe": 1.3399,
+        "max_drawdown": 0.1237,
+        "longest_underwater_days": 455.0,
+        "start": "2020-03-04",
+        "end": "2026-12-02",
+        "years": {
+          "2020": 0.2209,
+          "2021": 0.5361,
+          "2022": -0.0223,
+          "2023": 0.199,
+          "2024": 0.2063,
+          "2025": 0.0333,
+          "2026": 0.0635
+        },
+        "worst_day": -0.0367,
+        "worst_day_date": "2025-10-10",
+        "worst_week": -0.0563,
+        "worst_week_end": "2020-09-08"
+      },
+      "full": {
+        "cagr": 0.1762,
+        "volatility": 0.1201,
+        "sharpe": 1.4105,
+        "max_drawdown": 0.1237,
+        "longest_underwater_days": 455.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1681,
+          "2020": 0.4143,
+          "2021": 0.6239,
+          "2022": -0.0223,
+          "2023": 0.199,
+          "2024": 0.2063,
+          "2025": 0.0333,
+          "2026": 0.0635
+        },
+        "orders": 2097,
+        "turnover_per_year": 7.27,
+        "fees": 1592.36,
+        "avg_invested": 0.1215,
+        "worst_day": -0.0376,
+        "worst_day_date": "2019-06-27",
+        "worst_week": -0.0587,
+        "worst_week_end": "2020-09-08",
+        "breaker_trips": 1,
+        "exposure_without_4h": 0.0,
+        "rebuys": {
+          "closed_positions": 479,
+          "reentered_within_30d": 276
+        }
+      },
+      "full_2x_costs": {
+        "cagr": 0.1714,
+        "volatility": 0.1202,
+        "sharpe": 1.3754,
+        "max_drawdown": 0.134,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0088,
+          "2019": 0.1621,
+          "2020": 0.3794,
+          "2021": 0.6089,
+          "2022": -0.0241,
+          "2023": 0.1761,
+          "2024": 0.2667,
+          "2025": 0.017,
+          "2026": 0.0552
+        },
+        "orders": 2076,
+        "turnover_per_year": 7.14,
+        "fees": 3018.48,
+        "breaker_trips": 3
+      },
+      "full_delay_1d": {
+        "cagr": 0.1919,
+        "volatility": 0.1244,
+        "sharpe": 1.4728,
+        "max_drawdown": 0.1481,
+        "longest_underwater_days": 732.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0075,
+          "2019": 0.1943,
+          "2020": 0.46,
+          "2021": 0.7526,
+          "2022": -0.0485,
+          "2023": 0.1982,
+          "2024": 0.2384,
+          "2025": 0.0347,
+          "2026": 0.0481
+        },
+        "orders": 2734,
+        "turnover_per_year": 7.46,
+        "fees": 1822.29,
+        "breaker_trips": 2
+      },
+      "exits": {
+        "intraday_exit_orders": 50,
+        "intraday_exit_orders_wf_period": 43,
+        "by_reason": {
+          "stop": 50
+        },
+        "by_bar": {
+          "0": 9,
+          "1": 15,
+          "2": 9,
+          "3": 5,
+          "4": 12
+        },
+        "rebought_within_30d": 25,
+        "whipsaws": 20,
+        "median_rebuy_vs_exit": 0.1299,
+        "median_fill_vs_same_day_close": -0.0118,
+        "mean_fill_vs_same_day_close": -0.0047
+      },
+      "exits_2x_costs": {
+        "intraday_exit_orders": 50
+      },
+      "wf_selected": [
+        "2020-03-04 top_k=12 trail=0.3",
+        "2020-08-31 top_k=8 trail=0.3",
+        "2021-02-27 top_k=5 trail=0.3",
+        "2021-08-26 top_k=5 trail=0.3",
+        "2022-02-22 top_k=5 trail=0.3",
+        "2022-08-21 top_k=5 trail=0.3",
+        "2023-02-17 top_k=5 trail=0.3",
+        "2023-08-16 top_k=5 trail=0.3",
+        "2024-02-12 top_k=5 trail=0.3",
+        "2024-08-10 top_k=5 trail=0.3",
+        "2025-02-06 top_k=5 trail=0.3",
+        "2025-08-05 top_k=5 trail=0.3",
+        "2026-02-01 top_k=5 trail=0.3",
+        "2026-07-31 top_k=5 trail=0.3"
+      ],
+      "seconds": 11.1
+    },
+    {
+      "label": "V3 breaker on 4h equity",
+      "params": {
+        "trend_window": [
+          30,
+          50,
+          100,
+          150,
+          200
+        ],
+        "mom_window": [
+          20,
+          30,
+          60,
+          90,
+          120
+        ],
+        "regime_window": [
+          50,
+          100,
+          150,
+          200
+        ],
+        "top_k": 5,
+        "trail_stop": 0.3
+      },
+      "walk_forward": {
+        "cagr": 0.1721,
+        "volatility": 0.1244,
+        "sharpe": 1.3384,
+        "max_drawdown": 0.12,
+        "longest_underwater_days": 756.0,
+        "start": "2020-03-04",
+        "end": "2026-12-02",
+        "years": {
+          "2020": 0.23,
+          "2021": 0.558,
+          "2022": -0.0218,
+          "2023": 0.1176,
+          "2024": 0.2638,
+          "2025": 0.037,
+          "2026": 0.0631
+        },
+        "worst_day": -0.0367,
+        "worst_day_date": "2025-10-10",
+        "worst_week": -0.0573,
+        "worst_week_end": "2020-09-08"
+      },
+      "full": {
+        "cagr": 0.165,
+        "volatility": 0.1194,
+        "sharpe": 1.3373,
+        "max_drawdown": 0.12,
+        "longest_underwater_days": 756.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1554,
+          "2020": 0.3921,
+          "2021": 0.5646,
+          "2022": -0.0218,
+          "2023": 0.1176,
+          "2024": 0.2638,
+          "2025": 0.037,
+          "2026": 0.0631
+        },
+        "orders": 2047,
+        "turnover_per_year": 7.07,
+        "fees": 1432.76,
+        "avg_invested": 0.1217,
+        "worst_day": -0.0383,
+        "worst_day_date": "2020-09-03",
+        "worst_week": -0.0612,
+        "worst_week_end": "2020-09-08",
+        "breaker_trips": 1,
+        "exposure_without_4h": 0.0,
+        "rebuys": {
+          "closed_positions": 456,
+          "reentered_within_30d": 260
+        }
+      },
+      "full_2x_costs": {
+        "cagr": 0.1511,
+        "volatility": 0.1189,
+        "sharpe": 1.2428,
+        "max_drawdown": 0.1351,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0088,
+          "2019": 0.1496,
+          "2020": 0.3745,
+          "2021": 0.5505,
+          "2022": -0.0237,
+          "2023": 0.1763,
+          "2024": 0.1404,
+          "2025": 0.0206,
+          "2026": 0.0547
+        },
+        "orders": 2052,
+        "turnover_per_year": 7.14,
+        "fees": 2774.76,
+        "breaker_trips": 2
+      },
+      "full_delay_1d": {
+        "cagr": 0.1815,
+        "volatility": 0.1247,
+        "sharpe": 1.3992,
+        "max_drawdown": 0.1558,
+        "longest_underwater_days": 733.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0075,
+          "2019": 0.1831,
+          "2020": 0.4278,
+          "2021": 0.6633,
+          "2022": -0.0533,
+          "2023": 0.1979,
+          "2024": 0.2306,
+          "2025": 0.0504,
+          "2026": 0.0518
+        },
+        "orders": 2672,
+        "turnover_per_year": 7.21,
+        "fees": 1634.55,
+        "breaker_trips": 2
+      },
+      "exits": {
+        "intraday_exit_orders": 1,
+        "intraday_exit_orders_wf_period": 1,
+        "by_reason": {
+          "breaker": 1
+        },
+        "by_bar": {
+          "3": 1
+        },
+        "rebought_within_30d": 1,
+        "whipsaws": 1,
+        "median_rebuy_vs_exit": 0.5352,
+        "median_fill_vs_same_day_close": -0.0154,
+        "mean_fill_vs_same_day_close": -0.0154
+      },
+      "exits_2x_costs": {
+        "intraday_exit_orders": 4
+      },
+      "wf_selected": [
+        "2020-03-04 top_k=8 trail=0.2",
+        "2020-08-31 top_k=8 trail=0.2",
+        "2021-02-27 top_k=5 trail=0.3",
+        "2021-08-26 top_k=5 trail=0.3",
+        "2022-02-22 top_k=5 trail=0.3",
+        "2022-08-21 top_k=5 trail=0.3",
+        "2023-02-17 top_k=5 trail=0.3",
+        "2023-08-16 top_k=5 trail=0.3",
+        "2024-02-12 top_k=5 trail=0.3",
+        "2024-08-10 top_k=5 trail=0.3",
+        "2025-02-06 top_k=5 trail=0.3",
+        "2025-08-05 top_k=5 trail=0.3",
+        "2026-02-01 top_k=5 trail=0.3",
+        "2026-07-31 top_k=5 trail=0.3"
+      ],
+      "seconds": 10.8
+    },
+    {
+      "label": "V4 V1 + V3",
+      "params": {
+        "trend_window": [
+          30,
+          50,
+          100,
+          150,
+          200
+        ],
+        "mom_window": [
+          20,
+          30,
+          60,
+          90,
+          120
+        ],
+        "regime_window": [
+          50,
+          100,
+          150,
+          200
+        ],
+        "top_k": 5,
+        "trail_stop": 0.3
+      },
+      "walk_forward": {
+        "cagr": 0.1649,
+        "volatility": 0.1242,
+        "sharpe": 1.2902,
+        "max_drawdown": 0.1205,
+        "longest_underwater_days": 759.0,
+        "start": "2020-03-04",
+        "end": "2026-12-02",
+        "years": {
+          "2020": 0.2152,
+          "2021": 0.5444,
+          "2022": -0.0218,
+          "2023": 0.0998,
+          "2024": 0.262,
+          "2025": 0.0343,
+          "2026": 0.0627
+        },
+        "worst_day": -0.0367,
+        "worst_day_date": "2025-10-10",
+        "worst_week": -0.0519,
+        "worst_week_end": "2020-09-08"
+      },
+      "full": {
+        "cagr": 0.1599,
+        "volatility": 0.1194,
+        "sharpe": 1.3007,
+        "max_drawdown": 0.1205,
+        "longest_underwater_days": 759.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1563,
+          "2020": 0.3894,
+          "2021": 0.539,
+          "2022": -0.0218,
+          "2023": 0.0998,
+          "2024": 0.262,
+          "2025": 0.0343,
+          "2026": 0.0627
+        },
+        "orders": 2059,
+        "turnover_per_year": 7.09,
+        "fees": 1402.5,
+        "avg_invested": 0.121,
+        "worst_day": -0.0376,
+        "worst_day_date": "2019-06-27",
+        "worst_week": -0.0576,
+        "worst_week_end": "2020-09-08",
+        "breaker_trips": 1,
+        "exposure_without_4h": 0.0,
+        "rebuys": {
+          "closed_positions": 463,
+          "reentered_within_30d": 266
+        }
+      },
+      "full_2x_costs": {
+        "cagr": 0.1503,
+        "volatility": 0.1189,
+        "sharpe": 1.2363,
+        "max_drawdown": 0.1348,
+        "longest_underwater_days": 731.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0088,
+          "2019": 0.1504,
+          "2020": 0.3533,
+          "2021": 0.525,
+          "2022": -0.0237,
+          "2023": 0.1755,
+          "2024": 0.1734,
+          "2025": 0.0181,
+          "2026": 0.0543
+        },
+        "orders": 2064,
+        "turnover_per_year": 7.15,
+        "fees": 2730.17,
+        "breaker_trips": 3
+      },
+      "full_delay_1d": {
+        "cagr": 0.1782,
+        "volatility": 0.1245,
+        "sharpe": 1.3787,
+        "max_drawdown": 0.1553,
+        "longest_underwater_days": 733.0,
+        "start": "2018-03-05",
+        "end": "2026-12-02",
+        "years": {
+          "2018": -0.0075,
+          "2019": 0.183,
+          "2020": 0.4166,
+          "2021": 0.6567,
+          "2022": -0.0493,
+          "2023": 0.1931,
+          "2024": 0.2278,
+          "2025": 0.0438,
+          "2026": 0.0474
+        },
+        "orders": 2691,
+        "turnover_per_year": 7.31,
+        "fees": 1636.46,
+        "breaker_trips": 2
+      },
+      "exits": {
+        "intraday_exit_orders": 45,
+        "intraday_exit_orders_wf_period": 38,
+        "by_reason": {
+          "stop": 41,
+          "breaker": 4
+        },
+        "by_bar": {
+          "0": 7,
+          "1": 13,
+          "2": 9,
+          "3": 7,
+          "4": 9
+        },
+        "rebought_within_30d": 25,
+        "whipsaws": 21,
+        "median_rebuy_vs_exit": 0.1701,
+        "median_fill_vs_same_day_close": -0.0106,
+        "mean_fill_vs_same_day_close": -0.0102
+      },
+      "exits_2x_costs": {
+        "intraday_exit_orders": 51
+      },
+      "wf_selected": [
+        "2020-03-04 top_k=12 trail=0.2",
+        "2020-08-31 top_k=8 trail=0.0",
+        "2021-02-27 top_k=5 trail=0.3",
+        "2021-08-26 top_k=5 trail=0.3",
+        "2022-02-22 top_k=5 trail=0.3",
+        "2022-08-21 top_k=5 trail=0.3",
+        "2023-02-17 top_k=5 trail=0.3",
+        "2023-08-16 top_k=5 trail=0.3",
+        "2024-02-12 top_k=5 trail=0.3",
+        "2024-08-10 top_k=5 trail=0.3",
+        "2025-02-06 top_k=5 trail=0.3",
+        "2025-08-05 top_k=5 trail=0.3",
+        "2026-02-01 top_k=5 trail=0.3",
+        "2026-07-31 top_k=5 trail=0.3"
+      ],
+      "seconds": 10.8
+    }
+  ],
+  "crash": {
+    "dates": [
+      "2025-07-27",
+      "2024-03-04",
+      "2020-10-27"
+    ],
+    "exposure": [
+      0.7328,
+      0.5714,
+      0.563
+    ],
+    "params": {
+      "trend_window": [
+        30,
+        50,
+        100,
+        150,
+        200
+      ],
+      "mom_window": [
+        20,
+        30,
+        60,
+        90,
+        120
+      ],
+      "regime_window": [
+        50,
+        100,
+        150,
+        200
+      ],
+      "top_k": 5,
+      "trail_stop": 0.2
+    },
+    "rows": [
+      {
+        "shape": "slow",
+        "label": "baseline",
+        "avg_loss": 0.097,
+        "worst_loss": 0.1096,
+        "losses": [
+          0.0851,
+          0.1096,
+          0.0964
+        ],
+        "intraday_exit_orders": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "slow",
+        "label": "V1 stop 4h, daily peaks",
+        "avg_loss": 0.0905,
+        "worst_loss": 0.1088,
+        "losses": [
+          0.0813,
+          0.1088,
+          0.0815
+        ],
+        "intraday_exit_orders": [
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "shape": "slow",
+        "label": "V2 stop 4h, 4h peaks",
+        "avg_loss": 0.0939,
+        "worst_loss": 0.1088,
+        "losses": [
+          0.0825,
+          0.1088,
+          0.0904
+        ],
+        "intraday_exit_orders": [
+          2,
+          6,
+          4
+        ]
+      },
+      {
+        "shape": "slow",
+        "label": "V3 breaker on 4h equity",
+        "avg_loss": 0.097,
+        "worst_loss": 0.1096,
+        "losses": [
+          0.0851,
+          0.1096,
+          0.0964
+        ],
+        "intraday_exit_orders": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "slow",
+        "label": "V4 V1 + V3",
+        "avg_loss": 0.0945,
+        "worst_loss": 0.1088,
+        "losses": [
+          0.0813,
+          0.1088,
+          0.0933
+        ],
+        "intraday_exit_orders": [
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "shape": "single",
+        "label": "baseline",
+        "avg_loss": 0.0527,
+        "worst_loss": 0.0617,
+        "losses": [
+          0.0617,
+          0.0408,
+          0.0556
+        ],
+        "intraday_exit_orders": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "single",
+        "label": "V1 stop 4h, daily peaks",
+        "avg_loss": 0.0518,
+        "worst_loss": 0.0606,
+        "losses": [
+          0.0606,
+          0.0407,
+          0.054
+        ],
+        "intraday_exit_orders": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "shape": "single",
+        "label": "V2 stop 4h, 4h peaks",
+        "avg_loss": 0.0522,
+        "worst_loss": 0.0606,
+        "losses": [
+          0.0606,
+          0.042,
+          0.0541
+        ],
+        "intraday_exit_orders": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "shape": "single",
+        "label": "V3 breaker on 4h equity",
+        "avg_loss": 0.0527,
+        "worst_loss": 0.0617,
+        "losses": [
+          0.0617,
+          0.0408,
+          0.0556
+        ],
+        "intraday_exit_orders": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "single",
+        "label": "V4 V1 + V3",
+        "avg_loss": 0.0518,
+        "worst_loss": 0.0606,
+        "losses": [
+          0.0606,
+          0.0407,
+          0.054
+        ],
+        "intraday_exit_orders": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "shape": "day35_spread",
+        "label": "baseline",
+        "avg_loss": 0.2253,
+        "worst_loss": 0.2439,
+        "losses": [
+          0.2439,
+          0.2165,
+          0.2156
+        ],
+        "intraday_exit_orders": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V1 stop 4h, daily peaks",
+        "avg_loss": 0.1394,
+        "worst_loss": 0.1535,
+        "losses": [
+          0.1535,
+          0.1303,
+          0.1343
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V2 stop 4h, 4h peaks",
+        "avg_loss": 0.1339,
+        "worst_loss": 0.142,
+        "losses": [
+          0.142,
+          0.1331,
+          0.1266
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V3 breaker on 4h equity",
+        "avg_loss": 0.1315,
+        "worst_loss": 0.1365,
+        "losses": [
+          0.1294,
+          0.1365,
+          0.1284
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V4 V1 + V3",
+        "avg_loss": 0.1281,
+        "worst_loss": 0.1298,
+        "losses": [
+          0.1253,
+          0.1298,
+          0.1291
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_first_bar",
+        "label": "baseline",
+        "avg_loss": 0.2253,
+        "worst_loss": 0.2439,
+        "losses": [
+          0.2439,
+          0.2165,
+          0.2156
+        ],
+        "intraday_exit_orders": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "shape": "day35_first_bar",
+        "label": "V1 stop 4h, daily peaks",
+        "avg_loss": 0.214,
+        "worst_loss": 0.2382,
+        "losses": [
+          0.2382,
+          0.2019,
+          0.2019
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_first_bar",
+        "label": "V2 stop 4h, 4h peaks",
+        "avg_loss": 0.2146,
+        "worst_loss": 0.2382,
+        "losses": [
+          0.2382,
+          0.205,
+          0.2008
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_first_bar",
+        "label": "V3 breaker on 4h equity",
+        "avg_loss": 0.213,
+        "worst_loss": 0.2382,
+        "losses": [
+          0.2382,
+          0.1983,
+          0.2025
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "shape": "day35_first_bar",
+        "label": "V4 V1 + V3",
+        "avg_loss": 0.2147,
+        "worst_loss": 0.2382,
+        "losses": [
+          0.2382,
+          0.2028,
+          0.2031
+        ],
+        "intraday_exit_orders": [
+          5,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "diagnostics_fixed_params_not_variants": {
+    "note": "full history, top_k=5, fixed trail_stop, not refitted",
+    "rows": [
+      {
+        "run": "baseline, stop 0.2",
+        "cagr": 0.1634,
+        "sharpe": 1.319,
+        "max_dd": 0.123,
+        "breaker_trips": 1,
+        "trip_events": [
+          "2020-05-10 (daily close)"
+        ],
+        "orders": 2136,
+        "intraday_exits": 0,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1454,
+          "2020": 0.3486,
+          "2021": 0.5177,
+          "2022": -0.0206,
+          "2023": 0.1666,
+          "2024": 0.2569,
+          "2025": 0.0571,
+          "2026": 0.0647
+        }
+      },
+      {
+        "run": "baseline, stop 0.3",
+        "cagr": 0.1616,
+        "sharpe": 1.315,
+        "max_dd": 0.1309,
+        "breaker_trips": 1,
+        "trip_events": [
+          "2023-10-17 (daily close)"
+        ],
+        "orders": 2056,
+        "intraday_exits": 0,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1554,
+          "2020": 0.3921,
+          "2021": 0.5646,
+          "2022": -0.0218,
+          "2023": 0.0899,
+          "2024": 0.2638,
+          "2025": 0.037,
+          "2026": 0.0631
+        }
+      },
+      {
+        "run": "V1 rule, stop 0.2",
+        "cagr": 0.1464,
+        "sharpe": 1.202,
+        "max_dd": 0.1265,
+        "breaker_trips": 3,
+        "trip_events": [
+          "2020-05-11 (daily close)",
+          "2023-10-02 (daily close)",
+          "2024-10-25 (daily close)"
+        ],
+        "orders": 2207,
+        "intraday_exits": 114,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1397,
+          "2020": 0.2932,
+          "2021": 0.5069,
+          "2022": -0.0199,
+          "2023": 0.1565,
+          "2024": 0.1741,
+          "2025": 0.0584,
+          "2026": 0.0646
+        }
+      },
+      {
+        "run": "V1 rule, stop 0.3",
+        "cagr": 0.171,
+        "sharpe": 1.373,
+        "max_dd": 0.1195,
+        "breaker_trips": 0,
+        "trip_events": [],
+        "orders": 2066,
+        "intraday_exits": 41,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1563,
+          "2020": 0.3894,
+          "2021": 0.539,
+          "2022": -0.0218,
+          "2023": 0.1953,
+          "2024": 0.2619,
+          "2025": 0.0343,
+          "2026": 0.0626
+        }
+      },
+      {
+        "run": "V3 rule, stop 0.2",
+        "cagr": 0.1524,
+        "sharpe": 1.247,
+        "max_dd": 0.1252,
+        "breaker_trips": 2,
+        "trip_events": [
+          "intraday",
+          "intraday",
+          "intraday 2020-05-10 bar 0 sold ADA",
+          "intraday 2020-05-10 bar 0 sold BTC",
+          "intraday 2020-05-10 bar 0 sold ETH",
+          "intraday 2020-05-10 bar 0 sold LINK",
+          "intraday 2020-05-10 bar 0 sold XTZ",
+          "intraday 2023-10-19 bar 0 sold BCH",
+          "intraday 2023-10-19 bar 0 sold BTC",
+          "intraday 2023-10-19 bar 0 sold LINK",
+          "intraday 2023-10-19 bar 0 sold SOL"
+        ],
+        "orders": 2126,
+        "intraday_exits": 9,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1454,
+          "2020": 0.3452,
+          "2021": 0.5177,
+          "2022": -0.0206,
+          "2023": 0.076,
+          "2024": 0.257,
+          "2025": 0.0571,
+          "2026": 0.0647
+        }
+      },
+      {
+        "run": "V3 rule, stop 0.3",
+        "cagr": 0.165,
+        "sharpe": 1.337,
+        "max_dd": 0.12,
+        "breaker_trips": 1,
+        "trip_events": [
+          "intraday",
+          "intraday 2023-10-15 bar 3 sold LINK"
+        ],
+        "orders": 2047,
+        "intraday_exits": 1,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1554,
+          "2020": 0.3921,
+          "2021": 0.5646,
+          "2022": -0.0218,
+          "2023": 0.1176,
+          "2024": 0.2638,
+          "2025": 0.037,
+          "2026": 0.0631
+        }
+      },
+      {
+        "run": "V4 rule, stop 0.3",
+        "cagr": 0.1599,
+        "sharpe": 1.301,
+        "max_dd": 0.1205,
+        "breaker_trips": 1,
+        "trip_events": [
+          "intraday",
+          "intraday 2023-10-19 bar 0 sold BCH",
+          "intraday 2023-10-19 bar 0 sold BTC",
+          "intraday 2023-10-19 bar 0 sold LINK",
+          "intraday 2023-10-19 bar 0 sold SOL"
+        ],
+        "orders": 2059,
+        "intraday_exits": 45,
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1563,
+          "2020": 0.3894,
+          "2021": 0.539,
+          "2022": -0.0218,
+          "2023": 0.0998,
+          "2024": 0.262,
+          "2025": 0.0343,
+          "2026": 0.0627
+        }
+      }
+    ],
+    "crash_stop_0.3": [
+      {
+        "shape": "slow",
+        "label": "baseline",
+        "stop": 0.3,
+        "avg_loss": 0.1029,
+        "worst_loss": 0.1152
+      },
+      {
+        "shape": "slow",
+        "label": "V1",
+        "stop": 0.3,
+        "avg_loss": 0.099,
+        "worst_loss": 0.1142
+      },
+      {
+        "shape": "slow",
+        "label": "V2",
+        "stop": 0.3,
+        "avg_loss": 0.1,
+        "worst_loss": 0.1166
+      },
+      {
+        "shape": "slow",
+        "label": "V3",
+        "stop": 0.3,
+        "avg_loss": 0.0996,
+        "worst_loss": 0.1152
+      },
+      {
+        "shape": "slow",
+        "label": "V4",
+        "stop": 0.3,
+        "avg_loss": 0.0975,
+        "worst_loss": 0.1142
+      },
+      {
+        "shape": "single",
+        "label": "baseline",
+        "stop": 0.3,
+        "avg_loss": 0.0527,
+        "worst_loss": 0.0617
+      },
+      {
+        "shape": "single",
+        "label": "V1",
+        "stop": 0.3,
+        "avg_loss": 0.0527,
+        "worst_loss": 0.0617
+      },
+      {
+        "shape": "single",
+        "label": "V2",
+        "stop": 0.3,
+        "avg_loss": 0.0526,
+        "worst_loss": 0.0617
+      },
+      {
+        "shape": "single",
+        "label": "V3",
+        "stop": 0.3,
+        "avg_loss": 0.0527,
+        "worst_loss": 0.0617
+      },
+      {
+        "shape": "single",
+        "label": "V4",
+        "stop": 0.3,
+        "avg_loss": 0.0527,
+        "worst_loss": 0.0617
+      },
+      {
+        "shape": "day35_spread",
+        "label": "baseline",
+        "stop": 0.3,
+        "avg_loss": 0.2242,
+        "worst_loss": 0.2439
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V1",
+        "stop": 0.3,
+        "avg_loss": 0.2017,
+        "worst_loss": 0.2071
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V2",
+        "stop": 0.3,
+        "avg_loss": 0.2012,
+        "worst_loss": 0.2121
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V3",
+        "stop": 0.3,
+        "avg_loss": 0.1302,
+        "worst_loss": 0.1365
+      },
+      {
+        "shape": "day35_spread",
+        "label": "V4",
+        "stop": 0.3,
+        "avg_loss": 0.1319,
+        "worst_loss": 0.1365
+      }
+    ]
+  }
+}

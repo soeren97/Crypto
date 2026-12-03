@@ -86,8 +86,10 @@ DEFAULTS: dict = {
         # Method variants tried before research/trials.jsonl existed. Counted so the
         # significance test knows how many shots were taken: 2 designs (single windows
         # vs ensemble), 13 dip-buying variants, 18 funding-trade variants (3 sizes x
-        # 2 rules x 3 coin sets) and 8 sizing/stop variants measured on 3 Dec 2026.
-        "prior_trials": 41,
+        # 2 rules x 3 coin sets) and 8 sizing/stop variants measured on 3 Dec 2026,
+        # plus 23 variants of seven rejected ideas tested the same day
+        # (research/experiments/README.md).
+        "prior_trials": 64,
     },
     # --- tax (used only by `python -m cryptobot tax`; does not change the strategy) --
     # Defaults follow skat.dk's guidance for a private person in Denmark (Dec 2026).
