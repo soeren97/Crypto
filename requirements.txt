@@ -1,0 +1,4 @@
+numpy>=1.26
+pandas>=2.1
+# Only needed for live trading with real money (paper mode and all analysis work without it):
+# ccxt>=4.0

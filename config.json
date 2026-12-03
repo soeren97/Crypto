@@ -1,0 +1,24 @@
+{
+  "initial_capital": 10000,
+  "universe": ["BTC", "ETH", "BNB", "SOL", "XRP", "ADA", "DOGE", "AVAX", "LINK", "LTC", "DOT", "TRX"],
+  "universe_mode": "dynamic",
+  "costs": { "fee": 0.001, "slippage": 0.0005 },
+  "cash_yield": 0.0,
+  "risk": {
+    "target_vol": 0.20,
+    "max_weight": 0.25,
+    "max_exposure": 0.90,
+    "breaker_drawdown": 0.12,
+    "breaker_cooldown_days": 14,
+    "halt_drawdown": 0.25,
+    "capital_floor": 0.80
+  },
+  "live": {
+    "mode": "paper",
+    "exchange": "binance",
+    "trade_quote": "USDT",
+    "poll_minutes": 30,
+    "refit_days": 90,
+    "min_order_value": 10
+  }
+}
