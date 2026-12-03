@@ -289,8 +289,16 @@ against every coin with price data, about 118 a day, most of them never in the u
 only that day's universe members (about 12), the coins the bot actually ranks. Rank correlation with the
 next week's return goes from −0.019 (t −1.64) to +0.036 (t 1.99); predictive power 50 → 83, overall
 score 75.8 → 77.5 (grade B). The finding stays as a warning: t is still below 2, and over the walk-forward
-period alone (2020 on) it is weaker (t about 0.9). The yardstick was changed after seeing both results, so
+period alone (2020 on) it is weaker (+0.029, t 1.48 on the audit's weekly samples; an earlier quick check
+with differently aligned weeks gave t about 0.9). The yardstick was changed after seeing both results, so
 treat the higher score with that in mind. The 71 attempts already counted lower the luck test to 88.9%.
+
+**Where the ranking predicts** ([ranking-diagnostic.md](research/experiments/ranking-diagnostic.md)): in
+weeks when the BTC filter is fully on, and the bot is invested, the walk-forward rank correlation is
++0.094 (t 2.99; +0.071, t 2.09 without 2025); in the other weeks it is −0.017. The audit's weak figure is
+mostly those cash weeks. The signal is uneven by year (about zero in 2023 and 2024), so the warning stays
+and the method is unchanged. A measurement, not a variant; it looked at eight signals, which later
+experiments should disclose.
 
 ## After tax (`tax`)
 

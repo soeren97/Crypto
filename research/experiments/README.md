@@ -53,6 +53,16 @@ real selector, holding last period's winner, makes 11–13% a year (Sharpe 0.87�
 with the short pools included, well below the current method. Its 4 settings are counted:
 `research.prior_trials` 64 → 68, deflated Sharpe 88.9%.
 
+## Follow-up: does the coin ranking predict?
+
+[ranking-diagnostic.md](ranking-diagnostic.md): a measurement, not a variant (no trial counted). The
+ranking chooses holdings on 45% of walk-forward days; on the rest the bot is in cash or holds every
+eligible coin. In weeks when the BTC filter is fully on, the walk-forward rank correlation with next
+week's return is +0.094 (t 2.99; +0.071, t 2.09 without 2025), against −0.017 in the other weeks, so the
+audit's weak figure is mostly dilution by cash weeks. Uneven by year; no change made. Eight signals were
+looked at (five momentum windows, past 1- and 7-day return, volatility); later experiments built on them
+should say so.
+
 ## Findings that matter beyond the seven ideas
 
 - **The hour of day matters, partly through the fit.** The unchanged method run on daily candles closing
