@@ -168,6 +168,12 @@ Open findings in the audit: the long flat stretch (serious), coin ranking withou
 (serious), significance short of 95% after counting attempts, and no unseen data until the design is
 frozen.
 
+*Update (later on 3 December):* the predictive-power check now measures only each day's universe members
+(about 12 coins) instead of every coin with price data (about 118). On the coins the bot actually ranks,
+rank correlation with the next week's return is +0.036 (t 1.99), so the ranking finding drops from serious
+to a warning. Predictive power 50 → 83, independence from luck 93 → 91 (71 attempts counted), overall
+score **77.5 (grade B)**. The method itself is unchanged (same fingerprint).
+
 ## Trading methods tested (none adopted)
 
 The list from the initial review, each built behind a switch on its own branch and measured with one

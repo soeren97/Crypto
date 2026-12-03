@@ -265,6 +265,25 @@ class PointInTimeUniverse(unittest.TestCase):
         self.assertTrue((~sold["open"]).all())
 
 
+class SignalPower(unittest.TestCase):
+    def test_measured_only_on_universe_members(self):
+        from cryptobot.analysis import signal_power
+        coins = ["M1", "M2", "M3", "M4", "X1", "X2", "X3", "X4"]
+        close = make_panel(days=200, coins=coins, drift=0.0, seed=3)["close"]
+        fwd = close.shift(-7) / close - 1.0
+        members = ["M1", "M2", "M3", "M4"]
+        # Score predicts perfectly on members and backwards on the other coins.
+        score = fwd.copy()
+        score[["X1", "X2", "X3", "X4"]] = -fwd[["X1", "X2", "X3", "X4"]] * 10
+        signals = {"score": score, "eligible": pd.DataFrame(True, index=close.index, columns=coins)}
+        member = pd.DataFrame(False, index=close.index, columns=coins)
+        member[members] = True
+        with_members = signal_power({"close": close, "member": member}, signals, warmup=10)
+        all_coins = signal_power({"close": close}, signals, warmup=10)
+        self.assertAlmostEqual(with_members["mean_ic"], 1.0, places=9)
+        self.assertLess(all_coins["mean_ic"], 0.5)
+
+
 class ResearchHygiene(unittest.TestCase):
     def test_deflated_sharpe_falls_with_more_trials(self):
         from cryptobot.metrics import deflated_sharpe

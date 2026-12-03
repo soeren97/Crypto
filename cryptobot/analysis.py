@@ -62,12 +62,19 @@ def monte_carlo(returns: np.ndarray, halt_dd: float, horizon: int = 365, sims: i
 
 
 def signal_power(panel: dict, signals: dict, warmup: int, horizon: int = 7) -> dict:
-    """Does the score actually predict? Rank correlation between score and the next week's return."""
+    """Does the score actually predict? Rank correlation between score and the next week's return.
+
+    Measured only on coins the bot could rank that day: in the dynamic universe, that
+    day's members (about 12), not every coin with price data (over 100, most of them
+    never tradable). In the fixed universe the panel already holds only the fixed list.
+    """
     close = panel["close"]
     fwd = close.shift(-horizon) / close - 1.0
     rows = slice(warmup, len(close) - horizon, horizon)  # non-overlapping samples
     score, f = signals["score"].iloc[rows], fwd.iloc[rows]
     valid = score.notna() & f.notna()
+    if "member" in panel:
+        valid &= panel["member"].reindex_like(close).fillna(False).astype(bool).iloc[rows]
     enough = valid.sum(axis=1) >= 4
     ic = score.where(valid).rank(axis=1).corrwith(f.where(valid).rank(axis=1), axis=1)[enough].dropna()
     elig = signals["eligible"].iloc[rows]

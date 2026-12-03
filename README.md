@@ -284,6 +284,14 @@ walk-forward growth is 18.2% a year (Sharpe 1.39, worst drawdown 12.4%), the fix
 1.71), and the luck test still 92%. The new stress rows show the account-size cost: 15.1% a year at 10x
 the budget and 13.8% at 100x, against 16.3% for the full-history baseline.
 
+Audit change (3 December 2026, same method and data): the predictive-power check measured the score
+against every coin with price data, about 118 a day, most of them never in the universe. It now measures
+only that day's universe members (about 12), the coins the bot actually ranks. Rank correlation with the
+next week's return goes from −0.019 (t −1.64) to +0.036 (t 1.99); predictive power 50 → 83, overall
+score 75.8 → 77.5 (grade B). The finding stays as a warning: t is still below 2, and over the walk-forward
+period alone (2020 on) it is weaker (t about 0.9). The yardstick was changed after seeing both results, so
+treat the higher score with that in mind. The 71 attempts already counted lower the luck test to 88.9%.
+
 ## After tax (`tax`)
 
 Everything above is before tax. `python -m cryptobot tax` reruns the backtest and books every order into a
