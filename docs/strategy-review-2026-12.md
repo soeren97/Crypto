@@ -213,7 +213,11 @@ market impact, which changes the method fingerprint.
 - The folder is not a git repository, so nothing records which change moved the score.
 - No tests yet for the live broker, partial fills, the intraday emergency exit or the data module.
 - Backtests are before tax; with about 530 trades since 2018 and 7.6× turnover a year, after-tax results
-  could look quite different.
+  could look quite different. *Measured 3 Dec 2026* (`python -m cryptobot tax`, Danish private-person rules
+  from skat.dk): 18.1% a year before tax in DKK becomes 4.6–6.4% with gains taxed at 53%, depending on
+  whether USDT counts as crypto, and 10.3–11.2% at 37%. The rate does most of the damage. The gross rule
+  (no netting of losses against gains, losses worth 26%) halves what is left at 53%. Turnover now matters
+  far more than the fee figure shows. See "After tax" in the README.
 
 ## Limits of the measurement
 

@@ -242,7 +242,8 @@ class LiveBroker:
         return fees
 
     def _book(self, order: dict, rec: dict, cash: float, held: dict, known: dict):
-        """Applies one order's fill and fees to (cash, held). Returns (cash, (signed_qty, avg, fee_value) | None)."""
+        """Applies one order's fill and fees to (cash, held).
+        Returns (cash, (signed_qty, avg, fee_value, details) | None); details are kept for the trade log."""
         coin = rec["coin"]
         filled = float(order.get("filled") or 0.0)
         if filled <= 0:
@@ -257,7 +258,8 @@ class LiveBroker:
             held[coin] = before + filled
             cash -= cost
         fee_value = 0.0
-        for cur, amount in self._fees(order, rec, cost):
+        paid = self._fees(order, rec, cost)
+        for cur, amount in paid:
             price = self._price_of(cur, known)
             if cur == self.quote:
                 cash -= amount
@@ -269,7 +271,14 @@ class LiveBroker:
                 self.problems.append(f"fee of {amount} {cur} on {rec['side']} {coin} could not be valued and was not booked")
                 continue
             fee_value += amount * (price or 0.0)
-        return cash, (held[coin] - before, avg, fee_value)
+        ts = order.get("lastTradeTimestamp") or order.get("timestamp")
+        details = {
+            "time": datetime.fromtimestamp(ts / 1000, timezone.utc).isoformat(timespec="seconds") if ts else None,
+            "quote": self.quote, "quote_amount": cost,
+            "fee_detail": ";".join(f"{c}:{a:.12g}" for c, a in paid),
+            "order_id": order.get("id") or rec.get("order_id"), "client_order_id": rec.get("cid"),
+        }
+        return cash, (held[coin] - before, avg, fee_value, details)
 
     def execute(self, cash, units, px, tw, mask, coins, *, pending: list | None = None, checkpoint=None, emergency: bool = False,
                 impact=None):

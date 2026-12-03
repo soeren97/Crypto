@@ -197,6 +197,10 @@ class FeesAndPriceCap(unittest.TestCase):
         self.assertAlmostEqual(cash, 10000.0 - bought * 100.0 - fee_bnb * 10.0, places=6)
         self.assertEqual(units[1], 0.0)
         self.assertAlmostEqual(fills[0][3], fee_bnb * 10.0, places=6)  # fee value logged in quote
+        details = fills[0][4]                                          # for the trade log: a BNB fee is a sale of BNB
+        self.assertTrue(details["fee_detail"].startswith("BNB:"))
+        self.assertAlmostEqual(float(details["fee_detail"].split(":")[1]), fee_bnb, places=9)
+        self.assertIsNotNone(details["order_id"])
 
     def test_bnb_fee_taken_from_bnb_the_bot_holds(self):
         ex = FakeExchange({"BTC": 100.0, "BNB": 10.0}, fee_ccy="BNB")

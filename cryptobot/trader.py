@@ -18,6 +18,10 @@ import pandas as pd
 from . import alerts
 from .broker import make_broker
 from .config import MODEL_PATH, STATE_DIR, active_params, write_json_atomic
+
+# fee_value: all fees valued in the quote currency; fee_detail: "COIN:amount;..." as charged
+TRADE_LOG_COLUMNS = ["time_utc", "mode", "coin", "side", "quantity", "price", "quote", "quote_amount",
+                     "fee_value", "fee_detail", "order_id", "client_order_id"]
 from .data import load_panel
 from .optimize import fit
 from .strategy import Engine, compute_signals, impact_factors, return_window
@@ -106,19 +110,33 @@ class Trader:
         return save
 
     def _log_fills(self, fills, coins) -> None:
-        self._log_trades([(coins[i], qty, px, fee) for i, qty, px, fee in fills])
+        self._log_trades([(coins[f[0]], *f[1:]) for f in fills])
 
     def _log_trades(self, rows) -> None:
+        """Appends fills to state/trades.csv with what a tax return needs: the fill time
+        from the exchange, the quote amount, every fee in the coin it was paid in (a fee
+        paid in BNB is a sale of BNB), and the exchange's order id to match its statements."""
         if not rows:
             return
         path = STATE_DIR / "trades.csv"
+        if path.exists():
+            with path.open(newline="", encoding="utf-8") as fh:
+                header = next(csv.reader(fh), [])
+            if header != TRADE_LOG_COLUMNS:  # older layout: keep it as it is, start a new file
+                stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+                path.rename(path.with_name(f"trades-old-{stamp}.csv"))
         new = not path.exists()
+        quote = self.cfg["live"]["trade_quote"]
         with path.open("a", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             if new:
-                w.writerow(["time_utc", "mode", "coin", "side", "quantity", "price", "fee"])
-            for coin, qty, px, fee in rows:
-                w.writerow([datetime.now(timezone.utc).isoformat(timespec="seconds"), self.mode, coin, "buy" if qty > 0 else "sell", abs(qty), px, fee])
+                w.writerow(TRADE_LOG_COLUMNS)
+            for coin, qty, px, fee, *extra in rows:
+                d = extra[0] if extra else {}
+                w.writerow([d.get("time") or datetime.now(timezone.utc).isoformat(timespec="seconds"), self.mode, coin,
+                            "buy" if qty > 0 else "sell", abs(qty), px, d.get("quote", quote),
+                            d.get("quote_amount", abs(qty) * px), fee, d.get("fee_detail", f"{quote}:{fee:.12g}" if fee else ""),
+                            d.get("order_id") or "", d.get("client_order_id") or ""])
                 log.info("%s %s %.8f @ %.6f (fee %.4f)", "BUY " if qty > 0 else "SELL", coin, abs(qty), px, fee)
 
     def _report_broker_problems(self) -> None:

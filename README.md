@@ -16,6 +16,7 @@ python -m cryptobot fit        # calibrate on history + walk-forward validation 
 python -m cryptobot analyze    # score the method, list its problems -> reports/report.html
 python -m cryptobot run        # start the trader (paper mode); Ctrl+C to stop
 python -m cryptobot status     # account, holdings, risk state
+python -m cryptobot tax        # after-tax estimate, private person or company (Danish rules; not tax advice)
 ```
 
 Other commands: `backtest`, `run --once`, `resume [--rebase]`, `live-check`, `universe` (build the point-in-time
@@ -243,11 +244,107 @@ walk-forward growth is 18.2% a year (Sharpe 1.39, worst drawdown 12.4%), the fix
 1.71), and the luck test still 92%. The new stress rows show the account-size cost: 15.1% a year at 10x
 the budget and 13.8% at 100x, against 16.3% for the full-history baseline.
 
+## After tax (`tax`)
+
+Everything above is before tax. `python -m cryptobot tax` reruns the backtest and books every order into a
+FIFO ledger in DKK (ECB reference rates, cached in `data/`), under the rules in `tax` in the config. It is an
+estimate, not tax advice. The defaults follow skat.dk's guidance for a private person in Denmark, read on
+3 December 2026:
+
+- each sale is taxed on its own: a gain as personal income (skat.dk: "op til 53 %"), a loss as a deduction
+  worth about 26%, which assumes you have other income to use it against. Gains and losses are reported
+  gross, so a loss on one sale does not offset a gain on another. The one exception skat.dk gives is a coin
+  bought in one go from a zero holding and sold in parts with no new purchase between, within one year
+  (`netting = "runs"`). The bot usually tops positions up, so that exception changes almost nothing here;
+- a swap of one crypto asset for another is a sale. skat.dk does not name USDT. Treating it as ordinary
+  crypto (`quote_is_asset`, the default) is an inference, and it makes **every buy also a sale of USDT**,
+  whose DKK value moves with the dollar. Both readings are shown below;
+- the tax for a year leaves the account in July of the next year, and later growth is scaled down by the
+  same share.
+
+Result on the full history (2018-03 to 2026-12, 8.7 years): 2,136 orders give 2,136 taxable sales (1,137 coin
+sales and 999 USDT sales on buys). The "532 trades" count elsewhere is holding periods, not sales.
+
+| Growth per year | USDT as crypto | USDT as money |
+|---|---|---|
+| Before tax (16.3% in USD) | 18.1% in DKK | 18.1% in DKK |
+| After tax, gains at 53% (the ceiling) | 4.6% | 6.4% |
+| After tax, gains at 45% | 7.5% | |
+| After tax, gains at 37% | 10.3% | 11.2% |
+| At 53%, if gains and losses could be netted per year | 9.5% | |
+| Mark-to-market, 42% assumed, losses carried forward (not law) | 11.0% | |
+
+The rate is the largest factor. At 53%, simply netting each year would take 18.1% to 9.5%. The gross
+rule takes it from 9.5% to 4.6%. The coin sales have 356k DKK of gains against 170k of losses, and each loss
+is worth 26% while each gain costs up to 53%. The USDT sales net to just +3.8k but contain 63k of gross
+gains and 59k of gross losses, about 18k of tax on their own. Many small trims and stop-outs make this
+worse, so turnover costs far more after tax than the fees suggest. Mark-to-market taxation of crypto, which
+the Tax Law Council recommended in October 2024, has not been dealt with by Parliament according to
+skat.dk's (undated) crypto page. ft.dk was not checked. Under it, turnover would hardly matter.
+
+Not settled by skat.dk's pages: whether any threshold applies to the rubrik 58 deduction, and whether an
+unused crypto loss can be carried forward. Not modelled: your actual marginal rate (set `gain_rate`, or
+`--gain-rate 0.45`), the top-tax ceiling, and the fact that paying the tax out of the account means selling
+holdings, which is itself a sale. `reports/tax_disposals_backtest.csv` lists every simulated sale.
+
+The orders are captured from outside `backtest.py` (see `tax.backtest_with_fills`), so the method
+fingerprint and the trial count are unchanged.
+
+### As a company (`--entity company`)
+
+`tax.entity = "company"` (or `--entity company`) runs the same backtest as if an ApS you own held the
+account. Settings are under `tax.company`:
+
+- **Tax:** 22% corporate tax (skat.dk). Gains and losses on all sales are netted within the year, and a net
+  loss is carried forward. skat.dk's crypto pages cover private persons only, so the netting is an inference
+  from the general rule that a company is taxed on its income as a whole. Carry-forward is limited to 60%
+  only above 21.8m DKK a year, which doesn't matter at this size. The tax is paid in November of the next
+  year (the restskat date).
+- **Running costs** (`running_cost`, default 10,000 DKK a year: an assumption, set your own) leave the
+  account day by day and are deducted.
+- **Payout:** at the end, the profit is paid out as dividends: 27% up to 79,400 DKK a year per person
+  (2026; 158,800 for a married couple) and 42% above. Spreading the payout over several years
+  (`payout_years`) keeps more of it in the 27% band.
+
+Growth per year that ends up in your hands, everything sold at the end and paid out in one year. Larger
+accounts are the same strategy scaled up, with market impact ignored:
+
+| Starting account (DKK) | Private, 53% | Private, 37% | Company, no costs | Company, 10k/yr | Company, 20k/yr |
+|---|---|---|---|---|---|
+| 60,000 | 4.4% | 10.1% | 11.2% | 0.3% | loses it all |
+| 150,000 | 4.4% | 10.1% | 10.6% | 7.7% | 3.8% |
+| 300,000 | 4.4% | 10.1% | 10.4% | 9.0% | 7.4% |
+| 600,000 | 4.4% | 10.1% | 10.3% | 9.6% | 8.9% |
+| 1,200,000 | 4.4% | 10.1% | 10.3% | 9.9% | 9.6% |
+
+Inside the company the money grows at 14.7% a year with no costs. The second tax on payout and the fixed
+running costs decide the rest. With 10,000 DKK of costs a year, a company beats private trading at 53% from
+an account of roughly 100,000 DKK, but it never quite beats private trading at 37%. The private figures do
+not depend on account size here, although in reality larger gains push more of them into the top rate.
+
+Not modelled: acontoskat (prepaid in March and November of the income year, which is earlier than modelled),
+the restskat surcharge, the minimum share capital, money kept in the company rather than paid out, and
+paying yourself a salary instead of dividends. Confirm the treatment with an accountant before relying on it.
+
+### The trade record
+
+`state/trades.csv` is what you would build a tax return from, so it now records the fill time from the
+exchange (not the time it was logged), the quote currency and amount, every fee in the coin it was paid in
+(`fee_detail`, e.g. `BNB:0.0001`: a fee paid in BNB is a sale of BNB), and the exchange's order id and the
+bot's client order id for matching against Binance statements. A log in the older layout is renamed to
+`trades-old-<time>.csv`, never overwritten. `python -m cryptobot tax --trades` computes realised gains and
+losses per year from it (FIFO, DKK). It assumes the opening USDT balance (`--opening-cash`, default
+`initial_capital`) was bought on the day of the first trade.
+
+`state/` is not backed up and is excluded by `.gitignore`. Treat Binance's own transaction export as the
+authoritative record. From 2026, providers also collect transaction data for reporting to tax authorities
+(DAC8). Download it every year, and keep a copy of `trades.csv` with it.
+
 ## Running by itself
 
 `python -m cryptobot run` loops forever: every `poll_minutes` it checks loss limits, and when a new daily
 candle has closed it rebalances. State is saved in `state/` after every order and every cycle, so it can
-be stopped and restarted freely; activity is logged to `state/bot.log` and `state/trades.csv`.
+be stopped and restarted freely; activity is logged to `state/bot.log` and `state/trades.csv` (see "The trade record").
 
 Every `refit_days` it recalibrates, but the new parameters replace `model.json` only if their
 walk-forward check clears `live.refit_gate` (minimum Sharpe, maximum drawdown, minimum growth).
@@ -311,6 +408,7 @@ How live orders are protected (tested only against a simulated exchange in `test
 | `cryptobot/analysis.py`, `report.py` | Audit, scoring, HTML report |
 | `cryptobot/universe.py` | Point-in-time coin universe (survivorship check) |
 | `cryptobot/research.py` | Trial log, method fingerprint, design freeze |
+| `cryptobot/tax.py` | After-tax estimate: FIFO ledger in DKK, tax rules, trade-log reader |
 | `research/` | `trials.jsonl` and `freeze.json` – keep these |
 | `cryptobot/trader.py`, `broker.py`, `alerts.py` | Unattended loop; paper and live execution; alerts |
 | `data/`, `state/`, `reports/` | Price cache, bot state and logs, audit output |

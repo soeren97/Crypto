@@ -89,6 +89,37 @@ DEFAULTS: dict = {
         # 2 rules x 3 coin sets) and 8 sizing/stop variants measured on 3 Dec 2026.
         "prior_trials": 41,
     },
+    # --- tax (used only by `python -m cryptobot tax`; does not change the strategy) --
+    # Defaults follow skat.dk's guidance for a private person in Denmark (Dec 2026).
+    # An estimate, not tax advice: set gain_rate to your own marginal rate.
+    "tax": {
+        "currency": "DKK",             # home currency; amounts converted at ECB reference rates
+        "entity": "private",           # "private" (settings below) or "company" (an ApS; settings in "company")
+        "regime": "realisation",       # "realisation": taxed on each sale (current rules);
+                                       # "mark_to_market": taxed on each year's change in value
+        "gain_rate": 0.53,             # tax on a gain (personal income; skat.dk: "op til 53 %")
+        "loss_rate": 0.26,             # value of a loss as a deduction (skat.dk: 26 %)
+        "netting": "runs",             # "runs": each sale on its own, except skat.dk's exception: sales of a coin
+                                       # bought in one go from zero, with no purchase between them, net within a year;
+                                       # "none": every sale on its own; "year": net within the year (other countries)
+        "carry_forward": False,        # with netting "year": carry a net loss forward instead of deducting it
+        "quote_is_asset": True,        # USDT as ordinary crypto: spending it is a sale, receiving it a purchase
+                                       # (skat.dk does not name USDT; this is an inference - False treats it as money)
+        "mtm_rate": 0.42,              # mark_to_market only: rate on the net yearly change (an assumed rate;
+                                       # the Oct 2024 recommendation taxes it as capital income; not law)
+        "mtm_carry_forward": True,     # mark_to_market only: a net loss is carried to later years
+        "pay_month": 7,                # tax for year Y leaves the account in this month of year Y+1
+        # An ApS owned by you. Gains and losses on all sales are netted within the year and
+        # a net loss is carried forward (inferred: skat.dk's crypto pages cover private persons).
+        "company": {
+            "rate": 0.22,                  # corporate tax (skat.dk / SEL § 17)
+            "running_cost": 10000,         # accountant, annual report etc. per year (an assumption: set your own)
+            "pay_month": 11,               # tax for year Y paid in November of Y+1 (restskat date)
+            "dividend_rates": [0.27, 0.42],# share-income tax on dividends (skat.dk)
+            "dividend_threshold": 79400,   # 27 % band per person, 2026 (158,800 for a married couple)
+            "payout_years": 1,             # profit paid out evenly over this many years at the end
+        },
+    },
     "warmup_days": 200,
     "walk_forward": {"min_train_days": 730, "test_days": 180, "anchored": True, "train_days": 1095},
     # --- unattended trader ---------------------------------------------------
