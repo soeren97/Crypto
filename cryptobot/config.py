@@ -30,7 +30,11 @@ DEFAULTS: dict = {
     "start_date": "2017-08-17",
     "initial_capital": 10000.0,
     # --- trading costs assumed in backtests and paper trading ---------------
-    "costs": {"fee": 0.001, "slippage": 0.0005},
+    # slippage: fixed part (half the bid-ask spread of a liquid coin).
+    # impact: square-root market impact on top, slippage + impact x daily volatility x
+    # sqrt(order value / typical daily turnover), so it grows with the order size and
+    # is larger for volatile, thinly traded coins. 0 = flat slippage only.
+    "costs": {"fee": 0.001, "slippage": 0.0005, "impact": 1.0},
     # Assumed yearly interest on cash the strategy is not using (0.03 = 3%). The bot
     # does NOT arrange this: only set it if you really earn it on the idle balance.
     # It is credited in backtests, the audit and paper trading, never in live mode.
@@ -94,7 +98,15 @@ DEFAULTS: dict = {
         "trade_quote": "USDT",         # quote currency orders are placed in (e.g. USDC or EUR)
         "poll_minutes": 30,
         "refit_days": 90,              # recalibrate the model this often (0 = never)
+        # A recalibrated model replaces model.json only if its walk-forward check
+        # clears these bars; otherwise the old parameters stay and an alert is raised.
+        "refit_gate": {"min_oos_sharpe": 0.8, "max_oos_drawdown": 0.25, "min_oos_cagr": 0.0},
         "min_order_value": 10.0,
+        # Live orders are limit orders that fill immediately or not at all (IOC), at
+        # most this far beyond the last price. Emergency exits accept a wider gap.
+        "max_slippage": 0.01,
+        "emergency_max_slippage": 0.05,
+        "alert_after_failures": 3,     # alert after this many failed cycles in a row (0 = never)
     },
 }
 

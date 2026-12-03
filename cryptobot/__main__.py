@@ -62,9 +62,10 @@ def cmd_run(cfg, args):
     from .trader import Trader
     trader = Trader(cfg)
     if args.once:
-        print(trader.run_once())
-    else:
-        trader.run_forever()
+        out = trader.run_cycle()
+        print(out if out is not None else "cycle failed - see state/bot.log")
+        return 0 if out is not None else 1
+    trader.run_forever()
 
 
 def cmd_status(cfg, args):
@@ -74,7 +75,7 @@ def cmd_status(cfg, args):
 
 def cmd_resume(cfg, args):
     from .trader import resume
-    resume(cfg)
+    return resume(cfg, rebase=args.rebase)
 
 
 def cmd_universe(cfg, args):
@@ -132,10 +133,11 @@ def main(argv=None) -> int:
             p.add_argument("--enforce-halt", action="store_true", help="stop the simulation where the live bot would hard-halt")
         if name == "run":
             p.add_argument("--once", action="store_true", help="run a single cycle and exit (for Task Scheduler / cron)")
+        if name == "resume":
+            p.add_argument("--rebase", action="store_true", help="also move the capital floor down to the current equity")
     args = parser.parse_args(argv)
     cfg = load_config()
-    COMMANDS[args.command][0](cfg, args)
-    return 0
+    return COMMANDS[args.command][0](cfg, args) or 0
 
 
 if __name__ == "__main__":

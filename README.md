@@ -18,7 +18,7 @@ python -m cryptobot run        # start the trader (paper mode); Ctrl+C to stop
 python -m cryptobot status     # account, holdings, risk state
 ```
 
-Other commands: `backtest`, `run --once`, `resume`, `live-check`, `universe` (build the point-in-time
+Other commands: `backtest`, `run --once`, `resume [--rebase]`, `live-check`, `universe` (build the point-in-time
 coin list), `freeze` (mark the design final). Tests: `python -m unittest discover -s tests`.
 
 Needs Python 3.10+ with `numpy` and `pandas`.
@@ -131,7 +131,13 @@ No trading system can guarantee it never loses money. What this one does guarant
   and the bot waits `breaker_cooldown_days` in cash.
 - **Hard halt** – if equity falls `halt_drawdown` (25%) below its all-time high, or below `capital_floor`
   (80%) of starting capital, everything is sold and trading stops until you run `resume`.
-- Loss limits are checked every cycle with live prices, not just once a day.
+  `resume` restarts the drawdown limits from current equity but leaves the capital floor where it was,
+  so repeated halts cannot wear it down. If equity is already at or below the floor, `resume` refuses;
+  `resume --rebase` moves the floor down to 80% of current equity, and prints what that is as a share of
+  the original capital (the original stays recorded in the state file and in `status`).
+- Loss limits are checked every cycle with live prices, not just once a day. Between daily candles the
+  check only *reads* the peaks: like the backtest, the high-water marks move only on daily candles, so an
+  intraday spike does not make the limits stricter than what was tested.
 - At most `max_weight` per coin and `max_exposure` invested in total.
 
 History never once tripped the circuit breaker, so the audit injects crashes on the days the strategy
@@ -145,6 +151,29 @@ strategy's highest historical exposure – no rule acts within a day.
 Limits are in [config.json](config.json). A sudden gap can still carry a loss past a limit before the bot
 can sell.
 
+## Trading costs in the backtest
+
+Every order pays the exchange fee (`costs.fee`, 0.1%) and slippage made of two parts:
+
+- a fixed part, `costs.slippage` (0.05%), roughly half the bid-ask spread of a liquid coin;
+- market impact, `costs.impact` × daily volatility × √(order value ÷ typical daily turnover). This is the
+  square-root impact law: an order four times larger, relative to what the coin trades in a day, costs
+  twice as much, and a coin twice as volatile costs twice as much. Turnover is the 30-day median of
+  Binance volume in `data_quote`, and both inputs are known the day before the order. `impact: 0` gives
+  the old flat slippage.
+
+The coefficient of 1.0 is the conservative end of published estimates for large orders worked over a day;
+a single order at the open may well move the price more. Turnover is measured on `data_quote` (USDT)
+pairs: if you trade USDC or EUR pairs, their volume is usually far lower and the real impact higher.
+Paper trading uses the same model; live orders are capped at `live.max_slippage` instead.
+
+With the dynamic universe on 3 Dec 2026 data, average slippage per order is about 0.06% for a 10,000
+account, 0.08% for 100,000 and 0.14% for 1,000,000. Growth falls from 16.4% a year with flat slippage to
+16.3%, 15.1% and 13.8%. Most of that drop is not the slippage itself (0.06, 0.2 and 0.6 percentage points
+a year): slightly higher costs push one or two drawdowns past the 12% circuit breaker, and the weeks in
+cash cost more. The same happens with flat slippage of 0.06% instead of 0.05%, so the result sits close to
+the breaker threshold.
+
 ## The audit (`analyze`)
 
 Produces a 0–100 score in six categories and a ranked list of issues, in the console and in
@@ -153,7 +182,8 @@ Produces a 0–100 score in six categories and a ranked list of issues, in the c
 - walk-forward (out-of-sample) performance vs. fitted performance → overfitting
 - whether calibration beats picking parameters at random
 - neighbouring parameters → fragile tuning
-- double/triple costs, orders filled a day late, breaker and stops switched off
+- double/triple costs, orders filled a day late, breaker and stops switched off, a 10x and 100x larger
+  account (market impact grows with order size)
 - share of profit from the 10 best days, one coin, one year, five trades → luck
 - first half vs. second half of the test period, last 1–2 years → fading edge
 - resampled history (block bootstrap) → chance of a losing year or of hitting the hard halt
@@ -208,12 +238,28 @@ After switching to the dynamic universe the audit scores 76 (grade B). Two findi
 by momentum no longer predicts next-week returns at all (rank correlation −0.02), and after counting 43
 attempts the Sharpe ratio clears the luck bar with 92% probability, short of the 95% wanted.
 
+Rerun with square-root market impact (same day, 44 attempts): still 76 (grade B). At the 10,000 budget
+walk-forward growth is 18.2% a year (Sharpe 1.39, worst drawdown 12.4%), the fixed list 23.7% (Sharpe
+1.71), and the luck test still 92%. The new stress rows show the account-size cost: 15.1% a year at 10x
+the budget and 13.8% at 100x, against 16.3% for the full-history baseline.
+
 ## Running by itself
 
 `python -m cryptobot run` loops forever: every `poll_minutes` it checks loss limits, and when a new daily
-candle has closed it rebalances. It recalibrates every `refit_days`. State is saved after every cycle in
-`state/`, so it can be stopped and restarted freely; activity is logged to `state/bot.log` and
-`state/trades.csv`.
+candle has closed it rebalances. State is saved in `state/` after every order and every cycle, so it can
+be stopped and restarted freely; activity is logged to `state/bot.log` and `state/trades.csv`.
+
+Every `refit_days` it recalibrates, but the new parameters replace `model.json` only if their
+walk-forward check clears `live.refit_gate` (minimum Sharpe, maximum drawdown, minimum growth).
+Otherwise the old parameters stay, the candidate is saved to `state/model_rejected.json` and an alert is
+raised. The gate uses the walk-forward figures that `fit` already produces; it does not run the full
+`analyze` audit (which writes reports and counts as a research trial).
+
+**Alerts.** Halts, breaker trips, emergency exits, order problems, ledger corrections, rejected
+recalibrations and `alert_after_failures` failed cycles in a row are appended to `state/alerts.log`.
+To also get them pushed somewhere, set environment variable `CRYPTOBOT_ALERT_URL` to a webhook URL;
+each alert is POSTed there as JSON with a `text` field. Nothing is sent unless that variable is set.
+The failed-cycle count is kept in the state file, so it also works with `run --once` below.
 
 To have Windows run it without a terminal open, schedule single cycles instead:
 
@@ -236,6 +282,23 @@ exchange account**. Paper-trade first, then start with a small `initial_capital`
 5. `python -m cryptobot live-check` – read-only: confirms the keys work and which coins are tradable.
 6. Set `live.mode` to `"live"` and environment variable `CRYPTOBOT_CONFIRM_LIVE=yes`, then `run`.
 
+How live orders are protected (tested only against a simulated exchange in `tests/test_live_safety.py`):
+
+- **No double orders after a crash.** Each order gets its own client order id and is written to the state
+  file before it is sent; the ledger is saved after every fill. If the bot dies mid-order, or an order
+  times out, the next cycle looks the order up on the exchange and books what actually filled before it
+  decides anything. While an order cannot be checked, the bot does not trade.
+- **Ledger check.** At the start of every cycle the bot's cash and holdings are capped at the real account
+  balances, with an alert if they had to be lowered. A larger real balance is left alone, because the
+  bot only manages its own budget within the account.
+- **Fees in any currency.** A fee charged in BNB (Binance's discount) comes out of the bot's own BNB if it
+  holds some, and otherwise is charged to its cash at BNB's current price.
+- **Price cap.** Orders are limit orders that fill immediately or are cancelled (IOC), at most
+  `live.max_slippage` (1%) beyond the last price; emergency exits accept `emergency_max_slippage` (5%).
+  Whatever does not fill inside the cap stays unfilled; an incomplete emergency exit is retried every poll.
+- The client-order-id lookup and fee handling were checked against ccxt's Binance code. Other exchanges
+  may name these fields differently.
+
 ## Files
 
 | Path | Purpose |
@@ -249,5 +312,5 @@ exchange account**. Paper-trade first, then start with a small `initial_capital`
 | `cryptobot/universe.py` | Point-in-time coin universe (survivorship check) |
 | `cryptobot/research.py` | Trial log, method fingerprint, design freeze |
 | `research/` | `trials.jsonl` and `freeze.json` – keep these |
-| `cryptobot/trader.py`, `broker.py` | Unattended loop; paper and live execution |
+| `cryptobot/trader.py`, `broker.py`, `alerts.py` | Unattended loop; paper and live execution; alerts |
 | `data/`, `state/`, `reports/` | Price cache, bot state and logs, audit output |

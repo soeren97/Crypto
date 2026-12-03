@@ -246,8 +246,8 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
              "equal_weight_oos": compute_metrics(ew_eq.loc[oos_eq.index[0]:])}
 
     # ---- stress tests on the current parameters ----------------------------
-    def variant(label, **kw):
-        m = compute_metrics(run_backtest(panel, params, cfg, signals=signals, record=False, **kw).equity)
+    def variant(label, run_cfg=None, **kw):
+        m = compute_metrics(run_backtest(panel, params, run_cfg or cfg, signals=signals, record=False, **kw).equity)
         return {"label": label, "cagr": m["cagr"], "max_drawdown": m["max_drawdown"], "sharpe": m["sharpe"]}
 
     stress = [
@@ -256,6 +256,9 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
         variant("Trading costs x3", cost_mult=3.0),
         variant("Orders filled one day late", exec_delay=1),
         variant("Circuit breaker switched off", risk_override={"breaker_drawdown": 9.9}),
+        # market impact grows with order size, so a bigger account earns less per unit
+        variant("Account 10x larger", run_cfg=dict(cfg, initial_capital=10 * float(cfg["initial_capital"]))),
+        variant("Account 100x larger", run_cfg=dict(cfg, initial_capital=100 * float(cfg["initial_capital"]))),
     ]
     cash_yield = float(cfg.get("cash_yield", 0.0))
     if cash_yield > 0:

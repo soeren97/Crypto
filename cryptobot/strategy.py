@@ -40,7 +40,8 @@ def compute_signals(panel: dict[str, pd.DataFrame], params: dict, risk: dict, re
     regime = sum((btc > btc.rolling(w, min_periods=w).mean()).astype(float) for w in rws) / len(rws)
 
     has_history = close.notna().cumsum() >= int(risk["min_history_days"])
-    liquid = panel["quote_volume"].rolling(30, min_periods=30).median() >= float(risk["min_quote_volume"])
+    adv = panel["quote_volume"].rolling(30, min_periods=30).median()  # typical daily turnover in the quote currency
+    liquid = adv >= float(risk["min_quote_volume"])
     allowed = has_history & liquid
     if "member" in panel:  # dynamic universe: only coins that are in it on that day
         allowed &= panel["member"].reindex_like(close).fillna(False).astype(bool)
@@ -49,7 +50,23 @@ def compute_signals(panel: dict[str, pd.DataFrame], params: dict, risk: dict, re
     strength = (trend * mom).mul(regime, axis=0).where(allowed, 0.0).where(score.notna(), 0.0).fillna(0.0)
     eligible = strength >= float(risk.get("min_strength", 0.25))
     return {"score": score, "vol": vol, "eligible": eligible, "strength": strength.where(eligible, 0.0),
-            "regime": regime, "ret": ret}
+            "regime": regime, "ret": ret, "adv": adv}
+
+
+def impact_factors(vol, adv, coef: float) -> np.ndarray:
+    """Per-coin factor k for square-root market impact: an order of value Q (quote
+    currency) pays slippage + k * sqrt(Q) on top of the price, with
+    k = coef * daily volatility / sqrt(typical daily turnover).
+
+    So a coin that is twice as volatile, or an order four times larger relative to
+    the coin's turnover, costs twice as much impact. coef = 0 gives the old flat
+    slippage. Callers forward-fill volatility and turnover, so a coin whose data
+    stopped keeps its last known factor; anything still unknown gets the largest
+    known factor of the day, the cautious choice."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        k = float(coef) * (np.asarray(vol, dtype=float) / math.sqrt(365)) / np.sqrt(np.asarray(adv, dtype=float))
+    finite = np.isfinite(k)
+    return np.where(finite, k, k[finite].max() if finite.any() else 0.0)
 
 
 def return_window(ret: pd.DataFrame | np.ndarray, t: int, risk: dict) -> np.ndarray:
@@ -221,11 +238,13 @@ class Engine:
 
 
 def rebalance(cash: float, units: np.ndarray, px: np.ndarray, tw: np.ndarray, mask: np.ndarray,
-              fee: float, slip: float, min_order: float = 0.0):
+              fee: float, slip: float, min_order: float = 0.0, impact: np.ndarray | None = None):
     """Moves a long-only spot portfolio toward target weights at prices `px`.
 
     Sells first, then buys with whatever cash is actually available, so cash can
     never go below zero and nothing is ever borrowed or shorted.
+    Slippage on an order of value Q in coin i is slip + impact[i] * sqrt(Q)
+    (see impact_factors); without `impact` it is the flat `slip`.
     Returns (cash, units, fills) where fills = [(coin_index, signed_qty, exec_price, fee_paid)].
     """
     units = units.copy()
@@ -233,13 +252,15 @@ def rebalance(cash: float, units: np.ndarray, px: np.ndarray, tw: np.ndarray, ma
     val = np.where(tradable, units * np.where(tradable, px, 0.0), 0.0)
     equity = cash + val.sum()
     delta = np.where(mask & tradable, tw * equity - val, 0.0)
+    k = np.zeros(len(px)) if impact is None else np.nan_to_num(np.asarray(impact, dtype=float))
+    slip_for = lambda i, value: min(slip + k[i] * math.sqrt(max(value, 0.0)), 0.5)  # noqa: E731
     fills = []
 
     for i in np.nonzero(delta < 0)[0]:
         qty = units[i] if tw[i] <= 0 else min(units[i], -delta[i] / px[i])
         if qty <= 0 or (qty * px[i] < min_order and tw[i] > 0):
             continue
-        exec_px = px[i] * (1.0 - slip)
+        exec_px = px[i] * (1.0 - slip_for(i, qty * px[i]))
         paid_fee = qty * exec_px * fee
         cash += qty * exec_px - paid_fee
         units[i] -= qty
@@ -249,14 +270,14 @@ def rebalance(cash: float, units: np.ndarray, px: np.ndarray, tw: np.ndarray, ma
 
     buys = np.nonzero(delta > 0)[0]
     if len(buys):
-        gross = 1.0 + slip
-        need = float(sum(delta[i] for i in buys)) * gross * (1.0 + fee)
+        # cash needed at the slippage of the full-size orders; scaled-down orders slip less, so this is a safe bound
+        need = float(sum(delta[i] * (1.0 + slip_for(i, delta[i])) for i in buys)) * (1.0 + fee)
         scale = 1.0 if need <= cash else max(cash, 0.0) / need
         for i in buys:
             spend = delta[i] * scale
             if spend <= 0 or spend < min_order:
                 continue
-            exec_px = px[i] * gross
+            exec_px = px[i] * (1.0 + slip_for(i, spend))
             qty = spend / px[i]
             paid_fee = qty * exec_px * fee
             cost = qty * exec_px + paid_fee

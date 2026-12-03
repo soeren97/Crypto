@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .strategy import Engine, compute_signals, rebalance, return_window
+from .strategy import Engine, compute_signals, impact_factors, rebalance, return_window
 
 
 @dataclass
@@ -37,6 +37,7 @@ def run_backtest(panel: dict[str, pd.DataFrame], params: dict, cfg: dict, *, sig
     risk = dict(cfg["risk"], **(risk_override or {}))
     fee = cfg["costs"]["fee"] * cost_mult
     slip = cfg["costs"]["slippage"] * cost_mult
+    impact_coef = float(cfg["costs"].get("impact", 0.0)) * cost_mult
     capital = float(cfg["initial_capital"])
     daily_interest = float(cfg.get("cash_yield", 0.0) if cash_yield is None else cash_yield) / 365.0
     close_df = panel["close"]
@@ -51,6 +52,8 @@ def run_backtest(panel: dict[str, pd.DataFrame], params: dict, cfg: dict, *, sig
     V = signals["vol"].to_numpy()
     E = signals["strength"].to_numpy()
     R = signals["ret"].to_numpy()
+    # for impact, a coin whose data stopped keeps its last known volatility and turnover (past data only)
+    Vi, Ai = signals["vol"].ffill().to_numpy(), signals["adv"].ffill().to_numpy()
     T, n = C.shape
     start = min(int(cfg["warmup_days"]), T - 1)
     if start_date is not None:
@@ -74,9 +77,9 @@ def run_backtest(panel: dict[str, pd.DataFrame], params: dict, cfg: dict, *, sig
 
     for t in range(start, T):
         if queue and queue[0][0] <= t:
-            _, tw, mask = queue.pop(0)
+            _, tw, mask, k = queue.pop(0)
             px = np.where(np.isfinite(O[t]), O[t], last_px)
-            cash, units, fills = rebalance(cash, units, px, tw, mask, fee, slip)
+            cash, units, fills = rebalance(cash, units, px, tw, mask, fee, slip, impact=k)
             for i, qty, exec_px, paid in fills:
                 fees_total += paid
                 traded += abs(qty) * exec_px
@@ -105,7 +108,8 @@ def run_backtest(panel: dict[str, pd.DataFrame], params: dict, cfg: dict, *, sig
                                  ret_window=return_window(R, t, risk))
         if engine.halt_hit:
             halt_dates.append(dates[t])
-        queue.append((t + 1 + exec_delay, tw, mask))
+        # impact uses volatility and turnover known at the decision, not at the fill
+        queue.append((t + 1 + exec_delay, tw, mask, impact_factors(Vi[t], Ai[t], impact_coef)))
 
     idx = dates[start:]
     result = BacktestResult(
