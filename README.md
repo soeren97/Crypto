@@ -22,7 +22,7 @@ python -m cryptobot tax        # after-tax estimate, private person or company (
 Other commands: `backtest`, `run --once`, `resume [--rebase]`, `live-check`, `universe` (build the point-in-time
 coin list), `freeze` (mark the design final). Tests: `python -m unittest discover -s tests`.
 
-Needs Python 3.10+ with `numpy` and `pandas` (`pip install -r requirements.txt`; versions are pinned to the ones
+Needs Python 3.11+ with `numpy` and `pandas` (`pip install -r requirements.txt`; versions are pinned to the ones
 the tests and the audit last ran with, so upgrade on purpose).
 
 ## How it decides what to buy
