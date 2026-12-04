@@ -142,6 +142,8 @@ def summarise(ev: pd.DataFrame) -> dict:
         "mean_net": round(float(ev["net"].mean()), 5),
         "mean_net_2x": round(float(ev["net"].mean() - COST), 5),
         "median_net": round(float(ev["net"].median()), 5),
+        # mean of per-day means: what the day-clustered t tests (each day counts once)
+        "day_mean_net": round(float(ev["net"].groupby(ev["day"].to_numpy()).mean().mean()), 5),
         "hit_rate_net": round(float((ev["net"] > 0).mean()), 3),
         "excess_vs_market": round(float(ev["excess"].mean()), 5),
         "vs_matched": round(float((ev["gross"] - ev["matched"]).mean()), 5),
