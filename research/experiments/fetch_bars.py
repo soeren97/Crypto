@@ -20,6 +20,7 @@ sys.path.insert(0, str(st.ROOT))
 from cryptobot.data import _get  # noqa: E402
 
 CUTOFF_MS = int(st.CUTOFF.timestamp() * 1000)
+WORKERS = 16   # ~1 s per request (latency-bound); 16 at a time is ~1/3 of the request-weight limit
 COLS = ["time", "open", "high", "low", "close", "volume", "quote_volume"]
 
 
@@ -58,7 +59,7 @@ def main(interval: str) -> None:
         print(f"[{i}/{len(src)}] {base}: {len(df)} bars"
               + (f" {df['time'].iloc[0]} -> {df['time'].iloc[-1]}" if len(df) else " (none)"), flush=True)
 
-    with ThreadPoolExecutor(max_workers=6) as pool:     # ~1 s per request; 6 at a time stays far below the rate limit
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         for f in [pool.submit(one, i, p) for i, p in enumerate(src, 1)]:
             f.result()
 
