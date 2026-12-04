@@ -193,13 +193,23 @@ def cmd_analyze(cfg, args):
 
 
 def cmd_run(cfg, args):
-    from .trader import Trader
-    trader = Trader(cfg)
-    if args.once:
-        out = trader.run_cycle()
-        print(out if out is not None else "cycle failed - see state/bot.log")
-        return 0 if out is not None else 1
-    trader.run_forever()
+    from .trader import AlreadyRunning, Trader, log, run_lock, setup_logging
+    setup_logging()
+    try:
+        lock = run_lock().acquire()
+    except AlreadyRunning as e:
+        # Expected now and then under Task Scheduler when a cycle (e.g. a recalibration) runs long.
+        log.warning("another cryptobot run is active (%s); not starting a second one", e)
+        return 3
+    try:
+        trader = Trader(cfg)
+        if args.once:
+            out = trader.run_cycle()
+            print(out if out is not None else "cycle failed - see state/bot.log")
+            return 0 if out is not None else 1
+        trader.run_forever()
+    finally:
+        lock.release()
 
 
 def cmd_status(cfg, args):
@@ -233,6 +243,9 @@ def cmd_live_check(cfg, args):
     """Read-only connectivity test for live mode. Places no orders."""
     from .broker import LiveBroker
     broker = LiveBroker(cfg, require_confirmation=False)
+    import ccxt  # type: ignore  # LiveBroker has already checked it is installed
+    print(f"ccxt {ccxt.__version__} - pin this exact version in requirements.txt before trading live "
+          "(the order lookup and fee handling depend on its field names)")
     quote = cfg["live"]["trade_quote"]
     print(f"Connected to {cfg['live']['exchange']}. Free {quote}: {broker.available_cash():,.2f} (bot budget: {cfg['initial_capital']:,.2f})")
     ok = broker.tradable(cfg["universe"])

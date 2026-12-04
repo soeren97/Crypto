@@ -22,7 +22,8 @@ python -m cryptobot tax        # after-tax estimate, private person or company (
 Other commands: `backtest`, `run --once`, `resume [--rebase]`, `live-check`, `universe` (build the point-in-time
 coin list), `freeze` (mark the design final). Tests: `python -m unittest discover -s tests`.
 
-Needs Python 3.10+ with `numpy` and `pandas`.
+Needs Python 3.10+ with `numpy` and `pandas` (`pip install -r requirements.txt`; versions are pinned to the ones
+the tests and the audit last ran with, so upgrade on purpose).
 
 ## How it decides what to buy
 
@@ -420,12 +421,30 @@ To have Windows run it without a terminal open, schedule single cycles instead:
 schtasks /Create /TN cryptobot /SC HOURLY /TR "cmd /c cd /d C:\Code\Misc\Crypto && python -m cryptobot run --once"
 ```
 
+**One process at a time.** `run` holds an operating-system lock on `state/run.lock` for as long as it runs,
+so a scheduled `run --once` that starts while a slow cycle (or a `run` loop) is still going logs a warning
+and exits with code 3 instead of trading alongside it; two processes would each miss the other's orders in
+flight. The lock disappears when the process ends, even in a crash, so there is nothing to clean up.
+`resume` takes the same lock and refuses while the bot runs, because the running bot's next save would put
+the halt back: stop the loop or pause the scheduled task, resume, then start it again.
+
+**Knowing it has stopped.** Alerts only fire while the bot runs, so a stopped bot (PC asleep or rebooted,
+scheduled task broken, process hung) is silent. Set environment variable `CRYPTOBOT_HEARTBEAT_URL` to the
+ping URL of a dead man's switch service (healthchecks.io, an Uptime Kuma push monitor, Better Stack
+heartbeats, Cronitor, ...). Every successful cycle sends a GET there, except when the newest daily candle is
+more than two days old, so a dead data feed also stops the pings. Set the service to warn after a few missed
+pings (with hourly scheduled cycles, a period of 1 hour and a grace time of 2-3 hours). `status` also prints
+`NOT RUNNING?` when the last successful cycle is more than three hours old.
+
+A desktop PC that sleeps is fine for paper trading. For real money, keep the bot on a machine that stays on
+(in Windows power settings, or a small always-on server), since the loss limits are only checked while it runs.
+
 ## Going live (real money)
 
 The live connector uses [ccxt](https://github.com/ccxt/ccxt) and **has not been tested against a real
 exchange account**. Paper-trade first, then start with a small `initial_capital`.
 
-1. `pip install ccxt`
+1. `pip install ccxt`, then pin the exact version that `live-check` prints in `requirements.txt`
 2. Create an exchange API key with **spot trading only – withdrawals disabled**.
 3. Set environment variables `CRYPTOBOT_API_KEY`, `CRYPTOBOT_API_SECRET` (and `CRYPTOBOT_API_PASSWORD`
    if your exchange uses one). Keys are never read from or written to files.

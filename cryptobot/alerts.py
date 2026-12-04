@@ -5,6 +5,12 @@ to the bot log. If the environment variable CRYPTOBOT_ALERT_URL is set, the aler
 is also POSTed there as JSON with a "text" field (which Slack-style incoming
 webhooks and most push services accept). Nothing is sent anywhere else, and a
 failed delivery never stops the bot.
+
+heartbeat() is the other half: alerts only fire while the bot runs, so a bot that has
+stopped (PC asleep or rebooted, scheduled task broken, process hung) says nothing.
+If CRYPTOBOT_HEARTBEAT_URL is set, every successful cycle on fresh data sends a GET
+there. Point it at a dead man's switch service (healthchecks.io, Uptime Kuma push
+monitors, Better Stack heartbeats, Cronitor...) that warns you when pings stop.
 """
 from __future__ import annotations
 
@@ -43,3 +49,20 @@ def send(level: str, title: str, detail: str = "", *, mode: str = "", directory:
         except Exception as e:  # never let an alert channel break trading
             log.warning("could not deliver alert to CRYPTOBOT_ALERT_URL (%s)", e)
     return rec
+
+
+def _get(url: str) -> None:
+    urllib.request.urlopen(url, timeout=10).close()
+
+
+def heartbeat(*, get=None) -> bool:
+    """Pings CRYPTOBOT_HEARTBEAT_URL if set. Returns whether a ping was delivered; never raises."""
+    url = os.environ.get("CRYPTOBOT_HEARTBEAT_URL")
+    if not url:
+        return False
+    try:
+        (get or _get)(url)
+        return True
+    except Exception as e:  # a monitoring outage must not stop trading
+        log.warning("could not ping CRYPTOBOT_HEARTBEAT_URL (%s)", e)
+        return False

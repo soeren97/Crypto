@@ -11,6 +11,9 @@ import logging
 import math
 import os
 import tempfile
+import argparse
+import subprocess
+import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -20,7 +23,9 @@ import numpy as np
 
 from cryptobot import alerts
 from cryptobot import trader as trader_mod
+from cryptobot.__main__ import cmd_run
 from cryptobot.broker import LiveBroker
+from cryptobot.runlock import AlreadyRunning, RunLock
 
 from test_core import make_cfg, make_panel
 
@@ -287,7 +292,7 @@ class TraderHarness(unittest.TestCase):
         self.dir = Path(self.tmp.name)
         self.panel = make_panel()
         self.t = 400
-        env = {k: v for k, v in os.environ.items() if k != "CRYPTOBOT_ALERT_URL"}
+        env = {k: v for k, v in os.environ.items() if k not in ("CRYPTOBOT_ALERT_URL", "CRYPTOBOT_HEARTBEAT_URL")}
         self.patches = [
             mock.patch.dict(os.environ, env, clear=True),
             mock.patch.object(trader_mod, "STATE_DIR", self.dir),
@@ -486,6 +491,83 @@ class Resume(TraderHarness):
         self.assertEqual(st["initial_capital"], 7900.0)
         self.assertEqual(st["original_capital"], 10000.0)
         self.assertEqual(len(st["rebases"]), 1)
+
+
+class SingleInstance(TraderHarness):
+    def test_second_lock_is_refused_until_released(self):
+        first = RunLock(self.dir / "run.lock").acquire()
+        with self.assertRaises(AlreadyRunning) as ctx:
+            RunLock(self.dir / "run.lock").acquire()
+        self.assertIn(f"pid {os.getpid()}", str(ctx.exception))
+        first.release()
+        RunLock(self.dir / "run.lock").acquire().release()
+
+    def test_lock_held_by_another_process_and_freed_when_it_dies(self):
+        path = self.dir / "run.lock"
+        code = f"from cryptobot.runlock import RunLock; import time; lock = RunLock(r'{path}').acquire(); print('held', flush=True); time.sleep(30)"
+        root = Path(__file__).resolve().parents[1]
+        child = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True, cwd=root)
+        try:
+            self.assertEqual(child.stdout.readline().strip(), "held")
+            with self.assertRaises(AlreadyRunning):
+                RunLock(path).acquire()
+        finally:
+            child.kill()  # dies without releasing, like a crash
+            child.wait()
+            child.stdout.close()
+        RunLock(path).acquire().release()
+
+    def test_run_refuses_while_another_run_holds_the_lock(self):
+        with trader_mod.run_lock(), mock.patch.object(trader_mod, "Trader", side_effect=AssertionError("must not start")):
+            self.assertEqual(cmd_run(make_cfg(), argparse.Namespace(once=True)), 3)
+
+    def test_resume_refused_while_bot_runs(self):
+        st = trader_mod.load_state(make_cfg())
+        st.update({"equity": 10200.0, "engine": {"halted": True, "halt_reason": "x", "hwm": 14000.0, "breaker_peak": 14000.0}})
+        (self.dir / "paper.json").write_text(json.dumps(st), encoding="utf-8")
+        with trader_mod.run_lock():
+            self.assertEqual(trader_mod.resume(make_cfg()), 1)
+        self.assertTrue(json.loads((self.dir / "paper.json").read_text(encoding="utf-8"))["engine"]["halted"])
+        self.assertEqual(trader_mod.resume(make_cfg()), 0)
+
+
+class Heartbeat(TraderHarness):
+    def _bot(self):
+        cfg = make_cfg()
+        return self.trader(cfg, trader_mod.make_broker(cfg))
+
+    def _pings(self, run):
+        pings = []
+        with mock.patch.dict(os.environ, {"CRYPTOBOT_HEARTBEAT_URL": "https://example.invalid/ping"}),              mock.patch.object(alerts, "_get", lambda url: pings.append(url)):
+            run()
+        return pings
+
+    def test_successful_cycle_pings(self):
+        bot = self._bot()
+        self.assertEqual(self._pings(bot.run_cycle), ["https://example.invalid/ping"])
+
+    def test_failed_cycle_does_not_ping(self):
+        bot = self._bot()
+        with mock.patch.object(trader_mod, "load_panel", side_effect=ConnectionError("no data")):
+            self.assertEqual(self._pings(bot.run_cycle), [])
+
+    def test_stale_market_data_does_not_ping(self):
+        bot = self._bot()
+        bot.clock = lambda: self.panel["close"].index[self.t] + timedelta(days=5)
+        out = {}
+        self.assertEqual(self._pings(lambda: out.update(bot.run_cycle())), [])
+        self.assertTrue(out["stale"])
+
+    def test_unreachable_monitor_does_not_fail_the_cycle(self):
+        def down(url):
+            raise OSError("down")
+        bot = self._bot()
+        with mock.patch.dict(os.environ, {"CRYPTOBOT_HEARTBEAT_URL": "https://example.invalid/ping"}),              mock.patch.object(alerts, "_get", down):
+            self.assertIsNotNone(bot.run_cycle())
+        self.assertEqual(bot.state["failed_cycles"], 0)
+
+    def test_nothing_sent_without_the_variable(self):
+        self.assertFalse(alerts.heartbeat(get=lambda url: self.fail("sent without CRYPTOBOT_HEARTBEAT_URL")))
 
 
 class Alerts(unittest.TestCase):

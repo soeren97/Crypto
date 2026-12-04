@@ -24,6 +24,7 @@ TRADE_LOG_COLUMNS = ["time_utc", "mode", "coin", "side", "quantity", "price", "q
                      "fee_value", "fee_detail", "order_id", "client_order_id"]
 from .data import load_panel
 from .optimize import fit
+from .runlock import AlreadyRunning, RunLock
 from .strategy import Engine, compute_signals, impact_factors, return_window
 
 log = logging.getLogger("cryptobot")
@@ -38,6 +39,11 @@ def setup_logging() -> None:
         handler.setFormatter(fmt)
         log.addHandler(handler)
     log.setLevel(logging.INFO)
+
+
+def run_lock() -> RunLock:
+    """Held by `run` (for its whole life) and `resume`, so only one of them touches the state at a time."""
+    return RunLock(STATE_DIR / "run.lock")
 
 
 def state_path(mode: str):
@@ -207,9 +213,14 @@ class Trader:
     # -- one cycle ---------------------------------------------------------------
     def run_cycle(self) -> dict | None:
         """run_once, but a failure is counted in the state file (so it also works under
-        Task Scheduler with `run --once`) and raises an alert after repeated failures."""
+        Task Scheduler with `run --once`) and raises an alert after repeated failures.
+        A successful cycle on fresh market data pings CRYPTOBOT_HEARTBEAT_URL, if set, so an
+        outside service can warn when the pings stop (bot stopped, PC asleep, data feed dead)."""
         try:
-            return self.run_once()
+            out = self.run_once()
+            if not out.get("stale"):
+                alerts.heartbeat()
+            return out
         except KeyboardInterrupt:
             raise
         except Exception as e:
@@ -323,7 +334,7 @@ class Trader:
             self._alert("critical", "Emergency exit", f"loss limit hit intraday; equity {equity:,.2f}, positions left {st['units'] or 'none'}")
         if engine.halted:
             log.error("TRADING HALTED: %s. Review, then run `python -m cryptobot resume` to continue.", engine.halt_reason)
-        return {"action": action, "equity": equity, "cash": cash, "fills": len(fills), "halted": engine.halted}
+        return {"action": action, "equity": equity, "cash": cash, "fills": len(fills), "halted": engine.halted, "stale": stale}
 
     def run_forever(self) -> None:
         minutes = float(self.cfg["live"]["poll_minutes"])
@@ -353,6 +364,10 @@ def status(cfg: dict) -> None:
     print(f"Holdings        {st['units'] or 'none'}")
     print(f"All-time high   {eng.get('hwm', start):,.2f}   breaker pauses so far: {eng.get('breaker_trips', 0)}   pause days left: {eng.get('cooldown', 0)}")
     print(f"Parameters      {st.get('params')}")
+    if st.get("updated"):
+        age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(st["updated"])).total_seconds() / 3600
+        if age_h > max(3 * float(cfg["live"]["poll_minutes"]) / 60, 3):
+            print(f"NOT RUNNING?    last successful cycle {age_h:.1f} hours ago")
     if st["pending_orders"]:
         print(f"UNCHECKED       {len(st['pending_orders'])} order(s) from an interrupted cycle; the next run checks them first")
     if st["failed_cycles"]:
@@ -363,7 +378,18 @@ def status(cfg: dict) -> None:
 
 def resume(cfg: dict, rebase: bool = False) -> int:
     """Clears a hard halt. Drawdown limits restart from current equity; the capital floor
-    stays where it is unless `rebase` is given, which moves it and says what that costs."""
+    stays where it is unless `rebase` is given, which moves it and says what that costs.
+    Refused while the bot runs: its next save would put the halt back."""
+    try:
+        with run_lock():
+            return _resume(cfg, rebase)
+    except AlreadyRunning as e:
+        print(f"The bot is running ({e}). Stop it first (and pause the scheduled task, if you use one); "
+              "otherwise its next save would undo the resume.")
+        return 1
+
+
+def _resume(cfg: dict, rebase: bool) -> int:
     path = state_path(cfg["live"]["mode"])
     if not path.exists():
         print("Nothing to resume.")

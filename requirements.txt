@@ -1,4 +1,8 @@
-numpy>=1.26
-pandas>=2.1
-# Only needed for live trading with real money (paper mode and all analysis work without it):
-# ccxt>=4.0
+# Exact versions the tests and the audit were last run with (Python 3.13). Upgrade on purpose:
+# change a pin, run the tests and `analyze`, and commit the new pins with the result.
+numpy==2.3.1
+pandas==2.3.0
+# Only needed for live trading with real money (paper mode and all analysis work without it).
+# Pin the exact version `python -m cryptobot live-check` prints, e.g. ccxt==4.x.y: the order
+# lookup and fee handling depend on its exchange field names, which change between releases.
+# ccxt==
