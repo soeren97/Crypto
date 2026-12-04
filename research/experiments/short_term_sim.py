@@ -1,9 +1,10 @@
-"""Stage 1 of the short-term experiment: event study on 4-hour candles.
+"""Stage 1 of the short-term experiment: event study on 4-hour (default) or 1-hour / 15-minute candles.
 
 Declared in short-term.md (committed before this ran). Research only: reads market data from the main
 checkout, writes short-term.json next to this file, touches nothing else.
 
-    python research/experiments/short_term_sim.py            # from the worktree root
+    python research/experiments/short_term_sim.py            # from the worktree root (4-hour bars)
+    python research/experiments/short_term_sim.py 1h         # part 2: 1-hour bars -> short-term-1h.json
 """
 from __future__ import annotations
 
@@ -25,7 +26,9 @@ if not harness.MAIN_DATA.exists():               # running from a git worktree: 
                             capture_output=True, text=True, check=True).stdout.strip()
     harness.MAIN_DATA = Path(common).parent / "data"
 MAIN_DATA = harness.MAIN_DATA
-H4 = MAIN_DATA / "intraday_4h"
+BAR = "4h"
+BAR_DIR = MAIN_DATA / "intraday_4h"
+OUT = "short-term.json"
 FUND = MAIN_DATA / "funding"
 
 CUTOFF = pd.Timestamp("2026-12-02 00:00")       # holdout starts here: no bar opening at/after it is used
@@ -35,6 +38,7 @@ COST = 0.003                                    # round trip: (0.10% fee + 0.05%
 WIN = 180                                       # 30 days of 4-hour bars
 MINP = 120
 HORIZONS = {"4h": 1, "1d": 6, "3d": 18}
+RUN = ["A_volume_burst_momentum", "B_capitulation_bounce", "C_btc_led_catch_up", "D_negative_funding"]
 
 VARIANTS = {
     "A_volume_burst_momentum": {"buckets": [2, 3, 4], "unit": "z"},
@@ -46,14 +50,28 @@ VARIANTS = {
 
 # ---------------------------------------------------------------- data
 
-def load_4h() -> dict[str, pd.DataFrame]:
+def configure(bar: str) -> None:
+    """Switch every bar-dependent setting (declared in short-term.md, part 2). Thresholds stay in bar units."""
+    global BAR, BAR_DIR, OUT, WIN, MINP, HORIZONS, RUN
+    per_day = int(pd.Timedelta("1D") / pd.Timedelta(bar))
+    BAR, BAR_DIR, OUT = bar, MAIN_DATA / f"intraday_{bar}", f"short-term-{bar}.json"
+    WIN, MINP = 30 * per_day, 20 * per_day
+    if bar == "1h":
+        HORIZONS = {"1h": 1, "4h": 4, "1d": 24, "3d": 72}
+    else:
+        HORIZONS = {"15m": 1, "1h": 4, "4h": 16, "1d": 96}
+    RUN = ["A_volume_burst_momentum", "B_capitulation_bounce", "C_btc_led_catch_up"]
+
+
+def load_bars() -> dict[str, pd.DataFrame]:
     frames = {}
-    for p in sorted(H4.glob("*USDT_4h.csv")):
-        base = p.name[: -len("USDT_4h.csv")]
+    suffix = f"USDT_{BAR}.csv"
+    for p in sorted(BAR_DIR.glob("*" + suffix)):
+        base = p.name[: -len(suffix)]
         df = pd.read_csv(p, parse_dates=["time"]).set_index("time")
         df = df[~df.index.duplicated()]
         frames[base] = df[df.index < CUTOFF]
-    idx = pd.date_range(min(f.index[0] for f in frames.values()), CUTOFF - pd.Timedelta(hours=4), freq="4h")
+    idx = pd.date_range(min(f.index[0] for f in frames.values()), CUTOFF - pd.Timedelta(BAR), freq=BAR)
     return {f: pd.DataFrame({b: d[f] for b, d in frames.items()}).reindex(idx)
             for f in ("open", "close", "quote_volume")}
 
@@ -71,7 +89,7 @@ def member_4h(h: harness.H, idx: pd.DatetimeIndex, bases: list[str]) -> pd.DataF
 
 
 def load_funding(idx: pd.DatetimeIndex, bases: list[str]) -> pd.DataFrame:
-    """Funding rate known at a bar's close (funding time T -> the bar opening at T - 4h)."""
+    """Funding rate known at a bar's close (funding time T -> the bar opening at T - one bar)."""
     smap = json.loads((FUND / "_symbol_map.json").read_text())
     out = pd.DataFrame(np.nan, index=idx, columns=bases)
     for b in bases:
@@ -80,11 +98,14 @@ def load_funding(idx: pd.DatetimeIndex, bases: list[str]) -> pd.DataFrame:
         if not p or not p.exists():
             continue
         f = pd.read_csv(p)
-        t = pd.to_datetime(f["fundingTime"], unit="ms").dt.floor("4h") - pd.Timedelta(hours=4)
+        t = pd.to_datetime(f["fundingTime"], unit="ms").dt.floor(BAR) - pd.Timedelta(BAR)
         s = pd.Series(f["fundingRate"].to_numpy(), index=t)
         s = s[~s.index.duplicated(keep="last")]
         out[b] = s.reindex(idx)
     return out
+
+
+load_4h = load_bars  # name used by short_term_sleeve.py
 
 
 # ---------------------------------------------------------------- signals
@@ -136,6 +157,7 @@ def summarise(ev: pd.DataFrame) -> dict:
         return {"n": 0}
     t, nd = day_clustered_t(ev["net"], ev["day"])
     t2, _ = day_clustered_t(ev["net"] - COST, ev["day"])
+    tx, _ = day_clustered_t(ev["excess"], ev["day"])
     return {
         "n": int(len(ev)), "days": nd,
         "mean_gross": round(float(ev["gross"].mean()), 5),
@@ -147,14 +169,14 @@ def summarise(ev: pd.DataFrame) -> dict:
         "hit_rate_net": round(float((ev["net"] > 0).mean()), 3),
         "excess_vs_market": round(float(ev["excess"].mean()), 5),
         "vs_matched": round(float((ev["gross"] - ev["matched"]).mean()), 5),
-        "t_day_net": round(t, 2), "t_day_net_2x": round(t2, 2),
+        "t_day_net": round(t, 2), "t_day_net_2x": round(t2, 2), "t_day_excess": round(tx, 2),
         "sd": round(float(ev["gross"].std()), 4),
     }
 
 
 def run() -> dict:
     h = harness.setup(ROOT)
-    px = load_4h()
+    px = load_bars()
     idx, bases = px["close"].index, list(px["close"].columns)
     member = member_4h(h, idx, bases)
     member &= px["close"].notna() & px["open"].notna()
@@ -171,7 +193,7 @@ def run() -> dict:
         valid_exit = pd.Series(idx, index=idx).shift(-n).notna().to_numpy()[:, None]
         fwd = fwd.where(valid_exit & member)
         mkt = fwd.mean(axis=1)
-        for name, conv in sigs.items():
+        for name, conv in ((k, sigs[k]) for k in RUN):
             fired = conv.notna() & fwd.notna()
             # matched baseline: same coin, same BTC state, same period, bars where it did not fire
             base_pool = fwd.where(~fired)
@@ -230,6 +252,9 @@ def run() -> dict:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] != "4h":
+        configure(sys.argv[1])
     result = run()
-    (HERE / "short-term.json").write_text(json.dumps(result, indent=1, default=str), encoding="utf-8")
-    print("wrote", HERE / "short-term.json")
+    result["bar"] = BAR
+    (HERE / OUT).write_text(json.dumps(result, indent=1, default=str), encoding="utf-8")
+    print("wrote", HERE / OUT)

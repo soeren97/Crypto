@@ -232,3 +232,51 @@ Not tried, and why: 1-hour or faster candles (not downloaded; nothing at 4 hours
 that survives 0.30% round-trip costs, and faster trading only raises the cost share), order-book or
 trade-flow signals (no history available), shorting (spot only, as the bot), and the BTC-trend filter on
 the bounce (post-hoc; its effect flips between periods).
+
+---
+
+# Part 2: 1-hour candles, then 15-minute if 1-hour does better (declared before running)
+
+**Question:** does seeing the market at a finer grain make these trades work? Two ways it could: the
+entry comes sooner after the move (a 4-hour bar is seen up to 4 hours late), and holds shorter than 4
+hours become possible.
+
+### Data
+
+1-hour (then, if reached, 15-minute) Binance spot candles of the same 79 coins, downloaded with
+[fetch_bars.py](fetch_bars.py) from the same public endpoint the bot uses (`/api/v3/klines`) into the main
+checkout's `data/intraday_1h/` (`intraday_15m/`), gitignored. Nothing on or after 2026-12-02.
+
+### What changes, and what does not
+
+Same runner (`short_term_sim.py 1h`, `short_term_sim.py 15m`), same universe rule, fills, costs (0.30%
+round trip, stress 0.60%), periods, matched baseline and walk-forward top-10% rule as part 1.
+
+- Windows scale with the bar: σ, `Vmed` and β over the previous 30 days of bars (720 at 1 hour, 2880 at 15
+  minutes), at least 20 days.
+- Thresholds and buckets are **unchanged, in units of the bar's own σ**: A `z ≥ 2` and `V ≥ 3·Vmed`; B
+  `z ≤ −2` and `V ≥ 3·Vmed`; C BTC `z ≥ 2` and shortfall ≥ 1; buckets as in part 1.
+- **D (negative funding) is dropped:** funding is paid every 8 hours whatever the candle size, so a finer
+  bar adds nothing to it, and it lost at every horizon in part 1.
+- Holding periods: at 1 hour 1h, 4h, 1d, 3d; at 15 minutes 15m, 1h, 4h, 1d.
+
+Trials: 3 signals × 4 holds = 12 at 1 hour (trials 82–93) and, if run, 12 at 15 minutes (94–105).
+
+### Gate (tightened, using what part 1 showed; every condition on the strongest bucket in the test years)
+
+1. Mean net return per trade **and** per-day mean net return both above 0 at 2x costs.
+2. Day-clustered t-statistic above 2 **at 2x costs** (part 1 left this ambiguous; it is fixed here).
+3. It must pick coins, not only time the market: return above the market average > 0 with a
+   day-clustered t-statistic above 1.
+4. Per-day mean net return of the same bucket in the discovery years (2018–2022) above 0 at 1x costs.
+5. Positive at 2x costs in at least 3 of the 4 test years.
+
+A cell that passes goes to a sleeve test as in part 1, stage 2 (same pool rules and bar, with holds and
+fills in the new bar size), declared before it is run.
+
+### When to go down to 15 minutes
+
+Only if 1 hour does better than 4 hours, meaning either (a) any 1-hour cell passes the gate, or (b) on the
+9 cells both bar sizes share (A, B, C × hold 4h, 1d, 3d), the 1-hour version's strongest bucket has a higher
+per-day mean net return at 2x costs in the test years than the 4-hour version in at least 6 of the 9.
+Otherwise part 2 stops at 1 hour.
