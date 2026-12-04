@@ -1,7 +1,7 @@
 # Short-term trades: only the ones that look likely to pay (research only)
 
 **Date:** 4 December 2026
-**Status:** measured – rejected (stage 1 event study, stage 2 sleeve; verdict at the end)
+**Status:** measured – rejected (part 1: 4-hour bars and a sleeve; part 2: 1-hour bars; 15 minutes not run)
 
 This file is written in two steps, like the other write-ups here. The declaration was committed before any
 result was computed; results and verdict are appended after.
@@ -280,3 +280,67 @@ Only if 1 hour does better than 4 hours, meaning either (a) any 1-hour cell pass
 9 cells both bar sizes share (A, B, C × hold 4h, 1d, 3d), the 1-hour version's strongest bucket has a higher
 per-day mean net return at 2x costs in the test years than the 4-hour version in at least 6 of the 9.
 Otherwise part 2 stops at 1 hour.
+
+## Results, part 2: 1-hour candles (appended after running)
+
+Data: 1-hour candles for all 79 coins (256 MB, `data/intraday_1h/`, coverage matching the 4-hour files).
+Raw output [short-term-1h.json](short-term-1h.json); gate and comparison
+[short-term-1h-decision.json](short-term-1h-decision.json) from
+[short_term_compare.py](short_term_compare.py). The 4-hour run reproduces part 1 exactly with the
+bar-size option added.
+
+### Verdict: no 1-hour cell passes the gate, and 1 hour is not better than 4 hours. 15 minutes was not run.
+
+Strongest bucket, test years 2023 to 2026-12-01 (A and B: |z| ≥ 4; C: shortfall ≥ 3σ). "Per day" is the
+mean of daily means at 2x costs; "t (2x)" and "t vs mkt" are day-clustered; "disc." is the per-day mean
+net return of the same bucket in 2018–2022 at 1x costs; "years" counts test years positive at 2x costs.
+
+| Signal | Hold | Trades | Days | Net | Net, 2x | Per day, 2x | Median net | Hit rate | vs market | t (2x) | t vs mkt | Disc. | Years |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 1h | 1373 | 486 | −0.26% | −0.56% | −0.68% | −0.44% | 38% | −0.02% | −9.83 | −1.07 | −0.51% | 0 |
+| B | 1h | 1430 | 358 | −0.25% | −0.55% | −0.38% | −0.03% | 49% | +0.02% | −5.49 | +0.55 | +0.20% | 0 |
+| C | 1h | 158 | 58 | +0.23% | −0.07% | −0.08% | −0.06% | 48% | +0.21% | −0.39 | +2.48 | −0.28% | 1 |
+| A | 4h | 1373 | 486 | −0.11% | −0.41% | −0.74% | −0.44% | 41% | −0.00% | −7.32 | −1.17 | −0.77% | 1 |
+| B | 4h | 1430 | 358 | −0.02% | −0.32% | −0.26% | +0.06% | 52% | +0.03% | −2.46 | −0.15 | +0.70% | 1 |
+| C | 4h | 158 | 58 | +0.29% | −0.01% | −0.54% | +0.06% | 52% | +0.09% | −1.80 | +0.30 | +1.10% | 1 |
+| A | 1d | 1372 | 485 | +0.25% | −0.05% | −0.77% | −0.65% | 44% | +0.04% | −3.34 | −0.55 | −0.15% | 1 |
+| B | 1d | 1430 | 358 | +1.08% | +0.78% | +0.33% | +0.51% | 55% | +0.07% | +1.37 | −0.80 | +1.21% | 4 |
+| C | 1d | 158 | 58 | −0.09% | −0.39% | −0.05% | −1.01% | 40% | +0.16% | −0.05 | +0.96 | +0.32% | 2 |
+| A | 3d | 1371 | 485 | +1.43% | +1.13% | −0.39% | −0.37% | 48% | +0.16% | −1.08 | −0.98 | +0.83% | 3 |
+| B | 3d | 1430 | 358 | +2.10% | +1.80% | +0.69% | +0.91% | 58% | +0.10% | +1.87 | −1.36 | +1.43% | 4 |
+| C | 3d | 158 | 58 | +2.79% | +2.49% | +2.46% | −0.17% | 49% | +1.24% | +1.91 | +1.55 | +2.52% | 3 |
+
+**Did 1 hour do better than 4 hours?** On the 9 shared cells (per-day mean net return of the strongest
+bucket, test years) the 1-hour version was better in 4 (B 4h by a rounding margin, A 1d, B 1d, C 3d) and
+worse in 5. The declared rule needed 6 of 9 or a passing cell, so part 2 stops at 1 hour.
+
+### What the 1-hour data says
+
+1. **Shorter holds are worse, not better.** Every hold under one day loses after costs at 1 hour, most
+   with strongly negative t-statistics (A at 1 hour: −0.56% a trade at 2x costs, t −9.8). Moves big enough
+   to trigger in one hour partly reverse within the next few hours, and 0.30% a round trip is larger than
+   anything left.
+2. **Entering sooner did not improve the bounce.** B at 3 days, the part 1 candidate, is weaker on 1-hour
+   bars (per day +0.69% at 2x costs against +1.25% on 4-hour bars) and still only times the market: its
+   return over the market average has t −1.36.
+3. **The closest call is C at 3 days (BTC-led catch-up).** It is the only signal so far where the return
+   rises with conviction in both periods (per day, 1x costs: discovery −0.17%, +1.01%, +2.52% across the
+   three buckets; test −0.18%, +0.75%, +2.76%) and that beats the market average (+1.24% a trade, t 1.55).
+   It fails one condition: t at 2x costs is 1.91, not above 2. Reasons not to stretch the rule for it: the
+   median trade loses (−0.17%), so a few large winners carry it; 158 trades on only 58 days in four
+   years; 2022 −9.1% and 2025 −2.4% a trade at 2x costs; and in a split by BTC trend (post-hoc, as in
+   part 1) it made +4.8% a trade with BTC up but −5.0% with BTC down in the test years. With 24 cells now
+   measured on finer bars, one near-miss like this is expected by chance.
+
+### Overall, after part 2
+
+Finer candles do not make selective short-term trading work for this bot. 1 hour was no better than
+4 hours, so going down to 15 minutes, where costs weigh even more on each trade, was not justified by the
+declared rule and was not run.
+
+Trials: 12 in part 1, 1 sleeve, 12 at 1 hour, so `research.prior_trials` would go from 68 to **93** if
+recorded (left to the owner; this branch changes nothing under `cryptobot/`).
+
+If anything is worth a fresh test, it is C at 3 days on 1-hour bars, unchanged, judged only on data after
+the freeze (2026-12-02 onward) once a few months have accrued, as a sleeve with the part 1 stage 2 rules.
+It should not be tuned (for example with a BTC filter) on the data already used here.
