@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pandas as pd
 
 import short_term_sim as st
-from cryptobot.data import _get
+sys.path.insert(0, str(st.ROOT))
+from cryptobot.data import _get  # noqa: E402
 
 CUTOFF_MS = int(st.CUTOFF.timestamp() * 1000)
 COLS = ["time", "open", "high", "low", "close", "volume", "quote_volume"]
@@ -42,11 +44,12 @@ def main(interval: str) -> None:
     out_dir = st.MAIN_DATA / f"intraday_{interval}"
     out_dir.mkdir(exist_ok=True)
     src = sorted((st.MAIN_DATA / "intraday_4h").glob("*USDT_4h.csv"))
-    for i, p in enumerate(src, 1):
+
+    def one(i: int, p: Path) -> None:
         base = p.name[: -len("USDT_4h.csv")]
         dest = out_dir / f"{base}USDT_{interval}.csv"
         if dest.exists():
-            continue
+            return
         first = pd.read_csv(p, usecols=["time"], nrows=1, parse_dates=["time"])["time"].iloc[0]
         df = fetch(base, interval, first)
         tmp = dest.with_suffix(".tmp")
@@ -54,6 +57,10 @@ def main(interval: str) -> None:
         tmp.replace(dest)
         print(f"[{i}/{len(src)}] {base}: {len(df)} bars"
               + (f" {df['time'].iloc[0]} -> {df['time'].iloc[-1]}" if len(df) else " (none)"), flush=True)
+
+    with ThreadPoolExecutor(max_workers=6) as pool:     # ~1 s per request; 6 at a time stays far below the rate limit
+        for f in [pool.submit(one, i, p) for i, p in enumerate(src, 1)]:
+            f.result()
 
 
 if __name__ == "__main__":
