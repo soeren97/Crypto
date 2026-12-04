@@ -221,7 +221,7 @@ skipped because all five slots were full.
 Short-term trading taken only on strong signals does not help this bot. Of four signal families at three
 holding periods, none showed net returns that reliably rise with signal strength in both the discovery and
 the test years. The one cell that passed the declared stage-1 gate (3-day capitulation bounce) is a bet on
-the whole market rebouncing after a crash; as a sleeve it lost 62% in 2022, and adding it at any pool size
+the whole market rebounding after a crash; as a sleeve it lost 62% in 2022, and adding it at any pool size
 lowered the account's Sharpe ratio and deepened its drawdown.
 
 This branch changes nothing under `cryptobot/`, `model.json`, `config.json` or `research/trials.jsonl`, and
