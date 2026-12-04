@@ -344,3 +344,13 @@ recorded (left to the owner; this branch changes nothing under `cryptobot/`).
 If anything is worth a fresh test, it is C at 3 days on 1-hour bars, unchanged, judged only on data after
 the freeze (2026-12-02 onward) once a few months have accrued, as a sleeve with the part 1 stage 2 rules.
 It should not be tuned (for example with a BTC filter) on the data already used here.
+
+---
+
+# Part 3: 15-minute candles (run at the owner's request)
+
+The declared rule above said to stop at 1 hour. On 4 December the owner asked for 15-minute candles anyway
+("short term only works on shorter term"). Nothing else changes: signals, thresholds, windows (30 days =
+2880 bars), holds (15m, 1h, 4h, 1d), costs and the tightened part 2 gate are exactly as declared in part 2,
+before any 1-hour result was seen. Trials 94–105. The comparison is made against both the 4-hour and the
+1-hour results on the holds they share.

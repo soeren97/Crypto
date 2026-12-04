@@ -1,6 +1,7 @@
 """Part 2 decision rules (declared in short-term.md, part 2): gate per cell, and finer bar vs 4-hour.
 
     python research/experiments/short_term_compare.py 1h        # reads short-term.json and short-term-1h.json
+    python research/experiments/short_term_compare.py 15m 1h    # 15-minute against the 1-hour results
 """
 from __future__ import annotations
 
@@ -38,20 +39,20 @@ def gate(cell: dict) -> dict:
             "checks": checks, "pass": all(checks.values())}
 
 
-def main(bar: str) -> dict:
+def main(bar: str, against: str = "4h") -> dict:
     fine = json.loads((HERE / f"short-term-{bar}.json").read_text())["results"]
-    coarse = json.loads((HERE / "short-term.json").read_text())["results"]
+    coarse = json.loads((HERE / ("short-term.json" if against == "4h" else f"short-term-{against}.json")).read_text())["results"]
     gates = {k: gate(v) for k, v in fine.items()}
     shared, wins = [], 0
     for k, v in fine.items():
-        if k in coarse and k.split("|")[1] in ("4h", "1d", "3d"):
+        if k in coarse:
             f = v["test"][strongest_key(v)].get("day_mean_net")
             c = coarse[k]["test"][strongest_key(coarse[k])].get("day_mean_net")
             better = f is not None and c is not None and f > c       # same cost on both sides, so 1x = 2x ordering
             wins += better
             shared.append({"cell": k, f"{bar}_per_day_net_2x": None if f is None else round(f - COST, 5),
-                           "4h_per_day_net_2x": None if c is None else round(c - COST, 5), "finer_better": better})
-    out = {"bar": bar, "gate": gates, "cells_passing": [k for k, g in gates.items() if g["pass"]],
+                           f"{against}_per_day_net_2x": None if c is None else round(c - COST, 5), "finer_better": better})
+    out = {"bar": bar, "against": against, "gate": gates, "cells_passing": [k for k, g in gates.items() if g["pass"]],
            "shared_cells": shared, "finer_better_count": wins, "shared_count": len(shared)}
     out["go_finer"] = bool(out["cells_passing"]) or (len(shared) == 9 and wins >= 6)
     for k, g in gates.items():
@@ -63,12 +64,12 @@ def main(bar: str) -> dict:
         else:
             print(f"{k:<30} no events")
     for s in shared:
-        print(f"  {s['cell']:<30} {bar} {s[f'{bar}_per_day_net_2x']:+.4f} vs 4h {s['4h_per_day_net_2x']:+.4f} "
+        print(f"  {s['cell']:<30} {bar} {s[f'{bar}_per_day_net_2x']:+.4f} vs {against} {s[f'{against}_per_day_net_2x']:+.4f} "
               f"{'finer better' if s['finer_better'] else ''}")
     print(f"cells passing: {out['cells_passing']}; finer better in {wins}/{len(shared)}; go finer: {out['go_finer']}")
-    (HERE / f"short-term-{bar}-decision.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (HERE / f"short-term-{bar}-vs-{against}.json" if against != "4h" else HERE / f"short-term-{bar}-decision.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     return out
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "1h")
+    main(sys.argv[1] if len(sys.argv) > 1 else "1h", sys.argv[2] if len(sys.argv) > 2 else "4h")

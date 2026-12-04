@@ -1,5 +1,6 @@
 {
  "bar": "1h",
+ "against": "4h",
  "gate": {
   "A_volume_burst_momentum|1h": {
    "bucket": "[4,inf)",
