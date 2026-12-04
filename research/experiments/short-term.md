@@ -1,7 +1,7 @@
 # Short-term trades: only the ones that look likely to pay (research only)
 
 **Date:** 4 December 2026
-**Status:** declared – results appended below once run
+**Status:** measured – rejected (stage 1 event study, stage 2 sleeve; verdict at the end)
 
 This file is written in two steps, like the other write-ups here. The declaration was committed before any
 result was computed; results and verdict are appended after.
@@ -177,3 +177,58 @@ One sleeve, **trial 81** (the 12 stage-1 variants are trials 69–80). Runner: `
 - **Bar** (the repo's): at p = 20%, combined walk-forward Sharpe at least about 0.05 above the trend method
   alone, worst drawdown no more than 2 points deeper, still above the trend method at 2x costs and with
   the late fill, and the gain not carried by one year. Trades per year are reported (every sale is taxed).
+
+## Results, stage 2 (appended after running)
+
+Runner: [short_term_sleeve.py](short_term_sleeve.py); raw output [short-term-sleeve.json](short-term-sleeve.json).
+Trend method alone, walk-forward 2020-03-04 to 2026-12-01: 18.2% a year, Sharpe 1.39, worst drawdown 12.4%.
+
+### Verdict: rejected. The sleeve makes the account worse at every pool size.
+
+Combined account, walk-forward window (growth a year / Sharpe / worst drawdown):
+
+| Pool size | Sleeve, base costs | Sleeve, 2x costs | Sleeve, one bar late | Pool held as cash |
+|---|---|---|---|---|
+| 10% | 17.2% / 1.35 / 16.0% | 17.0% / 1.33 / 16.0% | 17.1% / 1.34 / 14.7% | 17.0% / 1.38 / 11.8% |
+| 20% | 16.2% / 1.26 / 19.8% | 15.8% / 1.24 / 19.8% | 16.0% / 1.25 / 17.2% | 15.7% / 1.37 / 11.1% |
+| 30% | 15.1% / 1.15 / 23.8% | 14.6% / 1.11 / 23.8% | 14.8% / 1.13 / 19.9% | 14.3% / 1.35 / 10.3% |
+
+At 20% the Sharpe ratio falls from 1.39 to 1.26 (the bar asked for +0.05) and the worst drawdown deepens
+from 12.4% to 19.8% (the bar allowed 2 points). It fails every part of the bar.
+
+The sleeve on its own, 2018-01-01 to 2026-12-01, base costs: 1.2% a year, Sharpe 0.19, **worst drawdown
+66.7%**, 452 trades (28–64 a year), mean trade +0.44%, median −0.06%, hit rate 49%; 168 signals were
+skipped because all five slots were full.
+
+| Year | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|
+| Sleeve (base costs) | −21.0% | −3.6% | −6.2% | +72.3% | −62.0% | −4.1% | +45.9% | +55.2% | +9.7% |
+| Sleeve (2x costs) | −22.3% | −7.3% | −9.7% | +67.2% | −63.0% | −7.4% | +41.4% | +51.0% | +6.7% |
+| Combined, 20% pool | | | +16.6% | +58.4% | −12.4% | +14.7% | +26.9% | +9.2% | +6.8% |
+| Trend method alone | | | +23.0% | +55.8% | −2.2% | +16.2% | +25.7% | +5.7% | +6.5% |
+
+- **It earns in rebounds and loses in real bear markets.** 2021, 2024 and 2025 were very good; 2018 and
+  2022 lost most of the pool. The worst single trade was LUNA bought on 9 May 2022 (−99.9%, a fifth of the
+  pool): the signal "this coin just crashed on huge volume" cannot tell a capitulation from a collapse.
+  2022 would still have been about −50% without it.
+- **It does not fill the trend method's flat years.** 2025 and 2026 were up for the sleeve, but 2022 (the
+  trend method's only losing year) was its worst, and in 2023 it lost while the trend method made 16%.
+- **Stage 1 flattered it.** The event study averaged trades; the sleeve has to hold real money through
+  crowded crash days (up to five at once, on the same day) and cannot skip the coins that never recover.
+
+### Overall conclusion
+
+Short-term trading taken only on strong signals does not help this bot. Of four signal families at three
+holding periods, none showed net returns that reliably rise with signal strength in both the discovery and
+the test years. The one cell that passed the declared stage-1 gate (3-day capitulation bounce) is a bet on
+the whole market rebouncing after a crash; as a sleeve it lost 62% in 2022, and adding it at any pool size
+lowered the account's Sharpe ratio and deepened its drawdown.
+
+This branch changes nothing under `cryptobot/`, `model.json`, `config.json` or `research/trials.jsonl`, and
+the freeze is untouched. Trials used: 12 stage-1 variants plus 1 sleeve, so `research.prior_trials` would go
+from 68 to **81** if recorded (in `cryptobot/config.py`; left to the owner, as that edit lands on main).
+
+Not tried, and why: 1-hour or faster candles (not downloaded; nothing at 4 hours suggests a faster edge
+that survives 0.30% round-trip costs, and faster trading only raises the cost share), order-book or
+trade-flow signals (no history available), shorting (spot only, as the bot), and the BTC-trend filter on
+the bounce (post-hoc; its effect flips between periods).
