@@ -27,6 +27,7 @@ if not harness.MAIN_DATA.exists():               # running from a git worktree: 
     harness.MAIN_DATA = Path(common).parent / "data"
 MAIN_DATA = harness.MAIN_DATA
 BAR = "4h"
+FREQ = "4h"                                     # pandas frequency of BAR ("15m" would mean 15 month-ends)
 BAR_DIR = MAIN_DATA / "intraday_4h"
 OUT = "short-term.json"
 FUND = MAIN_DATA / "funding"
@@ -52,8 +53,9 @@ VARIANTS = {
 
 def configure(bar: str) -> None:
     """Switch every bar-dependent setting (declared in short-term.md, part 2). Thresholds stay in bar units."""
-    global BAR, BAR_DIR, OUT, WIN, MINP, HORIZONS, RUN
-    per_day = int(pd.Timedelta("1D") / pd.Timedelta(bar))
+    global BAR, FREQ, BAR_DIR, OUT, WIN, MINP, HORIZONS, RUN
+    FREQ = bar.replace("m", "min") if bar.endswith("m") else bar
+    per_day = int(pd.Timedelta("1D") / pd.Timedelta(FREQ))
     BAR, BAR_DIR, OUT = bar, MAIN_DATA / f"intraday_{bar}", f"short-term-{bar}.json"
     WIN, MINP = 30 * per_day, 20 * per_day
     if bar == "1h":
@@ -71,7 +73,7 @@ def load_bars() -> dict[str, pd.DataFrame]:
         df = pd.read_csv(p, parse_dates=["time"]).set_index("time")
         df = df[~df.index.duplicated()]
         frames[base] = df[df.index < CUTOFF]
-    idx = pd.date_range(min(f.index[0] for f in frames.values()), CUTOFF - pd.Timedelta(BAR), freq=BAR)
+    idx = pd.date_range(min(f.index[0] for f in frames.values()), CUTOFF - pd.Timedelta(FREQ), freq=FREQ)
     return {f: pd.DataFrame({b: d[f] for b, d in frames.items()}).reindex(idx)
             for f in ("open", "close", "quote_volume")}
 
@@ -98,7 +100,7 @@ def load_funding(idx: pd.DatetimeIndex, bases: list[str]) -> pd.DataFrame:
         if not p or not p.exists():
             continue
         f = pd.read_csv(p)
-        t = pd.to_datetime(f["fundingTime"], unit="ms").dt.floor(BAR) - pd.Timedelta(BAR)
+        t = pd.to_datetime(f["fundingTime"], unit="ms").dt.floor(FREQ) - pd.Timedelta(FREQ)
         s = pd.Series(f["fundingRate"].to_numpy(), index=t)
         s = s[~s.index.duplicated(keep="last")]
         out[b] = s.reindex(idx)

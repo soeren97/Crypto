@@ -1,7 +1,7 @@
 # Short-term trades: only the ones that look likely to pay (research only)
 
 **Date:** 4 December 2026
-**Status:** measured – rejected (part 1: 4-hour bars and a sleeve; part 2: 1-hour bars; 15 minutes not run)
+**Status:** measured – rejected (part 1: 4-hour bars and a sleeve; part 2: 1-hour bars; part 3: 15-minute bars)
 
 This file is written in two steps, like the other write-ups here. The declaration was committed before any
 result was computed; results and verdict are appended after.
@@ -354,3 +354,63 @@ The declared rule above said to stop at 1 hour. On 4 December the owner asked fo
 2880 bars), holds (15m, 1h, 4h, 1d), costs and the tightened part 2 gate are exactly as declared in part 2,
 before any 1-hour result was seen. Trials 94–105. The comparison is made against both the 4-hour and the
 1-hour results on the holds they share.
+
+## Results, part 3: 15-minute candles (appended after running)
+
+Data: 15-minute candles for all 79 coins (1.0 GB, `data/intraday_15m/`, coverage matching the 1-hour
+files). Raw output [short-term-15m.json](short-term-15m.json); gate and comparisons
+[short-term-15m-decision.json](short-term-15m-decision.json) (against 4 hours) and
+[short-term-15m-vs-1h.json](short-term-15m-vs-1h.json). (A first run failed before producing anything:
+pandas reads "15m" as 15 month-ends; the runner now converts it to "15min".)
+
+### Verdict: no 15-minute cell passes the gate. Shorter is worse, not better.
+
+Strongest bucket, test years 2023 to 2026-12-01, columns as in part 2 ("Gross" before costs).
+
+| Signal | Hold | Trades | Days | Gross | Net, 2x | Per day, 2x | Median net | Hit rate | vs market | t (2x) | t vs mkt | Disc. | Years |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 15m | 5242 | 933 | +0.02% | −0.58% | −0.69% | −0.38% | 32% | −0.02% | −32.35 | −4.14 | −0.25% | 0 |
+| B | 15m | 5221 | 791 | +0.11% | −0.49% | −0.47% | −0.13% | 43% | +0.01% | −21.59 | +1.30 | −0.08% | 0 |
+| C | 15m | 598 | 156 | −0.09% | −0.69% | −0.59% | −0.33% | 35% | −0.03% | −7.39 | +0.33 | −0.21% | 0 |
+| A | 1h | 5242 | 933 | +0.08% | −0.52% | −0.78% | −0.36% | 39% | −0.01% | −20.53 | −4.37 | −0.30% | 0 |
+| B | 1h | 5221 | 791 | +0.25% | −0.35% | −0.34% | −0.07% | 48% | −0.01% | −9.56 | −0.32 | +0.19% | 0 |
+| C | 1h | 598 | 156 | +0.16% | −0.44% | −0.55% | −0.20% | 42% | +0.03% | −4.19 | +0.67 | −0.20% | 0 |
+| A | 4h | 5242 | 933 | +0.18% | −0.41% | −0.84% | −0.30% | 43% | +0.02% | −14.18 | −3.29 | −0.51% | 0 |
+| B | 4h | 5220 | 790 | +0.37% | −0.23% | −0.18% | +0.07% | 52% | −0.02% | −2.85 | −1.37 | +0.55% | 1 |
+| C | 4h | 598 | 156 | +0.46% | −0.14% | −0.52% | −0.11% | 49% | −0.00% | −2.58 | −0.51 | −0.01% | 2 |
+| A | 1d | 5240 | 932 | +0.85% | +0.25% | −0.89% | −0.21% | 48% | +0.09% | −6.74 | −1.50 | −0.24% | 1 |
+| B | 1d | 5220 | 790 | +1.23% | +0.63% | +0.29% | +0.27% | 53% | −0.02% | +2.11 | −1.37 | +1.19% | 4 |
+| C | 1d | 598 | 156 | +1.33% | +0.73% | +0.02% | +0.06% | 50% | −0.09% | +0.05 | −0.67 | −0.48% | 3 |
+
+Against the 1-hour results on the 9 shared holds (1h, 4h, 1d), 15 minutes was better in 4 and worse in 5;
+against 4 hours on the 6 shared holds (4h, 1d), better in 2.
+
+### What the 15-minute data says
+
+1. **The very short trades lose clearly, and the cause is costs.** Every hold of 4 hours or less loses
+   after costs, with t-statistics far below zero (A at 15 minutes: t −32). The signals are not useless
+   before costs: for B held 15 minutes, gross return rises with conviction (+0.02%, +0.06%, +0.11% across
+   the three buckets; +0.18% for the walk-forward top 10%). But the round trip costs 0.30%, and even the
+   most selective bucket earns well under that. Breaking even would need a round trip below about 0.1%
+   (roughly maker-only fills at a high fee tier with no slippage), far from this bot's market orders at
+   the standard tier.
+2. **The one row that clears most of the gate is the same market rebound again.** B on 15-minute bars held
+   1 day passes four of five conditions (+0.29% a trade per day at 2x costs, t 2.11, positive in all four
+   test years, positive in 2018–2022), but not "picks coins": its return over the market average is
+   −0.02% (t −1.37). It is the crash-rebound effect that the part 1 sleeve turned into a 62% loss in 2022,
+   and its test-year results are thin (2023 +0.0%, 2025 +0.2%, 2026 +0.1% a trade at 2x costs).
+3. **The near-miss from 1 hour does not carry over.** C (BTC-led catch-up) at 15 minutes is negative or flat
+   at every hold, and the strongest bucket is worse than the middle one.
+
+### Overall, after part 3
+
+Across 4-hour, 1-hour and 15-minute candles (36 signal-and-hold combinations, plus one sleeve), no
+short-term trade taken only on strong signals passes. The idea that short-term trading works best at the
+shortest horizons is contradicted by this data: the shorter the hold, the more surely costs eat the edge,
+even though the strongest signals do predict the direction slightly over 15 minutes. Nothing was found
+that would improve the bot, and nothing under `cryptobot/` was changed.
+
+Trials: 12 (4h) + 1 (sleeve) + 12 (1h) + 12 (15m) = 37, so `research.prior_trials` would go from 68 to
+**105** if recorded (left to the owner). The one candidate named after part 2 (C at 3 days on 1-hour bars,
+to be judged only on post-freeze data) stands as it was; part 3 adds nothing for or against it, since
+15-minute bars were not tested with a 3-day hold.
