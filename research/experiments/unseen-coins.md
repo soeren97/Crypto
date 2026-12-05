@@ -189,7 +189,7 @@ or 12 coins, unlike the real universe, but no choice in the grid rescues the res
 | Day's unseen members, all coins (row 5) | +5.0% | 82% | 0.49 | 93.5% |
 | All unseen coins (`backtest.buy_and_hold`) | −8.4% | 81% | 0.32 | 95.8% |
 | For comparison: day's top-12 of the real universe | +2.7% | 81% | 0.45 | 92.2% |
-| For comparison: all 186 real candidates | +17.6% | 87% | 0.64 | 90.9% |
+| For comparison: all real candidates except BTC (185) | +17.6% | 87% | 0.64 | 90.9% |
 
 The trend rules add a great deal over owning these coins: row 3 turns a basket that lost 47% a year and
 nearly everything at its worst into a small gain with a 28% drawdown. But that is almost all avoidance. The
@@ -267,8 +267,9 @@ long tail it protects capital but earns nothing worth having. That is consistent
   optimistic. The buy-and-hold baskets also just drop a coin after its last day with no loss booked.
 - The equal-weight baskets rebalance daily at no cost; with pump days in the data that flatters them
   (buying the dip and selling the spike every day), so they are not exact benchmarks.
-- The halt is not enforced in the backtest. Rows 2, 3, 5 and 6 breach it (from 2025-10-10, 2026-05-16 and
-  2023-08-17 respectively), so live trading would have stopped there pending a manual resume.
+- The halt is not enforced in the backtest. Every unseen row breaches it (rows 3, 4 and 6a from 2026-05-16,
+  rows 2 and 6b from 2025-10-10, row 5 from 2023-08-17), so live trading would have stopped there pending a
+  manual resume.
 
 ### Side finding
 
