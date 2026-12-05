@@ -85,6 +85,17 @@ to 105 (108 attempts with the 3 logged fingerprints); the deflated Sharpe ratio 
 (the luck bar rises from a Sharpe of 0.93 to 0.98). Data (gitignored, main checkout `data/`): `intraday_1h/` and `intraday_15m/`,
 downloaded with [fetch_bars.py](fetch_bars.py).
 
+## Follow-up: the frozen method on coins it never saw
+
+[unseen-coins.md](unseen-coins.md): a diagnostic of the unchanged method (no trial counted). The 502 coins
+that were never among the 30 most traded (so never shaped a design decision), BTC kept only as the market
+filter. On the 12 most-traded of them each day, with the volume floor removed, the walk-forward period
+gives 1.9% a year, Sharpe 0.23, worst drawdown 27.6% (baseline 19.6%, 1.47, 12.0% on the same slice); it
+lost money in 2024-2026. By the rule declared in advance it **does not generalise**. The protection does:
+an equal-weight basket of the same coins lost 47% a year with a 99.8% drawdown. The pool is chosen with
+hindsight against coins that had big runs, so the test is pessimistic for a trend method. Script
+[unseen_coins.py](unseen_coins.py), raw output [unseen-coins.json](unseen-coins.json).
+
 ## Findings that matter beyond the seven ideas
 
 - **The hour of day matters, partly through the fit.** The unchanged method run on daily candles closing
