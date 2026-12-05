@@ -35,6 +35,8 @@ from .config import DATA_DIR, write_json_atomic
 UNIVERSE_PATH = DATA_DIR / "universe.json"
 ARCHIVE_LISTING = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 LEVERAGED_SUFFIXES = ("UP", "DOWN", "BULL", "BEAR")
+# Binance's 3x BTC tokens were listed under the bare names, with no coin before the suffix.
+LEVERAGED_NAMES = {"BULL", "BEAR"}
 # Tokens that track another asset rather than being one: wrapped or staked coins, gold,
 # and Binance's tokenized shares and ETFs (ticker + "B").
 PEGGED = {"WBTC", "WBETH", "BETH", "WETH", "BTCB", "STETH", "BNSOL", "PAXG", "XAUT", "BTCST",
@@ -45,6 +47,14 @@ GAP_SPLIT_DAYS = 7
 # Typical yearly volatility (median over 90-day windows) below this = stablecoin or fiat. The
 # median, not the whole-history figure, so a stablecoin that later broke its peg (UST) is caught.
 MIN_REAL_VOL = 0.30
+# Tokenized shares and ETFs (ticker + "B", e.g. NVDAB, from mid-2026) barely move on weekends, when their
+# stock market is closed: their median weekend move is at most 0.56 of the Tuesday-Thursday one, against
+# 0.65 or more for every crypto coin whose ticker ends in B (ARB, BNB, TRB, SHIB, ...). Measured 6 Dec 2026.
+SHARE_WEEKEND_RATIO = 0.60
+MIN_WEEKEND_DAYS = 8
+# A price jump this large across missing days is a token swap or redenomination (COCOS x1295, QUICK /1000,
+# BNX /110), not a market move: the history is split there, as at a long gap.
+SWAP_JUMP = 20.0
 
 
 def list_archive_symbols(quote: str) -> list[str]:
@@ -65,7 +75,19 @@ def list_archive_symbols(quote: str) -> list[str]:
     return sorted({s for s in symbols if s.endswith(quote) and len(s) > len(quote)})
 
 
+def weekend_ratio(close: pd.Series) -> float:
+    """Median absolute daily move on Saturdays and Sundays over that on Tuesdays to Thursdays."""
+    moves = np.log(close).diff().abs().dropna()
+    days = moves.index.dayofweek
+    weekend, midweek = moves[days >= 5], moves[(days >= 1) & (days <= 3)]
+    if len(weekend) < MIN_WEEKEND_DAYS or len(midweek) < MIN_WEEKEND_DAYS or not midweek.median() > 0:
+        return float("nan")
+    return float(weekend.median() / midweek.median())
+
+
 def exclusion_reason(base: str, all_bases: set[str], df: pd.DataFrame | None) -> str:
+    if base in LEVERAGED_NAMES:
+        return "leveraged token"
     for suffix in LEVERAGED_SUFFIXES:
         if base.endswith(suffix) and base[: -len(suffix)] in all_bases:
             return "leveraged token"
@@ -76,21 +98,30 @@ def exclusion_reason(base: str, all_bases: set[str], df: pd.DataFrame | None) ->
     vol = float((df["close"].pct_change().rolling(90, min_periods=30).std() * math.sqrt(365)).median())
     if not np.isfinite(vol) or vol < MIN_REAL_VOL:
         return "stablecoin or fiat"
+    if base.endswith("B") and weekend_ratio(df["close"]) < SHARE_WEEKEND_RATIO:
+        return "tokenized share or ETF"
     return ""
 
 
 def split_at_gaps(df: pd.DataFrame, coin: str) -> dict[str, pd.DataFrame]:
-    """Splits a history with a long gap into separate coins (the old one gets a ~year suffix)."""
+    """Splits a history into separate coins at a long gap (delisted, ticker later reused) or at a token
+    swap (missing days with a price jump of SWAP_JUMP or more); earlier parts get a ~year suffix."""
     idx = df.index
     if len(idx) < 2:
         return {coin: df}
-    gaps = np.nonzero(np.diff(idx.values).astype("timedelta64[D]").astype(int) > GAP_SPLIT_DAYS)[0]
+    days = np.diff(idx.values).astype("timedelta64[D]").astype(int)
+    jump = np.abs(np.diff(np.log(df["close"].to_numpy(dtype=float)))) if "close" in df else np.zeros(len(days))
+    swap = (days > 1) & (np.nan_to_num(jump) > math.log(SWAP_JUMP))
+    gaps = np.nonzero((days > GAP_SPLIT_DAYS) | swap)[0]
     if not len(gaps):
         return {coin: df}
     out, start = {}, 0
     for g in gaps:
         part = df.iloc[start: g + 1]
-        out[f"{coin}~{part.index[-1].year}"] = part
+        name = f"{coin}~{part.index[-1].year}"
+        while name in out:  # two splits in one year
+            name += "b"
+        out[name] = part
         start = g + 1
     out[coin] = df.iloc[start:]
     return out

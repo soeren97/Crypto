@@ -133,12 +133,22 @@ trader selling everything when BTC's newest candle was late, fixed in `trader.wi
 and `data.load_panel` (one fetch cutoff). Still open there: a held coin whose own update fails is sold
 (`LateHeldCoinCandle`), and `impact_factors` falls back to zero impact when no coin's factor is known.
 
-**Hygiene notes from these runs.** `data/` already holds the 2026-12-03 candle, inside the holdout, and
-`harness.panel` / `load_panel(update=False)` does not cut it off; the four studies above cut at 2026-12-02
-themselves. `model.json`'s stored walk-forward figures (18.23%, Sharpe 1.399) predate the impact cost model;
-the current code gives 18.16%, 1.394. `universe.py` lets ~93 Binance tokenized shares and ETFs and BULL/BEAR
-tokens through, and `split_at_gaps` misses token swaps inside gaps under 7 days (COCOS, DREP, BNX, QUICK,
-SUN); none is in the current universe.
+**Hygiene notes from these runs.** `data/` already held the 2026-12-03 candle, inside the holdout, and
+`harness.panel` passed it through; the four studies above cut at 2026-12-02 themselves. Fixed 6 December:
+the harness now ends every panel at the freeze's `holdout_start` (`holdout=True` to opt in, `h.cut()` for
+panels built another way). `model.json`'s stored walk-forward figures (18.23%, Sharpe 1.399) predate the
+impact cost model; the current code gives 18.16%, 1.394 (still open: they refresh at the next `fit`).
+
+**Universe filters fixed (6 December).** `universe.py` let 93 Binance tokenized shares and ETFs and the bare
+BULL/BEAR tokens through, and `split_at_gaps` missed token swaps inside gaps under 7 days (COCOS, DREP, BNX,
+QUICK, SUN). Now a ticker ending in B whose median weekend move is under 0.6 of its midweek move is a share
+(the 93 score 0.09-0.55; ARB, the lowest crypto coin ending in B, 0.65), BULL/BEAR are leveraged tokens, and
+a jump of 20x or more across missing days splits the history. Rebuilt offline from the cached candles, the
+candidate list is the same 186 coins and the full backtest is identical to the cent (37,574.29, 2,136
+orders); only the 95 excluded names change. Since `universe.py` is a method file the fingerprint changed
+(9bef1ce88dc0 to 44935109dc9d) and the method was frozen again: the holdout now starts after 2026-12-03.
+No variant was tried, so `research.prior_trials` is unchanged; the next `analyze` logs the new fingerprint
+as one more attempt.
 
 ## Findings that matter beyond the seven ideas
 
