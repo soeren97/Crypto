@@ -121,6 +121,16 @@ by knowing in advance whether the market will rise (hold more) or fall (short or
 that holds last period's winner makes 11–13% a year long-only (Sharpe about 0.9–1.0), below the current
 method's 18.2%. Its 4 settings bring `research.prior_trials` to 68 (71 attempts, deflated Sharpe 88.9%).
 
+### Tried and rejected: short-term trades on strong signals only
+
+Trades held 15 minutes to 3 days, taken only when a signal is unusually strong (a rise or crash on heavy
+volume, coins lagging a strong BTC move, negative funding), were tested on 4-hour, 1-hour and 15-minute
+candles ([short-term.md](research/experiments/short-term.md)). None passed. Holds of 4 hours or less lose
+to the 0.30% round trip at every candle size; the best-looking 1–3 day trade (buying a crash) is the whole
+market rebounding, and as a sleeve it lost 62% in 2022 and lowered the combined Sharpe from 1.39 to 1.26.
+Finer candles did not help. Its 37 variants bring `research.prior_trials` to 105 (108 attempts, deflated
+Sharpe 85.8%).
+
 ### Measured, not built: spot plus short futures (collecting funding)
 
 Holding a coin and shorting the same amount in perpetual futures was simulated on Binance funding-rate

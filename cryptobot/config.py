@@ -88,8 +88,10 @@ DEFAULTS: dict = {
         # vs ensemble), 13 dip-buying variants, 18 funding-trade variants (3 sizes x
         # 2 rules x 3 coin sets) and 8 sizing/stop variants measured on 3 Dec 2026,
         # plus 23 variants of seven rejected ideas tested the same day and 4 settings of a
-        # "hold last period's winner" strategy selector (research/experiments/README.md).
-        "prior_trials": 68,
+        # "hold last period's winner" strategy selector (research/experiments/README.md),
+        # plus 37 short-term trade variants on 4-hour, 1-hour and 15-minute candles
+        # (4 Dec 2026, research/experiments/short-term.md).
+        "prior_trials": 105,
     },
     # --- tax (used only by `python -m cryptobot tax`; does not change the strategy) --
     # Defaults follow skat.dk's guidance for a private person in Denmark (Dec 2026).

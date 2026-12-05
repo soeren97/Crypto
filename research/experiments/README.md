@@ -80,8 +80,9 @@ scripts reproduce the JSON files from the downloaded candles. **Nothing was adop
 - One near-miss, BTC-led catch-up held 3 days on 1-hour bars (t 1.91 at 2x costs, losing median trade), is
   worth judging only on data after the freeze, unchanged.
 
-37 trials (12 at 4 hours, 1 sleeve, 12 at 1 hour, 12 at 15 minutes); `research.prior_trials` is not yet
-raised for them (68 → 105). Data (gitignored, main checkout `data/`): `intraday_1h/` and `intraday_15m/`,
+37 trials (12 at 4 hours, 1 sleeve, 12 at 1 hour, 12 at 15 minutes) raise `research.prior_trials` from 68
+to 105 (108 attempts with the 3 logged fingerprints); the deflated Sharpe ratio falls from 88.9% to 85.8%
+(the luck bar rises from a Sharpe of 0.93 to 0.98). Data (gitignored, main checkout `data/`): `intraday_1h/` and `intraday_15m/`,
 downloaded with [fetch_bars.py](fetch_bars.py).
 
 ## Findings that matter beyond the seven ideas
