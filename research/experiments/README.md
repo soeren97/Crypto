@@ -96,6 +96,50 @@ an equal-weight basket of the same coins lost 47% a year with a 99.8% drawdown. 
 hindsight against coins that had big runs, so the test is pessimistic for a trend method. Script
 [unseen_coins.py](unseen_coins.py), raw output [unseen-coins.json](unseen-coins.json).
 
+## Follow-up: does the ranking predict on coins it was never designed on?
+
+[unseen-ranking.md](unseen-ranking.md): a measurement, not a variant (no trial counted). On 407 coins never
+among the 30 most traded, the score's rank correlation with next week's return is **negative**: −0.082
+(t −6.83) in walk-forward weeks with the BTC filter fully on, and −0.078 (t −2.56) among the 12 most traded
+of them, against +0.094 (t 2.99) on universe members. Negative in every year from 2020 to 2025; trimming
+outliers changes nothing. Checks chosen afterwards: not hindsight (every coin outside the universe at the
+time: −0.072, t −6.8), only partly volatility (−0.055 with volatility held fixed), and coins ranked 13–24
+by volume show no positive signal. The ranking's power is confined to roughly the 12 most-traded coins: no
+support for widening the universe. It reuses the score and splits from ranking-diagnostic.md and adds
+three post-hoc looks, which later experiments built on them should disclose.
+
+## Follow-up: is the real universe lucky or typical?
+
+[random-universes.md](random-universes.md): a diagnostic of the unchanged method at fixed parameters (no
+trial counted). 1,000 random point-in-time 12-coin universes from the 186 candidates, 500 with the volume
+floor off, and 1,000 from all 688 usable coins. Over the walk-forward period the real universe (19.5% a
+year, Sharpe 1.47, drawdown 12.0%) beats 97% of the candidate draws on Sharpe (median 10.1%, Sharpe 0.99)
+and has a shorter longest underwater stretch than every draw. The trend rules still beat equal-weight
+buy-and-hold of each draw's own coins on Sharpe in 96–100% of draws and on drawdown in all; no draw lost
+money, but 14% of the all-coin draws hit the hard halt. The real universe's coins were *worse* to buy and
+hold (2.6% a year) than a typical draw's, so the volume ranking does not win by picking coins that rose;
+its much faster turnover into newly active coins is one untested explanation. A 30-draw full walk-forward
+refit confirms the fixed-parameter picture.
+
+## Follow-up: the paper trader replayed on real history
+
+[real-replay.md](real-replay.md): the unattended trader and paper broker fed real candles one day at a
+time (dynamic universe, `config.json` + `model.json`), compared day by day with `run_backtest`. Identical on
+every day over 2020-03-04 to 2026-12-01 (1,900 orders, 102 stop exits) and in all 12 declared runs,
+including forced breaker trips. The hard halt never fired on real data (the breaker always acted first);
+it is covered on synthetic data. `tests/test_real_replay.py` repeats a short real-data replay and is skipped
+without market data. Edge cases on synthetic prices are in `tests/test_edge_cases.py`; they found the
+trader selling everything when BTC's newest candle was late, fixed in `trader.without_unconfirmed_days`
+and `data.load_panel` (one fetch cutoff). Still open there: a held coin whose own update fails is sold
+(`LateHeldCoinCandle`), and `impact_factors` falls back to zero impact when no coin's factor is known.
+
+**Hygiene notes from these runs.** `data/` already holds the 2026-12-03 candle, inside the holdout, and
+`harness.panel` / `load_panel(update=False)` does not cut it off; the four studies above cut at 2026-12-02
+themselves. `model.json`'s stored walk-forward figures (18.23%, Sharpe 1.399) predate the impact cost model;
+the current code gives 18.16%, 1.394. `universe.py` lets ~93 Binance tokenized shares and ETFs and BULL/BEAR
+tokens through, and `split_at_gaps` misses token swaps inside gaps under 7 days (COCOS, DREP, BNX, QUICK,
+SUN); none is in the current universe.
+
 ## Findings that matter beyond the seven ideas
 
 - **The hour of day matters, partly through the fit.** The unchanged method run on daily candles closing
