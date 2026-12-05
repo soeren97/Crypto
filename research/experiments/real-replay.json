@@ -1,0 +1,4048 @@
+{
+ "full_as_configured": {
+  "run": "full_as_configured",
+  "period": [
+   "2020-03-04",
+   "2026-12-01"
+  ],
+  "gapless_opens": false,
+  "min_order_value": 10.0,
+  "overrides": {},
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 33808.3289599291,
+   "final_equity_bt": 33808.3289599291,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2020-03-05",
+   "tracking_error_per_year": 0.0,
+   "return_live": 2.3808328959929104,
+   "return_bt": 2.3808328959929104,
+   "orders_live": 1900,
+   "orders_bt": 1900,
+   "fees_live": 1272.2080430543278,
+   "fees_bt": 1272.2080430543278,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 102,
+   "stop_events_bt": 102,
+   "decide_equity_max_abs_gap": 0.00018204971775859224,
+   "days": 2463,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 1900,
+   "backtest_fees_check": 1272.208043054329,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "AGIX",
+    "last_candle": "2024-07-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "ALPHA",
+    "last_candle": "2025-07-04",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "BAKE",
+    "last_candle": "2025-09-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "BLZ",
+    "last_candle": "2024-12-25",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "DENT",
+    "last_candle": "2026-04-28",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "EOS",
+    "last_candle": "2025-05-26",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "ERD",
+    "last_candle": "2020-08-31",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTM",
+    "last_candle": "2025-01-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "HOOK",
+    "last_candle": "2026-04-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "ICX",
+    "last_candle": "2026-09-03",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LEND",
+    "last_candle": "2020-10-12",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LINA",
+    "last_candle": "2025-03-28",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LOOM",
+    "last_candle": "2024-08-26",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LRC",
+    "last_candle": "2026-04-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "MATIC",
+    "last_candle": "2024-09-10",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "MKR",
+    "last_candle": "2025-09-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NULS",
+    "last_candle": "2025-04-16",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "OM",
+    "last_candle": "2026-03-02",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "OMG",
+    "last_candle": "2024-06-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "REEF",
+    "last_candle": "2024-08-26",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "REN",
+    "last_candle": "2024-12-10",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "RNDR",
+    "last_candle": "2024-07-22",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SXP",
+    "last_candle": "2026-04-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "TOMO",
+    "last_candle": "2023-11-20",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "TON",
+    "last_candle": "2026-06-30",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "UNFI",
+    "last_candle": "2024-11-06",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "WAVES",
+    "last_candle": "2024-06-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "WRX",
+    "last_candle": "2024-12-25",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "XMR",
+    "last_candle": "2024-02-20",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "YFII",
+    "last_candle": "2023-08-22",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2020-03": {
+    "eq_live": 9862.79442478,
+    "eq_sim": 9862.79442478,
+    "eq_gap": 0.0
+   },
+   "2020-04": {
+    "eq_live": 9747.31136639,
+    "eq_sim": 9747.31136639,
+    "eq_gap": 0.0
+   },
+   "2020-05": {
+    "eq_live": 10036.42576421,
+    "eq_sim": 10036.42576421,
+    "eq_gap": 0.0
+   },
+   "2020-06": {
+    "eq_live": 9975.52220431,
+    "eq_sim": 9975.52220431,
+    "eq_gap": 0.0
+   },
+   "2020-07": {
+    "eq_live": 10969.61840645,
+    "eq_sim": 10969.61840645,
+    "eq_gap": 0.0
+   },
+   "2020-08": {
+    "eq_live": 11500.57851796,
+    "eq_sim": 11500.57851796,
+    "eq_gap": 0.0
+   },
+   "2020-09": {
+    "eq_live": 11001.00910364,
+    "eq_sim": 11001.00910364,
+    "eq_gap": 0.0
+   },
+   "2020-10": {
+    "eq_live": 11228.86658981,
+    "eq_sim": 11228.86658981,
+    "eq_gap": 0.0
+   },
+   "2020-11": {
+    "eq_live": 13325.05196131,
+    "eq_sim": 13325.05196131,
+    "eq_gap": 0.0
+   },
+   "2020-12": {
+    "eq_live": 13778.06646417,
+    "eq_sim": 13778.06646417,
+    "eq_gap": 0.0
+   },
+   "2021-01": {
+    "eq_live": 14922.93885583,
+    "eq_sim": 14922.93885583,
+    "eq_gap": 0.0
+   },
+   "2021-02": {
+    "eq_live": 16880.5035389,
+    "eq_sim": 16880.5035389,
+    "eq_gap": 0.0
+   },
+   "2021-03": {
+    "eq_live": 16951.22098185,
+    "eq_sim": 16951.22098185,
+    "eq_gap": 0.0
+   },
+   "2021-04": {
+    "eq_live": 19385.55768947,
+    "eq_sim": 19385.55768947,
+    "eq_gap": 0.0
+   },
+   "2021-05": {
+    "eq_live": 19423.02249757,
+    "eq_sim": 19423.02249757,
+    "eq_gap": 0.0
+   },
+   "2021-06": {
+    "eq_live": 19423.02249757,
+    "eq_sim": 19423.02249757,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 19423.02249757,
+    "eq_sim": 19423.02249757,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 20639.35600651,
+    "eq_sim": 20639.35600651,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 20253.52422487,
+    "eq_sim": 20253.52422487,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 21227.18345268,
+    "eq_sim": 21227.18345268,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 21199.40242681,
+    "eq_sim": 21199.40242681,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 20912.12381746,
+    "eq_sim": 20912.12381746,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 20912.12381746,
+    "eq_sim": 20912.12381746,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 20912.12381746,
+    "eq_sim": 20912.12381746,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 20900.17528604,
+    "eq_sim": 20900.17528604,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 20676.25137838,
+    "eq_sim": 20676.25137838,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 20676.25137838,
+    "eq_sim": 20676.25137838,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 20676.25137838,
+    "eq_sim": 20676.25137838,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 20676.25137838,
+    "eq_sim": 20676.25137838,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 20676.25137838,
+    "eq_sim": 20676.25137838,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 20617.12149476,
+    "eq_sim": 20617.12149476,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 20652.0823633,
+    "eq_sim": 20652.0823633,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 20482.45515288,
+    "eq_sim": 20482.45515288,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 20482.45515288,
+    "eq_sim": 20482.45515288,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 21517.54059748,
+    "eq_sim": 21517.54059748,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 21548.09291004,
+    "eq_sim": 21548.09291004,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 21684.28030688,
+    "eq_sim": 21684.28030688,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 21335.3775029,
+    "eq_sim": 21335.3775029,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 20798.63160056,
+    "eq_sim": 20798.63160056,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 20412.26603102,
+    "eq_sim": 20412.26603102,
+    "eq_gap": 0.0
+   },
+   "2023-07": {
+    "eq_live": 20115.07408205,
+    "eq_sim": 20115.07408205,
+    "eq_gap": 0.0
+   },
+   "2023-08": {
+    "eq_live": 19854.83454887,
+    "eq_sim": 19854.83454887,
+    "eq_gap": 0.0
+   },
+   "2023-09": {
+    "eq_live": 19871.10862133,
+    "eq_sim": 19871.10862133,
+    "eq_gap": 0.0
+   },
+   "2023-10": {
+    "eq_live": 21092.80470968,
+    "eq_sim": 21092.80470968,
+    "eq_gap": 0.0
+   },
+   "2023-11": {
+    "eq_live": 23074.3305586,
+    "eq_sim": 23074.3305586,
+    "eq_gap": 0.0
+   },
+   "2023-12": {
+    "eq_live": 23895.49026414,
+    "eq_sim": 23895.49026414,
+    "eq_gap": 0.0
+   },
+   "2024-01": {
+    "eq_live": 23250.56536523,
+    "eq_sim": 23250.56536523,
+    "eq_gap": 0.0
+   },
+   "2024-02": {
+    "eq_live": 25572.59020016,
+    "eq_sim": 25572.59020016,
+    "eq_gap": 0.0
+   },
+   "2024-03": {
+    "eq_live": 28062.78630587,
+    "eq_sim": 28062.78630587,
+    "eq_gap": 0.0
+   },
+   "2024-04": {
+    "eq_live": 26723.29142634,
+    "eq_sim": 26723.29142634,
+    "eq_gap": 0.0
+   },
+   "2024-05": {
+    "eq_live": 27100.33540849,
+    "eq_sim": 27100.33540849,
+    "eq_gap": 0.0
+   },
+   "2024-06": {
+    "eq_live": 26685.36499224,
+    "eq_sim": 26685.36499224,
+    "eq_gap": 0.0
+   },
+   "2024-07": {
+    "eq_live": 26719.90809161,
+    "eq_sim": 26719.90809161,
+    "eq_gap": 0.0
+   },
+   "2024-08": {
+    "eq_live": 26231.67332624,
+    "eq_sim": 26231.67332624,
+    "eq_gap": 0.0
+   },
+   "2024-09": {
+    "eq_live": 26080.56134515,
+    "eq_sim": 26080.56134515,
+    "eq_gap": 0.0
+   },
+   "2024-10": {
+    "eq_live": 25749.03626988,
+    "eq_sim": 25749.03626988,
+    "eq_gap": 0.0
+   },
+   "2024-11": {
+    "eq_live": 30864.19179786,
+    "eq_sim": 30864.19179786,
+    "eq_gap": 0.0
+   },
+   "2024-12": {
+    "eq_live": 30036.67865182,
+    "eq_sim": 30036.67865182,
+    "eq_gap": 0.0
+   },
+   "2025-01": {
+    "eq_live": 30159.17097675,
+    "eq_sim": 30159.17097675,
+    "eq_gap": 0.0
+   },
+   "2025-02": {
+    "eq_live": 28958.21356632,
+    "eq_sim": 28958.21356632,
+    "eq_gap": 0.0
+   },
+   "2025-03": {
+    "eq_live": 28833.22545216,
+    "eq_sim": 28833.22545216,
+    "eq_gap": 0.0
+   },
+   "2025-04": {
+    "eq_live": 28724.57558495,
+    "eq_sim": 28724.57558495,
+    "eq_gap": 0.0
+   },
+   "2025-05": {
+    "eq_live": 28931.81763795,
+    "eq_sim": 28931.81763795,
+    "eq_gap": 0.0
+   },
+   "2025-06": {
+    "eq_live": 28781.31056333,
+    "eq_sim": 28781.31056333,
+    "eq_gap": 0.0
+   },
+   "2025-07": {
+    "eq_live": 31572.98276511,
+    "eq_sim": 31572.98276511,
+    "eq_gap": 0.0
+   },
+   "2025-08": {
+    "eq_live": 32437.22801597,
+    "eq_sim": 32437.22801597,
+    "eq_gap": 0.0
+   },
+   "2025-09": {
+    "eq_live": 32122.37436746,
+    "eq_sim": 32122.37436746,
+    "eq_gap": 0.0
+   },
+   "2025-10": {
+    "eq_live": 31752.66018486,
+    "eq_sim": 31752.66018486,
+    "eq_gap": 0.0
+   },
+   "2025-11": {
+    "eq_live": 31752.66018486,
+    "eq_sim": 31752.66018486,
+    "eq_gap": 0.0
+   },
+   "2025-12": {
+    "eq_live": 31752.66018486,
+    "eq_sim": 31752.66018486,
+    "eq_gap": 0.0
+   },
+   "2026-01": {
+    "eq_live": 31759.33142658,
+    "eq_sim": 31759.33142658,
+    "eq_gap": 0.0
+   },
+   "2026-02": {
+    "eq_live": 31759.33142658,
+    "eq_sim": 31759.33142658,
+    "eq_gap": 0.0
+   },
+   "2026-03": {
+    "eq_live": 31769.54541225,
+    "eq_sim": 31769.54541225,
+    "eq_gap": 0.0
+   },
+   "2026-04": {
+    "eq_live": 31760.64859476,
+    "eq_sim": 31760.64859476,
+    "eq_gap": 0.0
+   },
+   "2026-05": {
+    "eq_live": 31995.62271487,
+    "eq_sim": 31995.62271487,
+    "eq_gap": 0.0
+   },
+   "2026-06": {
+    "eq_live": 31985.49861283,
+    "eq_sim": 31985.49861283,
+    "eq_gap": 0.0
+   },
+   "2026-07": {
+    "eq_live": 31961.83753322,
+    "eq_sim": 31961.83753322,
+    "eq_gap": 0.0
+   },
+   "2026-08": {
+    "eq_live": 34101.49284788,
+    "eq_sim": 34101.49284788,
+    "eq_gap": 0.0
+   },
+   "2026-09": {
+    "eq_live": 35844.38963344,
+    "eq_sim": 35844.38963344,
+    "eq_gap": 0.0
+   },
+   "2026-10": {
+    "eq_live": 34074.88805281,
+    "eq_sim": 34074.88805281,
+    "eq_gap": 0.0
+   },
+   "2026-11": {
+    "eq_live": 33808.32895993,
+    "eq_sim": 33808.32895993,
+    "eq_gap": 0.0
+   },
+   "2026-12": {
+    "eq_live": 33808.32895993,
+    "eq_sim": 33808.32895993,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 1235.8
+ },
+ "full_matched": {
+  "run": "full_matched",
+  "period": [
+   "2020-03-04",
+   "2026-12-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 0.0,
+  "overrides": {},
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 33810.21706120744,
+   "final_equity_bt": 33810.21706120744,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2020-03-05",
+   "tracking_error_per_year": 0.0,
+   "return_live": 2.381021706120744,
+   "return_bt": 2.381021706120744,
+   "orders_live": 1900,
+   "orders_bt": 1900,
+   "fees_live": 1272.1478304267362,
+   "fees_bt": 1272.1478304267362,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 102,
+   "stop_events_bt": 102,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 2463,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 1900,
+   "backtest_fees_check": 1272.1478304267366,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "AGIX",
+    "last_candle": "2024-07-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "ALPHA",
+    "last_candle": "2025-07-04",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "BAKE",
+    "last_candle": "2025-09-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "BLZ",
+    "last_candle": "2024-12-25",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "DENT",
+    "last_candle": "2026-04-28",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "EOS",
+    "last_candle": "2025-05-26",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "ERD",
+    "last_candle": "2020-08-31",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTM",
+    "last_candle": "2025-01-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "HOOK",
+    "last_candle": "2026-04-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "ICX",
+    "last_candle": "2026-09-03",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LEND",
+    "last_candle": "2020-10-12",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LINA",
+    "last_candle": "2025-03-28",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LOOM",
+    "last_candle": "2024-08-26",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LRC",
+    "last_candle": "2026-04-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "MATIC",
+    "last_candle": "2024-09-10",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "MKR",
+    "last_candle": "2025-09-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NULS",
+    "last_candle": "2025-04-16",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "OM",
+    "last_candle": "2026-03-02",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "OMG",
+    "last_candle": "2024-06-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "REEF",
+    "last_candle": "2024-08-26",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "REN",
+    "last_candle": "2024-12-10",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "RNDR",
+    "last_candle": "2024-07-22",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SXP",
+    "last_candle": "2026-04-01",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "TOMO",
+    "last_candle": "2023-11-20",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "TON",
+    "last_candle": "2026-06-30",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "UNFI",
+    "last_candle": "2024-11-06",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "WAVES",
+    "last_candle": "2024-06-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "WRX",
+    "last_candle": "2024-12-25",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "XMR",
+    "last_candle": "2024-02-20",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "YFII",
+    "last_candle": "2023-08-22",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2020-03": {
+    "eq_live": 9862.65467921,
+    "eq_sim": 9862.65467921,
+    "eq_gap": 0.0
+   },
+   "2020-04": {
+    "eq_live": 9747.32896362,
+    "eq_sim": 9747.32896362,
+    "eq_gap": 0.0
+   },
+   "2020-05": {
+    "eq_live": 10036.88441412,
+    "eq_sim": 10036.88441412,
+    "eq_gap": 0.0
+   },
+   "2020-06": {
+    "eq_live": 9976.10490917,
+    "eq_sim": 9976.10490917,
+    "eq_gap": 0.0
+   },
+   "2020-07": {
+    "eq_live": 10970.57074198,
+    "eq_sim": 10970.57074198,
+    "eq_gap": 0.0
+   },
+   "2020-08": {
+    "eq_live": 11501.41773858,
+    "eq_sim": 11501.41773858,
+    "eq_gap": 0.0
+   },
+   "2020-09": {
+    "eq_live": 11000.88875639,
+    "eq_sim": 11000.88875639,
+    "eq_gap": 0.0
+   },
+   "2020-10": {
+    "eq_live": 11228.11743696,
+    "eq_sim": 11228.11743696,
+    "eq_gap": 0.0
+   },
+   "2020-11": {
+    "eq_live": 13323.76668573,
+    "eq_sim": 13323.76668573,
+    "eq_gap": 0.0
+   },
+   "2020-12": {
+    "eq_live": 13776.92732043,
+    "eq_sim": 13776.92732043,
+    "eq_gap": 0.0
+   },
+   "2021-01": {
+    "eq_live": 14921.1863533,
+    "eq_sim": 14921.1863533,
+    "eq_gap": 0.0
+   },
+   "2021-02": {
+    "eq_live": 16879.41759004,
+    "eq_sim": 16879.41759004,
+    "eq_gap": 0.0
+   },
+   "2021-03": {
+    "eq_live": 16949.73939209,
+    "eq_sim": 16949.73939209,
+    "eq_gap": 0.0
+   },
+   "2021-04": {
+    "eq_live": 19382.28337429,
+    "eq_sim": 19382.28337429,
+    "eq_gap": 0.0
+   },
+   "2021-05": {
+    "eq_live": 19420.42167141,
+    "eq_sim": 19420.42167141,
+    "eq_gap": 0.0
+   },
+   "2021-06": {
+    "eq_live": 19420.42167141,
+    "eq_sim": 19420.42167141,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 19420.42167141,
+    "eq_sim": 19420.42167141,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 20636.60284162,
+    "eq_sim": 20636.60284162,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 20250.15225683,
+    "eq_sim": 20250.15225683,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 21223.91281429,
+    "eq_sim": 21223.91281429,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 21195.23672418,
+    "eq_sim": 21195.23672418,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 20908.20193996,
+    "eq_sim": 20908.20193996,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 20908.20193996,
+    "eq_sim": 20908.20193996,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 20908.20193996,
+    "eq_sim": 20908.20193996,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 20896.12366134,
+    "eq_sim": 20896.12366134,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 20672.13056574,
+    "eq_sim": 20672.13056574,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 20672.13056574,
+    "eq_sim": 20672.13056574,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 20672.13056574,
+    "eq_sim": 20672.13056574,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 20672.13056574,
+    "eq_sim": 20672.13056574,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 20672.13056574,
+    "eq_sim": 20672.13056574,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 20612.91306758,
+    "eq_sim": 20612.91306758,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 20648.27838144,
+    "eq_sim": 20648.27838144,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 20478.24176333,
+    "eq_sim": 20478.24176333,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 20478.24176333,
+    "eq_sim": 20478.24176333,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 21513.30441666,
+    "eq_sim": 21513.30441666,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 21544.15952897,
+    "eq_sim": 21544.15952897,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 21681.14123297,
+    "eq_sim": 21681.14123297,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 21333.5177072,
+    "eq_sim": 21333.5177072,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 20796.82735206,
+    "eq_sim": 20796.82735206,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 20410.78230761,
+    "eq_sim": 20410.78230761,
+    "eq_gap": 0.0
+   },
+   "2023-07": {
+    "eq_live": 20114.12605597,
+    "eq_sim": 20114.12605597,
+    "eq_gap": 0.0
+   },
+   "2023-08": {
+    "eq_live": 19853.80449822,
+    "eq_sim": 19853.80449822,
+    "eq_gap": 0.0
+   },
+   "2023-09": {
+    "eq_live": 19870.21679246,
+    "eq_sim": 19870.21679246,
+    "eq_gap": 0.0
+   },
+   "2023-10": {
+    "eq_live": 21093.30386768,
+    "eq_sim": 21093.30386768,
+    "eq_gap": 0.0
+   },
+   "2023-11": {
+    "eq_live": 23074.55227491,
+    "eq_sim": 23074.55227491,
+    "eq_gap": 0.0
+   },
+   "2023-12": {
+    "eq_live": 23895.71484507,
+    "eq_sim": 23895.71484507,
+    "eq_gap": 0.0
+   },
+   "2024-01": {
+    "eq_live": 23252.24870973,
+    "eq_sim": 23252.24870973,
+    "eq_gap": 0.0
+   },
+   "2024-02": {
+    "eq_live": 25574.76671403,
+    "eq_sim": 25574.76671403,
+    "eq_gap": 0.0
+   },
+   "2024-03": {
+    "eq_live": 28065.42365914,
+    "eq_sim": 28065.42365914,
+    "eq_gap": 0.0
+   },
+   "2024-04": {
+    "eq_live": 26725.57882279,
+    "eq_sim": 26725.57882279,
+    "eq_gap": 0.0
+   },
+   "2024-05": {
+    "eq_live": 27102.09561986,
+    "eq_sim": 27102.09561986,
+    "eq_gap": 0.0
+   },
+   "2024-06": {
+    "eq_live": 26686.12643319,
+    "eq_sim": 26686.12643319,
+    "eq_gap": 0.0
+   },
+   "2024-07": {
+    "eq_live": 26720.06795172,
+    "eq_sim": 26720.06795172,
+    "eq_gap": 0.0
+   },
+   "2024-08": {
+    "eq_live": 26231.47215927,
+    "eq_sim": 26231.47215927,
+    "eq_gap": 0.0
+   },
+   "2024-09": {
+    "eq_live": 26080.63691364,
+    "eq_sim": 26080.63691364,
+    "eq_gap": 0.0
+   },
+   "2024-10": {
+    "eq_live": 25748.7172946,
+    "eq_sim": 25748.7172946,
+    "eq_gap": 0.0
+   },
+   "2024-11": {
+    "eq_live": 30864.07869356,
+    "eq_sim": 30864.07869356,
+    "eq_gap": 0.0
+   },
+   "2024-12": {
+    "eq_live": 30036.10039973,
+    "eq_sim": 30036.10039973,
+    "eq_gap": 0.0
+   },
+   "2025-01": {
+    "eq_live": 30158.67505911,
+    "eq_sim": 30158.67505911,
+    "eq_gap": 0.0
+   },
+   "2025-02": {
+    "eq_live": 28957.9687091,
+    "eq_sim": 28957.9687091,
+    "eq_gap": 0.0
+   },
+   "2025-03": {
+    "eq_live": 28832.9556941,
+    "eq_sim": 28832.9556941,
+    "eq_gap": 0.0
+   },
+   "2025-04": {
+    "eq_live": 28724.95243543,
+    "eq_sim": 28724.95243543,
+    "eq_gap": 0.0
+   },
+   "2025-05": {
+    "eq_live": 28930.76663018,
+    "eq_sim": 28930.76663018,
+    "eq_gap": 0.0
+   },
+   "2025-06": {
+    "eq_live": 28778.96835994,
+    "eq_sim": 28778.96835994,
+    "eq_gap": 0.0
+   },
+   "2025-07": {
+    "eq_live": 31570.86441591,
+    "eq_sim": 31570.86441591,
+    "eq_gap": 0.0
+   },
+   "2025-08": {
+    "eq_live": 32434.20748834,
+    "eq_sim": 32434.20748834,
+    "eq_gap": 0.0
+   },
+   "2025-09": {
+    "eq_live": 32118.46968831,
+    "eq_sim": 32118.46968831,
+    "eq_gap": 0.0
+   },
+   "2025-10": {
+    "eq_live": 31748.71553584,
+    "eq_sim": 31748.71553584,
+    "eq_gap": 0.0
+   },
+   "2025-11": {
+    "eq_live": 31748.71553584,
+    "eq_sim": 31748.71553584,
+    "eq_gap": 0.0
+   },
+   "2025-12": {
+    "eq_live": 31748.71553584,
+    "eq_sim": 31748.71553584,
+    "eq_gap": 0.0
+   },
+   "2026-01": {
+    "eq_live": 31755.3958979,
+    "eq_sim": 31755.3958979,
+    "eq_gap": 0.0
+   },
+   "2026-02": {
+    "eq_live": 31755.3958979,
+    "eq_sim": 31755.3958979,
+    "eq_gap": 0.0
+   },
+   "2026-03": {
+    "eq_live": 31765.19971404,
+    "eq_sim": 31765.19971404,
+    "eq_gap": 0.0
+   },
+   "2026-04": {
+    "eq_live": 31757.30560794,
+    "eq_sim": 31757.30560794,
+    "eq_gap": 0.0
+   },
+   "2026-05": {
+    "eq_live": 31994.25586548,
+    "eq_sim": 31994.25586548,
+    "eq_gap": 0.0
+   },
+   "2026-06": {
+    "eq_live": 31984.10157322,
+    "eq_sim": 31984.10157322,
+    "eq_gap": 0.0
+   },
+   "2026-07": {
+    "eq_live": 31960.4661891,
+    "eq_sim": 31960.4661891,
+    "eq_gap": 0.0
+   },
+   "2026-08": {
+    "eq_live": 34100.53188963,
+    "eq_sim": 34100.53188963,
+    "eq_gap": 0.0
+   },
+   "2026-09": {
+    "eq_live": 35843.1817107,
+    "eq_sim": 35843.1817107,
+    "eq_gap": 0.0
+   },
+   "2026-10": {
+    "eq_live": 34074.45775802,
+    "eq_sim": 34074.45775802,
+    "eq_gap": 0.0
+   },
+   "2026-11": {
+    "eq_live": 33810.21706121,
+    "eq_sim": 33810.21706121,
+    "eq_gap": 0.0
+   },
+   "2026-12": {
+    "eq_live": 33810.21706121,
+    "eq_sim": 33810.21706121,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 1234.8
+ },
+ "as_configured": {
+  "run": "as_configured",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": false,
+  "min_order_value": 10.0,
+  "overrides": {},
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10692.430172020235,
+   "final_equity_bt": 10692.430172020235,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06924301720202353,
+   "return_bt": 0.06924301720202353,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.88664521403017,
+   "fees_bt": 99.88664521403017,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0001220276477444937,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.8866452140301,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39294154,
+    "eq_sim": 10626.39294154,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10427.88686996,
+    "eq_sim": 10427.88686996,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10929.28177479,
+    "eq_sim": 10929.28177479,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10915.15891235,
+    "eq_sim": 10915.15891235,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10761.14966171,
+    "eq_sim": 10761.14966171,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10615.46047017,
+    "eq_sim": 10615.46047017,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10633.50513295,
+    "eq_sim": 10633.50513295,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10546.35950105,
+    "eq_sim": 10546.35950105,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10546.35950105,
+    "eq_sim": 10546.35950105,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11079.61358812,
+    "eq_sim": 11079.61358812,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11095.42243733,
+    "eq_sim": 11095.42243733,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11165.78891898,
+    "eq_sim": 11165.78891898,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10986.39589156,
+    "eq_sim": 10986.39589156,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10710.25320687,
+    "eq_sim": 10710.25320687,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10692.43017202,
+    "eq_sim": 10692.43017202,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 262.5
+ },
+ "real_open_min0": {
+  "run": "real_open_min0",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": false,
+  "min_order_value": 0.0,
+  "overrides": {},
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10692.430172020235,
+   "final_equity_bt": 10692.430172020235,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06924301720202353,
+   "return_bt": 0.06924301720202353,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.88664521403017,
+   "fees_bt": 99.88664521403017,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0001220276477444937,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.8866452140301,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39294154,
+    "eq_sim": 10626.39294154,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10427.88686996,
+    "eq_sim": 10427.88686996,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10929.28177479,
+    "eq_sim": 10929.28177479,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10915.15891235,
+    "eq_sim": 10915.15891235,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10761.14966171,
+    "eq_sim": 10761.14966171,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10615.46047017,
+    "eq_sim": 10615.46047017,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10633.50513295,
+    "eq_sim": 10633.50513295,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10546.35950105,
+    "eq_sim": 10546.35950105,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10546.35950105,
+    "eq_sim": 10546.35950105,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11079.61358812,
+    "eq_sim": 11079.61358812,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11095.42243733,
+    "eq_sim": 11095.42243733,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11165.78891898,
+    "eq_sim": 11165.78891898,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10986.39589156,
+    "eq_sim": 10986.39589156,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10710.25320687,
+    "eq_sim": 10710.25320687,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10692.43017202,
+    "eq_sim": 10692.43017202,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 263.8
+ },
+ "gapless_min10": {
+  "run": "gapless_min10",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 10.0,
+  "overrides": {},
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10692.933985281587,
+   "final_equity_bt": 10692.933985281587,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06929339852815875,
+   "return_bt": 0.06929339852815875,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.88392975469648,
+   "fees_bt": 99.88392975469648,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.88392975469651,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39834312,
+    "eq_sim": 10626.39834312,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10427.54696725,
+    "eq_sim": 10427.54696725,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10929.06116015,
+    "eq_sim": 10929.06116015,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10914.47542439,
+    "eq_sim": 10914.47542439,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10760.50426808,
+    "eq_sim": 10760.50426808,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10614.7147921,
+    "eq_sim": 10614.7147921,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10632.97012928,
+    "eq_sim": 10632.97012928,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10545.60187375,
+    "eq_sim": 10545.60187375,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10545.60187375,
+    "eq_sim": 10545.60187375,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11078.91551264,
+    "eq_sim": 11078.91551264,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11094.88235951,
+    "eq_sim": 11094.88235951,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11165.66723533,
+    "eq_sim": 11165.66723533,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10986.9089214,
+    "eq_sim": 10986.9089214,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10710.75780791,
+    "eq_sim": 10710.75780791,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10692.93398528,
+    "eq_sim": 10692.93398528,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 204.1
+ },
+ "matched": {
+  "run": "matched",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 0.0,
+  "overrides": {},
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10692.933985281587,
+   "final_equity_bt": 10692.933985281587,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06929339852815875,
+   "return_bt": 0.06929339852815875,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.88392975469648,
+   "fees_bt": 99.88392975469648,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.88392975469651,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39834312,
+    "eq_sim": 10626.39834312,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10427.54696725,
+    "eq_sim": 10427.54696725,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10929.06116015,
+    "eq_sim": 10929.06116015,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10914.47542439,
+    "eq_sim": 10914.47542439,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10760.50426808,
+    "eq_sim": 10760.50426808,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10614.7147921,
+    "eq_sim": 10614.7147921,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10632.97012928,
+    "eq_sim": 10632.97012928,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10545.60187375,
+    "eq_sim": 10545.60187375,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10545.60187375,
+    "eq_sim": 10545.60187375,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11078.91551264,
+    "eq_sim": 11078.91551264,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11094.88235951,
+    "eq_sim": 11094.88235951,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11165.66723533,
+    "eq_sim": 11165.66723533,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10986.9089214,
+    "eq_sim": 10986.9089214,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10710.75780791,
+    "eq_sim": 10710.75780791,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10692.93398528,
+    "eq_sim": 10692.93398528,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 205.5
+ },
+ "matched_no_impact": {
+  "run": "matched_no_impact",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 0.0,
+  "overrides": {
+   "costs": {
+    "impact": 0.0
+   }
+  },
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 0.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10698.111756259474,
+   "final_equity_bt": 10698.111756259474,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06981117562594741,
+   "return_bt": 0.06981117562594741,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.90627280936111,
+   "fees_bt": 99.90627280936111,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.90627280936113,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.80501838,
+    "eq_sim": 10626.80501838,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10428.31062929,
+    "eq_sim": 10428.31062929,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10930.08803623,
+    "eq_sim": 10930.08803623,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10915.96028291,
+    "eq_sim": 10915.96028291,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10768.25180519,
+    "eq_sim": 10768.25180519,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10768.25180519,
+    "eq_sim": 10768.25180519,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10768.25180519,
+    "eq_sim": 10768.25180519,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10762.11291493,
+    "eq_sim": 10762.11291493,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10646.86316459,
+    "eq_sim": 10646.86316459,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10646.86316459,
+    "eq_sim": 10646.86316459,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10646.86316459,
+    "eq_sim": 10646.86316459,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10646.86316459,
+    "eq_sim": 10646.86316459,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10646.86316459,
+    "eq_sim": 10646.86316459,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10616.42982301,
+    "eq_sim": 10616.42982301,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10634.79944344,
+    "eq_sim": 10634.79944344,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10547.90731823,
+    "eq_sim": 10547.90731823,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10547.90731823,
+    "eq_sim": 10547.90731823,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11082.07819802,
+    "eq_sim": 11082.07819802,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11098.2455662,
+    "eq_sim": 11098.2455662,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11169.66607244,
+    "eq_sim": 11169.66607244,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10991.51971122,
+    "eq_sim": 10991.51971122,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10715.88363077,
+    "eq_sim": 10715.88363077,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10698.11175626,
+    "eq_sim": 10698.11175626,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 180.1
+ },
+ "matched_cash_yield": {
+  "run": "matched_cash_yield",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 0.0,
+  "overrides": {
+   "cash_yield": 0.04
+  },
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.04,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 11484.759913652611,
+   "final_equity_bt": 11484.759913652611,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 3.3306690738754696e-16,
+   "max_abs_daily_gap_date": "2021-08-27",
+   "tracking_error_per_year": 7.749964628394845e-05,
+   "return_live": 0.14847599136526113,
+   "return_bt": 0.14835014477405295,
+   "orders_live": 390,
+   "orders_bt": 390,
+   "fees_live": 104.86449906638785,
+   "fees_bt": 104.86449906638785,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 390,
+   "backtest_fees_check": 104.8644990663879,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10032.92900825,
+    "eq_sim": 10032.92900825,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10067.06956807,
+    "eq_sim": 10067.06956807,
+    "eq_gap": -0.0
+   },
+   "2021-08": {
+    "eq_live": 10728.72181577,
+    "eq_sim": 10728.72181577,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10559.09868171,
+    "eq_sim": 10559.09868171,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 11096.85291139,
+    "eq_sim": 11096.85291139,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 11087.79414186,
+    "eq_sim": 11087.79414186,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10974.27621336,
+    "eq_sim": 10974.27621336,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 11011.6200372,
+    "eq_sim": 11011.6200372,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 11045.4591547,
+    "eq_sim": 11045.4591547,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 11076.13109833,
+    "eq_sim": 11076.13109833,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10992.85717366,
+    "eq_sim": 10992.85717366,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 11030.26422574,
+    "eq_sim": 11030.26422574,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 11066.58579191,
+    "eq_sim": 11066.58579191,
+    "eq_gap": -0.0
+   },
+   "2022-07": {
+    "eq_live": 11104.24373148,
+    "eq_sim": 11104.24373148,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 11142.02981539,
+    "eq_sim": 11142.02981539,
+    "eq_gap": -0.0
+   },
+   "2022-09": {
+    "eq_live": 11146.67947949,
+    "eq_sim": 11146.67947949,
+    "eq_gap": -0.0
+   },
+   "2022-10": {
+    "eq_live": 11203.47732456,
+    "eq_sim": 11203.47732456,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 11146.59908275,
+    "eq_sim": 11146.59908275,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 11184.5292956,
+    "eq_sim": 11184.5292956,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11778.51243597,
+    "eq_sim": 11778.51243597,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11820.32000277,
+    "eq_sim": 11820.32000277,
+    "eq_gap": -0.0
+   },
+   "2023-03": {
+    "eq_live": 11928.50153448,
+    "eq_sim": 11928.50153448,
+    "eq_gap": -0.0
+   },
+   "2023-04": {
+    "eq_live": 11765.03723012,
+    "eq_sim": 11765.03723012,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 11502.92964717,
+    "eq_sim": 11502.92964717,
+    "eq_gap": -0.0
+   },
+   "2023-06": {
+    "eq_live": 11484.75991365,
+    "eq_sim": 11484.75991365,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 1.1102230246251565e-16,
+   "0.99": 3.0087043967342146e-16
+  },
+  "seconds": 181.0
+ },
+ "breaker_as_configured": {
+  "run": "breaker_as_configured",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": false,
+  "min_order_value": 10.0,
+  "overrides": {
+   "risk": {
+    "breaker_drawdown": 0.05
+   }
+  },
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.05,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10336.303537981381,
+   "final_equity_bt": 10336.303537981381,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.03363035379813817,
+   "return_bt": 0.03363035379813817,
+   "orders_live": 350,
+   "orders_bt": 350,
+   "fees_live": 92.74279285022793,
+   "fees_bt": 92.74279285022793,
+   "breaker_trip_days_live": [
+    "2021-09-20",
+    "2021-11-18",
+    "2023-03-09",
+    "2023-05-24"
+   ],
+   "breaker_trip_days_bt": [
+    "2021-09-20",
+    "2021-11-18",
+    "2023-03-09",
+    "2023-05-24"
+   ],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 16,
+   "stop_events_bt": 16,
+   "decide_equity_max_abs_gap": 0.0001220276333664394,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 350,
+   "backtest_fees_check": 92.74279285022787,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [
+   {
+    "date": "2021-09-20",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,398.74; in cash for 14 days"
+   },
+   {
+    "date": "2021-11-18",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,758.16; in cash for 14 days"
+   },
+   {
+    "date": "2023-03-09",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,715.40; in cash for 14 days"
+   },
+   {
+    "date": "2023-05-24",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,336.30; in cash for 14 days"
+   }
+  ],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39294154,
+    "eq_sim": 10626.39294154,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10398.73972232,
+    "eq_sim": 10398.73972232,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10792.14209885,
+    "eq_sim": 10792.14209885,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10758.1557303,
+    "eq_sim": 10758.1557303,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10674.60203193,
+    "eq_sim": 10674.60203193,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10674.60203193,
+    "eq_sim": 10674.60203193,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10674.60203193,
+    "eq_sim": 10674.60203193,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10668.52603611,
+    "eq_sim": 10668.52603611,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10554.25579554,
+    "eq_sim": 10554.25579554,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10554.25579554,
+    "eq_sim": 10554.25579554,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10554.25579554,
+    "eq_sim": 10554.25579554,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10554.25579554,
+    "eq_sim": 10554.25579554,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10554.25579554,
+    "eq_sim": 10554.25579554,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10524.09137218,
+    "eq_sim": 10524.09137218,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10541.98119736,
+    "eq_sim": 10541.98119736,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10455.58773933,
+    "eq_sim": 10455.58773933,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10455.58773933,
+    "eq_sim": 10455.58773933,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 10984.25531266,
+    "eq_sim": 10984.25531266,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 10999.92893865,
+    "eq_sim": 10999.92893865,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 10739.67341881,
+    "eq_sim": 10739.67341881,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10615.83736975,
+    "eq_sim": 10615.83736975,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10336.30353798,
+    "eq_sim": 10336.30353798,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10336.30353798,
+    "eq_sim": 10336.30353798,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 175.3
+ },
+ "breaker_matched": {
+  "run": "breaker_matched",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 0.0,
+  "overrides": {
+   "risk": {
+    "breaker_drawdown": 0.05
+   }
+  },
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.05,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.25,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10337.200354422941,
+   "final_equity_bt": 10337.200354422941,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.03372003544229418,
+   "return_bt": 0.03372003544229418,
+   "orders_live": 350,
+   "orders_bt": 350,
+   "fees_live": 92.74386662727777,
+   "fees_bt": 92.74386662727777,
+   "breaker_trip_days_live": [
+    "2021-09-20",
+    "2021-11-18",
+    "2023-03-09",
+    "2023-05-24"
+   ],
+   "breaker_trip_days_bt": [
+    "2021-09-20",
+    "2021-11-18",
+    "2023-03-09",
+    "2023-05-24"
+   ],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 16,
+   "stop_events_bt": 16,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 350,
+   "backtest_fees_check": 92.74386662727778,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [
+   {
+    "date": "2021-09-20",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,398.37; in cash for 14 days"
+   },
+   {
+    "date": "2021-11-18",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,758.02; in cash for 14 days"
+   },
+   {
+    "date": "2023-03-09",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,715.83; in cash for 14 days"
+   },
+   {
+    "date": "2023-05-24",
+    "level": "warning",
+    "title": "Circuit breaker tripped",
+    "detail": "equity 10,337.20; in cash for 14 days"
+   }
+  ],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39834312,
+    "eq_sim": 10626.39834312,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10398.36615032,
+    "eq_sim": 10398.36615032,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10792.11330993,
+    "eq_sim": 10792.11330993,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10758.01622903,
+    "eq_sim": 10758.01622903,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10674.6819686,
+    "eq_sim": 10674.6819686,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10674.6819686,
+    "eq_sim": 10674.6819686,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10674.6819686,
+    "eq_sim": 10674.6819686,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10668.53853206,
+    "eq_sim": 10668.53853206,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10554.21065613,
+    "eq_sim": 10554.21065613,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10554.21065613,
+    "eq_sim": 10554.21065613,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10554.21065613,
+    "eq_sim": 10554.21065613,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10554.21065613,
+    "eq_sim": 10554.21065613,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10554.21065613,
+    "eq_sim": 10554.21065613,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10523.9956047,
+    "eq_sim": 10523.9956047,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10542.09539436,
+    "eq_sim": 10542.09539436,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10455.47591708,
+    "eq_sim": 10455.47591708,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10455.47591708,
+    "eq_sim": 10455.47591708,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 10984.23483744,
+    "eq_sim": 10984.23483744,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11000.06606301,
+    "eq_sim": 11000.06606301,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 10740.15024439,
+    "eq_sim": 10740.15024439,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10616.81565272,
+    "eq_sim": 10616.81565272,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10337.20035442,
+    "eq_sim": 10337.20035442,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10337.20035442,
+    "eq_sim": 10337.20035442,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 176.5
+ },
+ "halt_as_configured": {
+  "run": "halt_as_configured",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": false,
+  "min_order_value": 10.0,
+  "overrides": {
+   "risk": {
+    "halt_drawdown": 0.15
+   }
+  },
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.15,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10692.430172020235,
+   "final_equity_bt": 10692.430172020235,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06924301720202353,
+   "return_bt": 0.06924301720202353,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.88664521403017,
+   "fees_bt": 99.88664521403017,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0001220276477444937,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.8866452140301,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39294154,
+    "eq_sim": 10626.39294154,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10427.88686996,
+    "eq_sim": 10427.88686996,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10929.28177479,
+    "eq_sim": 10929.28177479,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10915.15891235,
+    "eq_sim": 10915.15891235,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10767.2786621,
+    "eq_sim": 10767.2786621,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10761.14966171,
+    "eq_sim": 10761.14966171,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10645.886982,
+    "eq_sim": 10645.886982,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10615.46047017,
+    "eq_sim": 10615.46047017,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10633.50513295,
+    "eq_sim": 10633.50513295,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10546.35950105,
+    "eq_sim": 10546.35950105,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10546.35950105,
+    "eq_sim": 10546.35950105,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11079.61358812,
+    "eq_sim": 11079.61358812,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11095.42243733,
+    "eq_sim": 11095.42243733,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11165.78891898,
+    "eq_sim": 11165.78891898,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10986.39589156,
+    "eq_sim": 10986.39589156,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10710.25320687,
+    "eq_sim": 10710.25320687,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10692.43017202,
+    "eq_sim": 10692.43017202,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 219.6
+ },
+ "halt_matched": {
+  "run": "halt_matched",
+  "period": [
+   "2021-06-01",
+   "2023-06-01"
+  ],
+  "gapless_opens": true,
+  "min_order_value": 0.0,
+  "overrides": {
+   "risk": {
+    "halt_drawdown": 0.15
+   }
+  },
+  "costs": {
+   "fee": 0.001,
+   "slippage": 0.0005,
+   "impact": 1.0
+  },
+  "cash_yield": 0.0,
+  "risk": {
+   "breaker_drawdown": 0.12,
+   "breaker_cooldown_days": 14,
+   "halt_drawdown": 0.15,
+   "capital_floor": 0.8
+  },
+  "params": {
+   "trend_window": [
+    30,
+    50,
+    100,
+    150,
+    200
+   ],
+   "mom_window": [
+    20,
+    30,
+    60,
+    90,
+    120
+   ],
+   "regime_window": [
+    50,
+    100,
+    150,
+    200
+   ],
+   "top_k": 5,
+   "trail_stop": 0.2
+  },
+  "summary": {
+   "final_equity_live": 10692.933985281587,
+   "final_equity_bt": 10692.933985281587,
+   "final_gap": 0.0,
+   "max_abs_daily_gap": 0.0,
+   "max_abs_daily_gap_date": "2021-06-02",
+   "tracking_error_per_year": 0.0,
+   "return_live": 0.06929339852815875,
+   "return_bt": 0.06929339852815875,
+   "orders_live": 388,
+   "orders_bt": 388,
+   "fees_live": 99.88392975469648,
+   "fees_bt": 99.88392975469648,
+   "breaker_trip_days_live": [],
+   "breaker_trip_days_bt": [],
+   "halt_days_live": [],
+   "halt_days_bt": [],
+   "stop_events_live": 20,
+   "stop_events_bt": 20,
+   "decide_equity_max_abs_gap": 0.0,
+   "days": 730,
+   "days_with_decision_difference": 0,
+   "days_equity_beyond_tol": 0,
+   "identical_within_tol": true,
+   "backtest_n_orders_check": 388,
+   "backtest_fees_check": 99.88392975469651,
+   "bars": {
+    "final_gap_below_0_5pct": true,
+    "tracking_error_below_0_5pct": true,
+    "no_day_beyond_1pct": true,
+    "same_breaker_trips": true,
+    "same_halts": true,
+    "orders_within_5pct": true,
+    "fees_within_2pct": true
+   },
+   "bars_all_pass": true
+  },
+  "alerts": [],
+  "first_numeric_divergence": null,
+  "first_decision_divergence": null,
+  "decision_differences": [],
+  "coins_ending_in_period": [
+   {
+    "coin": "BTT",
+    "last_candle": "2022-01-17",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "FTT~2022",
+    "last_candle": "2022-11-15",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "LUNA~2022",
+    "last_candle": "2022-05-13",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "NANO",
+    "last_candle": "2022-01-24",
+    "held_live": false,
+    "held_bt": false
+   },
+   {
+    "coin": "SRM",
+    "last_candle": "2022-11-28",
+    "held_live": false,
+    "held_bt": false
+   }
+  ],
+  "monthly": {
+   "2021-06": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-07": {
+    "eq_live": 10000.0,
+    "eq_sim": 10000.0,
+    "eq_gap": 0.0
+   },
+   "2021-08": {
+    "eq_live": 10626.39834312,
+    "eq_sim": 10626.39834312,
+    "eq_gap": 0.0
+   },
+   "2021-09": {
+    "eq_live": 10427.54696725,
+    "eq_sim": 10427.54696725,
+    "eq_gap": 0.0
+   },
+   "2021-10": {
+    "eq_live": 10929.06116015,
+    "eq_sim": 10929.06116015,
+    "eq_gap": 0.0
+   },
+   "2021-11": {
+    "eq_live": 10914.47542439,
+    "eq_sim": 10914.47542439,
+    "eq_gap": 0.0
+   },
+   "2021-12": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-01": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-02": {
+    "eq_live": 10766.700914,
+    "eq_sim": 10766.700914,
+    "eq_gap": 0.0
+   },
+   "2022-03": {
+    "eq_live": 10760.50426808,
+    "eq_sim": 10760.50426808,
+    "eq_gap": 0.0
+   },
+   "2022-04": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-05": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-06": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-07": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-08": {
+    "eq_live": 10645.19050653,
+    "eq_sim": 10645.19050653,
+    "eq_gap": 0.0
+   },
+   "2022-09": {
+    "eq_live": 10614.7147921,
+    "eq_sim": 10614.7147921,
+    "eq_gap": 0.0
+   },
+   "2022-10": {
+    "eq_live": 10632.97012928,
+    "eq_sim": 10632.97012928,
+    "eq_gap": 0.0
+   },
+   "2022-11": {
+    "eq_live": 10545.60187375,
+    "eq_sim": 10545.60187375,
+    "eq_gap": 0.0
+   },
+   "2022-12": {
+    "eq_live": 10545.60187375,
+    "eq_sim": 10545.60187375,
+    "eq_gap": 0.0
+   },
+   "2023-01": {
+    "eq_live": 11078.91551264,
+    "eq_sim": 11078.91551264,
+    "eq_gap": 0.0
+   },
+   "2023-02": {
+    "eq_live": 11094.88235951,
+    "eq_sim": 11094.88235951,
+    "eq_gap": 0.0
+   },
+   "2023-03": {
+    "eq_live": 11165.66723533,
+    "eq_sim": 11165.66723533,
+    "eq_gap": 0.0
+   },
+   "2023-04": {
+    "eq_live": 10986.9089214,
+    "eq_sim": 10986.9089214,
+    "eq_gap": 0.0
+   },
+   "2023-05": {
+    "eq_live": 10710.75780791,
+    "eq_sim": 10710.75780791,
+    "eq_gap": 0.0
+   },
+   "2023-06": {
+    "eq_live": 10692.93398528,
+    "eq_sim": 10692.93398528,
+    "eq_gap": 0.0
+   }
+  },
+  "gap_quantiles": {
+   "0.5": 0.0,
+   "0.9": 0.0,
+   "0.99": 0.0
+  },
+  "seconds": 220.2
+ }
+}

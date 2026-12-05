@@ -88,3 +88,48 @@ live prices. The live broker (real orders, partial fills, fees in BNB), the intr
 between candles, catching up several missed days in one cycle, and recalibration are not exercised. The
 panel's column names carry hindsight (a coin's old history is named e.g. `LUNA~2022` from the start),
 which matters to neither side.
+
+## Results (6 December 2026)
+
+The agent that declared and ran this study stalled after 10 of the 12 runs; the last two (`halt_*`) were
+run afterwards with `python research/experiments/real_replay.py --only halt_as_configured,halt_matched`
+and this section was written from `real-replay.json`. Nothing was changed in the runner or the declaration.
+
+**Every run is identical to the backtest on every day**, within the declared 1e-6 tolerance: the same final
+equity, the same orders, fees, trailing-stop exits, breaker trips and halts, and zero days where any
+decision (trade mask, coins targeted, breaker/halt/stop state) differed.
+
+| Run | Period | Final equity, trader = backtest | Orders | Stop exits | Breaker trips |
+|---|---|---|---|---|---|
+| `full_as_configured` | 2020-03-04 to 2026-12-01 | 33,808.33 | 1,900 | 102 | 0 |
+| `full_matched` | 2020-03-04 to 2026-12-01 | 33,810.22 | 1,900 | 102 | 0 |
+| `as_configured` | 2021-06-01 to 2023-06-01 | 10,692.43 | 388 | 20 | 0 |
+| `real_open_min0` | same | 10,692.43 | 388 | 20 | 0 |
+| `gapless_min10` | same | 10,692.93 | 388 | 20 | 0 |
+| `matched` | same | 10,692.93 | 388 | 20 | 0 |
+| `matched_no_impact` | same | 10,698.11 | 388 | 20 | 0 |
+| `matched_cash_yield` | same | 11,484.76 | 390 | 20 | 0 |
+| `breaker_as_configured` (breaker 5%) | same | 10,336.30 | 350 | 16 | 4 |
+| `breaker_matched` (breaker 5%) | same | 10,337.20 | 350 | 16 | 4 |
+| `halt_as_configured` (halt 15%) | same | 10,692.43 | 388 | 20 | 0 |
+| `halt_matched` (halt 15%) | same | 10,692.93 | 388 | 20 | 0 |
+
+- The two built-in differences did not change a single decision. With real opens, the equity the trader
+  hands the Engine differs from the backtest's by at most 0.018% (full period), never enough to flip a
+  rebalance-band, stop or breaker decision; the 10-unit minimum order never skipped an order.
+- No coin that stopped trading during a replay period was held by either side, so selling a delisted coin
+  was not exercised on real data (it is covered on synthetic data in `tests/test_edge_cases.py`).
+- **The hard halt did not fire** even at the tightened 15%: the 12% circuit breaker kept every drawdown
+  below it. The `halt_*` runs therefore only repeat `as_configured`/`matched`; the halt path in the trader
+  is covered by the synthetic tests in `tests/test_core.py` and `tests/test_edge_cases.py`, not here.
+
+**Verdict, by the rule declared above: yes.** `matched` is exact and `as_configured` passes every bar (in
+fact it is exact too). Fed real candles one day at a time, the unattended trader and paper broker do what
+the backtest says. What the replay cannot show is listed under "Not covered": fills up to `poll_minutes`
+after the close at live prices, the live broker, the intraday loss-limit check, catching up missed days,
+recalibration, and data that arrives late or incomplete (see the BTC-candle finding in
+`tests/test_edge_cases.py`, `LiveDataRace`).
+
+`tests/test_real_replay.py` repeats a short real-data replay (2021-08-15 to 2021-11-20, 2 tests, about
+16 s) and is skipped when no market data is found. Run it with
+`python -m unittest discover -s tests -p test_real_replay.py`.
