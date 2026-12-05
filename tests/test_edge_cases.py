@@ -378,6 +378,31 @@ class ReplayCase(unittest.TestCase):
                                    msg=f"trader and backtest differ on {panel['close'].index[t].date()}")
         return rp, spy
 
+    def assert_waits_for_regime_candle(self, panel, cfg, first, hole, last):
+        """Replay across days with no regime-coin (BTC) candle. The trader must match the backtest up
+        to the hole; on a hole day do nothing (no order, holdings untouched, the day not marked as
+        done), since its candle may only be late; and handle the days once BTC's candle is in."""
+        dates = panel["close"].index
+        hole = list(hole)
+        with spying() as spy, Replay(panel, cfg) as rp:
+            for t in range(first, last):
+                n, before = len(spy.rebalances), dict(rp.bot.state["units"])
+                rp.step(t)
+                done = rp.bot.state["last_candle"]
+                if t in hole:
+                    self.assertEqual(len(spy.rebalances), n, f"traded on {dates[t].date()} without a BTC candle")
+                    self.assertEqual(rp.bot.state["units"], before)
+                    self.assertEqual(done, str(dates[hole[0] - 1].date()), "a day without BTC was marked as done")
+                else:
+                    self.assertEqual(done, str(dates[t].date()))
+        check_decisions(self, spy, cfg)
+        check_rebalances(self, spy, cfg)
+        sim = run_backtest(panel, cfg["params"], cfg, record=False, enforce_halt=True, start_date=dates[first]).equity
+        for t in range(first, hole[0]):  # identical up to and including the first day of the hole
+            self.assertAlmostEqual(rp.equity[t + 1], float(sim.loc[dates[t + 1]]), delta=1e-6 * rp.equity[t + 1],
+                                   msg=f"trader and backtest differ on {dates[t + 1].date()}")
+        return rp, spy
+
 
 # =========================================================================== scenarios
 class MissingData(ReplayCase):
@@ -400,7 +425,9 @@ class MissingData(ReplayCase):
     def test_missing_days_for_btc_the_regime_coin(self):
         """Characterisation: one hole in BTC's history blanks every regime moving average
         (rolling windows need all their days), so the strategy sells everything and stays in
-        cash for at least the shortest regime window (50 days). Fails safe; reported as a finding."""
+        cash for at least the shortest regime window (50 days). Fails safe; reported as a finding.
+        Live, the trader cannot tell a hole from a late candle, so it waits out the hole days and
+        acts once BTC's next candle is in (then it sells, as the backtest did three days earlier)."""
         cfg = make_cfg()
         panel = base_panel(seed=2)
         blank(panel, "BTC", slice(330, 333))
@@ -410,7 +437,11 @@ class MissingData(ReplayCase):
         start = pos(panel, res.equity.index[0])
         self.assertGreater(exposure[329 - start], 0.5, "should be invested before the hole")
         self.assertEqual(float(exposure[331 - start: 333 + 49 - start].max()), 0.0)
-        self.assert_replay_matches(panel, replay_cfg(), 320, 345)
+        rp, _ = self.assert_waits_for_regime_candle(panel, replay_cfg(), 320, range(330, 333), 345)
+        self.assertTrue(rp.units[329], "should be invested before the hole")
+        self.assertEqual(rp.units[332], rp.units[329], "holdings kept while waiting")
+        for t in range(333, 345):
+            self.assertEqual(rp.units[t], {}, "sold once the day is processed, then in cash like the backtest")
 
     def test_nan_closes_and_nan_or_zero_volume(self):
         cfg = make_cfg()
@@ -447,7 +478,10 @@ class MissingData(ReplayCase):
         for r in spy.rebalances:
             if r["t"] in (340, 341):  # nothing opened on 340 or 341: every order priced at the last close
                 np.testing.assert_array_equal(r["px"], last)
-        self.assert_replay_matches(panel, replay_cfg(), 330, 350)
+        # Live, a day with no candles at all (BTC's included) is waited out, then handled with the next one.
+        rp, _ = self.assert_waits_for_regime_candle(panel, replay_cfg(), 330, [340], 350)
+        held = res.weights.loc[panel["close"].index[342]]
+        self.assertEqual(set(rp.units[341]), set(held[held > 0].index), "after the wait it holds what the backtest holds")
 
 
 class ListingAndDelisting(ReplayCase):
@@ -736,55 +770,121 @@ class LossLimits(ReplayCase):
         check_rebalances(self, spy, cfg)
 
 
-class LiveDataRace(unittest.TestCase):
+class LateCandle(unittest.TestCase):
     """The real data.load_panel() (cache in a temporary folder, fetch patched) builds the panel
-    the trader sees when BTC's update fails and the other coins' updates succeed."""
+    the trader sees when one coin's update fails and the other coins' updates succeed: the newest
+    row then has every coin except that one. Subclasses pick the coin."""
     K = 340
+
+    def late_coin(self, rp) -> str:
+        raise NotImplementedError
 
     def setUp(self):  # a failure here is an error, never an "expected failure"
         stack = contextlib.ExitStack()
         self.addCleanup(stack.close)
-        panel = base_panel(seed=16)
-        cfg = replay_cfg()
+        self.panel = panel = base_panel(seed=16)
+        self.cfg = cfg = replay_cfg()
         cfg["universe"] = list(COINS)
         self.spy = stack.enter_context(spying())
         self.rp = rp = stack.enter_context(Replay(panel, cfg))
         for t in range(320, self.K):
             rp.step(t)
         self.assertGreater(len(rp.bot.state["units"]), 2, "should be invested")
+        self.late = late = self.late_coin(rp)
         cache = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         frame = lambda c: pd.DataFrame({f: panel[f][c] for f in FIELDS}).rename_axis("date")  # noqa: E731
         for c in COINS:
             frame(c).iloc[: self.K].to_csv(cache / f"{c}USDT_1d.csv")
 
         def fetch(symbol, start_ms):
-            if symbol == "BTCUSDT":
+            if symbol == f"{late}USDT":
                 raise data_mod.DataError("simulated: could not reach market data API")
             return frame(symbol[: -len("USDT")]).iloc[self.K: self.K + 1]
 
-        with mock.patch.object(data_mod, "DATA_DIR", cache), mock.patch.object(data_mod, "_fetch_klines", fetch), \
-                contextlib.redirect_stdout(io.StringIO()):
+        with mock.patch.object(data_mod, "DATA_DIR", cache), mock.patch.object(data_mod, "_fetch_klines", fetch),                 contextlib.redirect_stdout(io.StringIO()):
             view = data_mod.load_panel(cfg, update=True)
         newest = view["close"].iloc[-1]
         self.assertEqual(view["close"].index[-1], panel["close"].index[self.K])
-        self.assertTrue(np.isnan(newest["BTC"]) and newest.drop("BTC").notna().all())
+        self.assertTrue(np.isnan(newest[late]) and newest.drop(late).notna().all())
         rp.view = view
         self.n = len(self.spy.rebalances)
+        self.before = dict(rp.bot.state["units"])
+
+    def sold(self):
+        return [f for r in self.spy.rebalances[self.n:] for f in r["fills"] if f[1] < 0]
+
+
+class LateBtcCandle(LateCandle):
+    """Fixed: the trader used to treat a newest row without BTC as a closed day. With BTC's close
+    NaN every regime comparison is False, so it sold the whole book at the live price and marked the
+    day as done: a round trip of costs and a day out of the market for no market reason. It now
+    waits for BTC's candle (trader.without_unconfirmed_days)."""
+
+    def late_coin(self, rp):
+        return "BTC"
+
+    def test_waits_without_trading(self):
+        with self.assertLogs("cryptobot", "WARNING") as logs:
+            self.rp.step(self.K)
+        self.assertEqual(self.sold(), [], "sold because BTC's newest candle was not in yet")
+        self.assertEqual(self.rp.bot.state["units"], self.before)
+        self.assertEqual(self.rp.bot.state["last_candle"], str(self.panel["close"].index[self.K - 1].date()))
+        self.assertTrue(any("no BTC candle yet" in m for m in logs.output))
+
+    def test_handles_the_day_once_btc_is_in(self):
+        self.rp.step(self.K)
+        self.rp.view = None  # next cycle: BTC's candle has arrived
+        self.rp.step(self.K)
+        self.assertEqual(self.rp.bot.state["last_candle"], str(self.panel["close"].index[self.K].date()))
+        dates = self.panel["close"].index
+        sim = run_backtest(self.panel, self.cfg["params"], self.cfg, record=False, enforce_halt=True,
+                           start_date=dates[320]).equity
+        for t in range(320, self.K + 1):  # the same as if the candle had never been late
+            self.assertAlmostEqual(self.rp.equity[t + 1], float(sim.loc[dates[t + 1]]), delta=1e-6 * self.rp.equity[t + 1],
+                                   msg=f"trader and backtest differ on {dates[t + 1].date()}")
+
+
+class LateHeldCoinCandle(LateCandle):
+    def late_coin(self, rp):
+        return max((c for c in rp.bot.state["units"] if c != "BTC"), key=lambda c: rp.bot.state["units"][c])
 
     @unittest.expectedFailure
-    def test_newest_candle_missing_for_btc_only_does_not_sell(self):
-        """BUG (live trader). If BTC's update fails (load_symbol then returns the cached file, as
-        set up here) or BTC is fetched a moment before 00:00 UTC and the other coins just after, the
-        newest row of the panel has every coin except BTC. run_once() treats that row as a new closed
-        candle: BTC's close is NaN, every regime comparison is False, regime = 0, every coin's
-        strength = 0, and the Engine sells the whole book at the live price. The date is marked as
-        processed, so the decision is not redone when BTC's candle arrives; the bot sits in cash
-        until the next daily candle and buys back: a full round trip of fees, slippage and impact
-        (0.26% of equity in this synthetic case) and a day out of the market, for no market reason.
-        The same happens to a single held coin whose newest candle is missing: it is sold."""
+    def test_late_candle_of_a_held_coin_does_not_sell(self):
+        """OPEN (live trader). If a held coin's update fails while BTC's and the others' succeed,
+        the newest row has no candle for that coin, its strength is 0 and it is sold at the live
+        price; the day is marked as done. Not fixed: in paper mode a late candle cannot be told from
+        a delisting (the bot must sell a delisted coin, as the backtest does), and any waiting rule
+        would sell a delisted coin later than the backtest. A shared fetch cutoff
+        (data.load_panel) already removes the 00:00 UTC race; a failed fetch remains."""
         self.rp.step(self.K)
-        sold = [f for r in self.spy.rebalances[self.n:] for f in r["fills"] if f[1] < 0]
-        self.assertEqual(sold, [], "sold because BTC's newest candle was not in yet")
+        self.assertEqual(self.sold(), [], f"sold {self.late} because its newest candle was not in yet")
+
+
+class FetchCutoff(unittest.TestCase):
+    def test_one_cutoff_for_every_symbol(self):
+        """A cycle that runs across 00:00 UTC: the first coin is looked at just before, the others
+        just after. load_panel takes one cutoff when it starts, so a candle that closed after it is
+        left out for every coin and the newest row is the same for all. (It used to ask the clock
+        once per coin, so the coins fetched after midnight got a newest row the first one lacked.)"""
+        panel = base_panel(seed=16)
+        cfg = replay_cfg()
+        cfg["universe"] = list(COINS)
+        K = 340
+        frame = lambda c: pd.DataFrame({f: panel[f][c] for f in FIELDS}).rename_axis("date")  # noqa: E731
+        close_k = (panel["close"].index[K] + pd.Timedelta(days=1)).timestamp()  # row K's candle closes here
+        calls = []
+
+        def now():  # a minute before the close on the first look at the clock, a minute after from then on
+            calls.append(1)
+            return close_k - 60 if len(calls) == 1 else close_k + 60
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for c in COINS:
+                frame(c).iloc[:K].to_csv(Path(tmp) / f"{c}USDT_1d.csv")
+            with mock.patch.object(data_mod, "DATA_DIR", Path(tmp)),                     mock.patch.object(data_mod, "_fetch_klines", lambda sym, start: frame(sym[: -len("USDT")]).iloc[K: K + 1]),                     mock.patch.object(data_mod.time, "time", now), contextlib.redirect_stdout(io.StringIO()):
+                view = data_mod.load_panel(cfg, update=True)
+        self.assertEqual(view["close"].index[-1], panel["close"].index[K - 1], "a candle that closed after the cutoff")
+        self.assertTrue(view["close"].iloc[-1].notna().all())
 
 
 class ImpactFallback(unittest.TestCase):

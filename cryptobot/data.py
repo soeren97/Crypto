@@ -74,7 +74,13 @@ def _cache_path(symbol: str) -> Path:
     return DATA_DIR / f"{symbol}_1d.csv"
 
 
-def load_symbol(symbol: str, start_date: str, update: bool = True) -> pd.DataFrame | None:
+def load_symbol(symbol: str, start_date: str, update: bool = True, now_ms: int | None = None) -> pd.DataFrame | None:
+    """Cached daily candles, updated with every candle that has closed by `now_ms` (default: now).
+
+    load_panel passes one `now_ms` for all symbols, so a cycle that runs across 00:00 UTC cannot
+    give one coin a candle that another coin, fetched a moment earlier, does not have yet.
+    """
+    now_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
     path = _cache_path(symbol)
     cached = None
     if path.exists():
@@ -85,7 +91,7 @@ def load_symbol(symbol: str, start_date: str, update: bool = True) -> pd.DataFra
         start_ms = int(cached.index[-1].timestamp() * 1000) + DAY_MS
     else:
         start_ms = int(pd.Timestamp(start_date).timestamp() * 1000)
-    if start_ms + DAY_MS > int(time.time() * 1000):
+    if start_ms + DAY_MS > now_ms:
         return cached  # the next candle has not closed yet
     try:
         fresh = _fetch_klines(symbol, start_ms)
@@ -95,6 +101,7 @@ def load_symbol(symbol: str, start_date: str, update: bool = True) -> pd.DataFra
             return cached
         print(f"  warning: {symbol}: no data ({e}); skipping")
         return None
+    fresh = fresh[fresh.index + pd.Timedelta(days=1) <= pd.Timestamp(now_ms, unit="ms")]  # closed by the cutoff
     df = fresh if cached is None else pd.concat([cached, fresh])
     df = df[~df.index.duplicated(keep="last")].sort_index()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -110,11 +117,12 @@ def load_panel(cfg: dict, update: bool = True, verbose: bool = False) -> dict[st
     In the dynamic universe the panel also has "member": True where a coin is in
     the universe on that day (decided from data up to that day only).
     """
+    now_ms = int(time.time() * 1000)  # one cutoff for every symbol (see load_symbol)
     if cfg.get("universe_mode", "fixed") == "dynamic":
-        return _load_dynamic(cfg, update, verbose)
+        return _load_dynamic(cfg, update, verbose, now_ms)
     frames: dict[str, pd.DataFrame] = {}
     for coin in cfg["universe"]:
-        df = load_symbol(f"{coin}{cfg['data_quote']}", cfg["start_date"], update=update)
+        df = load_symbol(f"{coin}{cfg['data_quote']}", cfg["start_date"], update=update, now_ms=now_ms)
         if df is None or df.empty:
             continue
         frames[coin] = df
@@ -126,7 +134,7 @@ def load_panel(cfg: dict, update: bool = True, verbose: bool = False) -> dict[st
     return {f: pd.DataFrame({c: d[f] for c, d in frames.items()}).reindex(index) for f in FIELDS}
 
 
-def _load_dynamic(cfg: dict, update: bool, verbose: bool) -> dict[str, pd.DataFrame]:
+def _load_dynamic(cfg: dict, update: bool, verbose: bool, now_ms: int | None = None) -> dict[str, pd.DataFrame]:
     from .universe import load_candidates, membership, split_at_gaps
 
     cand = load_candidates()
@@ -138,7 +146,7 @@ def _load_dynamic(cfg: dict, update: bool, verbose: bool) -> dict[str, pd.DataFr
     frames: dict[str, pd.DataFrame] = {}
     for base in sorted({c.split("~")[0] for c in wanted}):
         # coins that stopped trading are never updated again (saves a request per cycle)
-        df = load_symbol(f"{base}{quote}", cfg["start_date"], update=update and base not in ended)
+        df = load_symbol(f"{base}{quote}", cfg["start_date"], update=update and base not in ended, now_ms=now_ms)
         if df is None or df.empty:
             continue
         frames.update({name: part for name, part in split_at_gaps(df, base).items() if name in wanted})
