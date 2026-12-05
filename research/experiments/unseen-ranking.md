@@ -281,7 +281,7 @@ The 12 most traded coins over the combined set equal the panel's universe member
   (3x BTC tokens; the leveraged rule requires a prefix). None is a candidate today, but one that becomes
   heavily traded would enter the universe at the next `universe` rebuild. Here they hardly matter: BULL
   and BEAR have 75 days of data and never get a score; the tokenized shares get one only in the last few
-  weeks (including them changes no figure by more than 0.002).
+  weeks (including them moves no rank correlation by more than 0.004).
 - **`split_at_gaps` misses token swaps inside short gaps.** COCOS (×1295 across a 4-day gap, 2021-01-23),
   DREP (×108, 4 days, 2021-04-02), BNX (÷110, 6 days, 2023-02-22), QUICK (÷1000, 4 days, 2023-07-21) and
   SUN (÷1000, 4 days, 2021-06-18) each stay one continuous coin with a 100–1000× price jump. All five are
