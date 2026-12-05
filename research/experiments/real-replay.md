@@ -128,7 +128,7 @@ fact it is exact too). Fed real candles one day at a time, the unattended trader
 the backtest says. What the replay cannot show is listed under "Not covered": fills up to `poll_minutes`
 after the close at live prices, the live broker, the intraday loss-limit check, catching up missed days,
 recalibration, and data that arrives late or incomplete (see the BTC-candle finding in
-`tests/test_edge_cases.py`, `LiveDataRace`).
+`tests/test_edge_cases.py`; fixed for BTC on branch `fix/late-candle`, tests `LateBtcCandle`, `LateHeldCoinCandle`).
 
 `tests/test_real_replay.py` repeats a short real-data replay (2021-08-15 to 2021-11-20, 2 tests, about
 16 s) and is skipped when no market data is found. Run it with
