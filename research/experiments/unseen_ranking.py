@@ -337,8 +337,11 @@ def main() -> None:
     assert us_nm["score"].equals(us["score"])
     ph["C_volume_rank_13_to_24"] = analyse(Sx, Fx, band, regime, E=both(us_nm["eligible"].loc[idx], En),
                                            A=both(gates_u, An))
+    # D: the five coins with a token swap removed entirely. The spreads (means) here were added after
+    # seeing that the untrimmed means were driven by the swaps (see the .md).
     ph["D_unseen_all_without_redenominated_coins"] = {"coins_removed": sorted(artefacts),
-                                                      "ic": splits(ic_series(Sn, fwd_n, Mp_clean), regime, by_year=False)}
+                                                      **analyse(Sn, fwd_n, Mp_clean, regime, E=En, A=An)}
+    ph["D_unseen_top12_without_redenominated_coins"] = analyse(Sn, fwd_n, Mp_clean & T12p, regime, E=En, A=An)
     out["post_hoc"] = ph
 
     # descriptive: how the score lines up with volatility in each set (rank correlation, mean over days)
