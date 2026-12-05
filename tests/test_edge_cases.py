@@ -43,6 +43,7 @@ import pandas as pd
 
 from cryptobot import backtest as backtest_mod
 from cryptobot import broker as broker_mod
+from cryptobot import data as data_mod
 from cryptobot import strategy
 from cryptobot import trader as trader_mod
 from cryptobot.backtest import run_backtest
@@ -221,7 +222,7 @@ def check_hindsight(tc, panel, equity):
 
 
 def check_all(tc, panel, cfg, res, spy, drift=0.0):
-    tc.assertGreater(len(spy.rebalances), 0)
+    tc.assertGreater(res.n_orders, 0, "scenario should trade, or the checks below are vacuous")
     check_decisions(tc, spy, cfg)
     check_rebalances(tc, spy, cfg, drift)
     check_equity(tc, res.equity)
@@ -287,6 +288,7 @@ class Replay:
         self.t = 0
         self.view = None  # optional override of what load_panel returns this cycle
         self.equity: dict = {}
+        self.units: dict = {}  # holdings after the cycle that processed row t
 
     def __enter__(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -337,6 +339,7 @@ class Replay:
         nxt = self.panel["close"].ffill().iloc[min(t + 1, len(self.panel["close"]) - 1)]
         st = self.bot.state
         self.equity[t + 1] = st["cash"] + sum(u * float(nxt[c]) for c, u in st["units"].items())
+        self.units[t] = dict(st["units"])
         return out
 
     def state_file(self):
@@ -364,6 +367,7 @@ class ReplayCase(unittest.TestCase):
                 for c, u in rp.bot.state["units"].items():
                     self.assertGreater(u, 0)
                 self.assertGreaterEqual(rp.bot.state["cash"], 0.0)
+        self.assertGreater(sum(len(r["fills"]) for r in spy.rebalances), 0, "the replay should trade")
         check_decisions(self, spy, cfg)
         check_rebalances(self, spy, cfg)
         sim = run_backtest(panel, cfg["params"], cfg, record=False, enforce_halt=True,
@@ -422,6 +426,7 @@ class MissingData(ReplayCase):
         res, spy = run_bt(panel, cfg)
         check_all(self, panel, cfg, res, spy)
         w = weights_after_fill(spy, 3)
+        self.assertGreater(w[349], 0.05, "CCC should be held when its turnover stops")
         self.assertEqual(max(w[t] for t in range(380, 400)), 0.0, "CCC with no turnover should not be held")
         self.assert_replay_matches(panel, replay_cfg(), 345, 385)
 
@@ -468,7 +473,9 @@ class ListingAndDelisting(ReplayCase):
                 self.assertEqual(r["units"][i], 0.0, "position lingers")
         tr = res.trades[(res.trades.coin == "BBB") & (res.trades.exit > panel["close"].index[end])]
         self.assertTrue(len(tr) == 1 and not tr["open"].iloc[0])
-        self.assert_replay_matches(panel, replay_cfg(), 330, 360)
+        rp, _ = self.assert_replay_matches(panel, replay_cfg(), 330, 360)
+        self.assertGreater(rp.units[end].get("BBB", 0), 0, "the trader should hold BBB when it stops trading")
+        self.assertTrue(all("BBB" not in rp.units[t] for t in range(end + 1, 360)), "the trader keeps BBB")
 
     def test_coin_listed_mid_history(self):
         cfg = make_cfg()
@@ -516,7 +523,9 @@ class ListingAndDelisting(ReplayCase):
         for d in spy.decisions:
             if d["t"] < back + need - 1:
                 self.assertEqual(d["tw"][new], 0.0, "the new token inherited the old one's history")
-        self.assert_replay_matches(panel, replay_cfg(), dead - 5, dead + 15)
+        rp, _ = self.assert_replay_matches(panel, replay_cfg(), dead - 5, dead + 15)
+        self.assertGreater(rp.units[dead].get("LUNA~2020", 0), 0, "the trader should hold old LUNA when it ends")
+        self.assertTrue(all("LUNA~2020" not in rp.units[t] for t in range(dead + 1, dead + 15)))
 
     def test_held_coin_drops_out_of_dynamic_universe(self):
         cfg = make_cfg()
@@ -531,7 +540,9 @@ class ListingAndDelisting(ReplayCase):
         self.assertGreater(w[out], 0.05, "BBB should be held when it leaves the universe")
         self.assertTrue(all(w[t] == 0.0 for t in range(out + 1, back + 1)), "held or bought while out of the universe")
         self.assertGreater(max(w[t] for t in w if t > back), 0.05, "may be bought again after rejoining")
-        self.assert_replay_matches(panel, replay_cfg(), out - 5, out + 10)
+        rp, _ = self.assert_replay_matches(panel, replay_cfg(), out - 5, out + 10)
+        self.assertGreater(rp.units[out - 1].get("BBB", 0), 0, "the trader should hold BBB before it leaves")
+        self.assertTrue(all("BBB" not in rp.units[t] for t in range(out, out + 10)), "the trader keeps BBB")
 
 
 class Crashes(ReplayCase):
@@ -544,6 +555,7 @@ class Crashes(ReplayCase):
         res, spy = run_bt(panel, cfg)
         check_all(self, panel, cfg, res, spy)
         start = pos(panel, res.equity.index[0])
+        self.assertGreater(res.weights["AAA"].iloc[329 - start], 0.05, "AAA should be held when it starts collapsing")
         w_before = res.weights["BBB"].iloc[379 - start]
         self.assertGreater(w_before, 0.05)
         e = res.equity.to_numpy()
@@ -724,49 +736,90 @@ class LossLimits(ReplayCase):
         check_rebalances(self, spy, cfg)
 
 
-class LiveDataRace(ReplayCase):
-    @unittest.expectedFailure
-    def test_newest_candle_missing_for_btc_only_does_not_sell(self):
-        """BUG (live trader). load_panel() builds the panel from each coin's cache. If BTC's update
-        fails (load_symbol returns the cached file on a DataError) or BTC is fetched a moment before
-        00:00 UTC while the other coins are fetched after it, the newest row has every coin except
-        BTC. run_once() treats that row as a new closed candle: BTC's close is NaN, so every regime
-        moving average comparison is False, regime = 0, every coin's strength = 0, and the Engine
-        sells the whole book at the live price. The date is then marked as processed, so the
-        decision is not redone when BTC's candle arrives a few minutes later; the bot sits in cash
-        until the next daily candle and buys back - a full round trip of fees, slippage and impact
-        for no reason. Prices here are unchanged: only the data hole triggers the sale."""
+class LiveDataRace(unittest.TestCase):
+    """The real data.load_panel() (cache in a temporary folder, fetch patched) builds the panel
+    the trader sees when BTC's update fails and the other coins' updates succeed."""
+    K = 340
+
+    def setUp(self):  # a failure here is an error, never an "expected failure"
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
         panel = base_panel(seed=16)
         cfg = replay_cfg()
-        k = 340
-        with spying() as spy, Replay(panel, cfg) as rp:
-            for t in range(320, k):
-                rp.step(t)
-            self.assertGreater(len(rp.bot.state["units"]), 2, "should be invested")
-            view = {f: v.iloc[: k + 1].copy() for f, v in panel.items()}
-            blank(view, "BTC", [k])
-            rp.view = view
-            n = len(spy.rebalances)
-            rp.step(k)
-        sold = [f for r in spy.rebalances[n:] for f in r["fills"] if f[1] < 0]
-        self.assertEqual(sold, [], f"sold {len(sold)} positions because BTC's newest candle was not in yet")
+        cfg["universe"] = list(COINS)
+        self.spy = stack.enter_context(spying())
+        self.rp = rp = stack.enter_context(Replay(panel, cfg))
+        for t in range(320, self.K):
+            rp.step(t)
+        self.assertGreater(len(rp.bot.state["units"]), 2, "should be invested")
+        cache = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        frame = lambda c: pd.DataFrame({f: panel[f][c] for f in FIELDS}).rename_axis("date")  # noqa: E731
+        for c in COINS:
+            frame(c).iloc[: self.K].to_csv(cache / f"{c}USDT_1d.csv")
+
+        def fetch(symbol, start_ms):
+            if symbol == "BTCUSDT":
+                raise data_mod.DataError("simulated: could not reach market data API")
+            return frame(symbol[: -len("USDT")]).iloc[self.K: self.K + 1]
+
+        with mock.patch.object(data_mod, "DATA_DIR", cache), mock.patch.object(data_mod, "_fetch_klines", fetch), \
+                contextlib.redirect_stdout(io.StringIO()):
+            view = data_mod.load_panel(cfg, update=True)
+        newest = view["close"].iloc[-1]
+        self.assertEqual(view["close"].index[-1], panel["close"].index[self.K])
+        self.assertTrue(np.isnan(newest["BTC"]) and newest.drop("BTC").notna().all())
+        rp.view = view
+        self.n = len(self.spy.rebalances)
+
+    @unittest.expectedFailure
+    def test_newest_candle_missing_for_btc_only_does_not_sell(self):
+        """BUG (live trader). If BTC's update fails (load_symbol then returns the cached file, as
+        set up here) or BTC is fetched a moment before 00:00 UTC and the other coins just after, the
+        newest row of the panel has every coin except BTC. run_once() treats that row as a new closed
+        candle: BTC's close is NaN, every regime comparison is False, regime = 0, every coin's
+        strength = 0, and the Engine sells the whole book at the live price. The date is marked as
+        processed, so the decision is not redone when BTC's candle arrives; the bot sits in cash
+        until the next daily candle and buys back: a full round trip of fees, slippage and impact
+        (0.26% of equity in this synthetic case) and a day out of the market, for no market reason.
+        The same happens to a single held coin whose newest candle is missing: it is sold."""
+        self.rp.step(self.K)
+        sold = [f for r in self.spy.rebalances[self.n:] for f in r["fills"] if f[1] < 0]
+        self.assertEqual(sold, [], "sold because BTC's newest candle was not in yet")
 
 
 class ImpactFallback(unittest.TestCase):
+    """Every coin's turnover drops to zero (an exchange-wide stop) while the book is invested."""
+
+    def setUp(self):
+        cfg = make_cfg()
+        panel = base_panel(seed=17)
+        panel["quote_volume"].iloc[330:] = 0.0
+        panel["volume"].iloc[330:] = 0.0
+        self.res, self.spy = run_bt(panel, cfg)
+        start = pos(panel, self.res.equity.index[0])
+        self.assertGreater(self.res.weights.iloc[329 - start].sum(), 0.5, "should be invested")
+        self.assertEqual(float(self.res.weights.iloc[-1].sum()), 0.0, "illiquid coins are sold")
+        # the rebalance that empties the book once the 30-day median turnover is 0 (row 346)
+        exit_ = [r for r in self.spy.rebalances if r["t"] > 330 and (r["units_in"] > 0).any() and not (r["units"] > 0).any()]
+        self.assertEqual(len(exit_), 1)
+        self.sales = [(f, exit_[0]["px"][f[0]]) for f in exit_[0]["fills"]]
+        self.assertTrue(self.sales and all(f[1] < 0 for f, _ in self.sales))
+        self.flat = cfg["costs"]["slippage"]
+
     @unittest.expectedFailure
     def test_no_known_factor_is_not_zero_impact(self):
-        """BUG (minor, strategy.impact_factors). The docstring says an unknown factor gets 'the
-        largest known factor of the day, the cautious choice'. When no coin's factor is finite -
-        every coin has had zero turnover for a month (median 0 -> infinite factor), or volatility
-        is unknown everywhere - the fallback is 0.0, i.e. no market impact at all, the least
-        cautious choice. With coef = 0 the 0.0 is right; with coef > 0 a backtest would sell a
-        dead market at the flat slippage only."""
-        k = impact_factors(np.array([0.5, 0.8]), np.array([0.0, 0.0]), 1.0)
-        self.assertTrue((k > 0).all(), f"impact factors {k} when no coin trades")
+        """BUG (minor, strategy.impact_factors). Its docstring: an unknown factor gets 'the largest
+        known factor of the day, the cautious choice'. When no coin's factor is finite (every coin's
+        30-day median turnover is 0, so every factor is infinite; or no volatility is known), the
+        fallback is 0.0: no market impact at all, the least cautious choice. The backtest then sells
+        a market that does not trade at the flat slippage only. Needs every coin to be untraded at
+        once, so it is rare; with impact coef = 0 the 0.0 is right."""
+        least = max(f[2] / px - 1 for f, px in self.sales)  # the smallest price shortfall among the exit sales
+        self.assertLess(least, -self.flat - 1e-12, "sold an untraded market at the flat slippage only")
 
 
 class Fuzz(unittest.TestCase):
-    SEEDS = (101, 102, 103, 104, 105, 106)
+    SEEDS = (101, 104, 106, 108, 110, 114)  # all trade; 106, 110 and 114 trip the breaker, 106 halts
 
     @staticmethod
     def random_panel(seed):
@@ -793,6 +846,7 @@ class Fuzz(unittest.TestCase):
         return panel
 
     def test_random_paths_keep_the_invariants(self):
+        trips = halts = 0
         for seed in self.SEEDS:
             panel = self.random_panel(seed)
             for enforce in (False, True):
@@ -800,12 +854,14 @@ class Fuzz(unittest.TestCase):
                     cfg = make_cfg()
                     res, spy = run_bt(panel, cfg, enforce_halt=enforce)
                     check_all(self, panel, cfg, res, spy)
-                    check_breaker(self, spy, cfg)
+                    trips += len(check_breaker(self, spy, cfg))
                     if enforce:
-                        check_halt_holds(self, spy)
+                        halts += check_halt_holds(self, spy) is not None
+        self.assertGreater(trips, 0, "the seeds should exercise the breaker")
+        self.assertGreater(halts, 0, "the seeds should exercise the hard halt")
 
     def test_random_paths_trader_matches_backtest(self):
-        for seed in self.SEEDS[:2]:
+        for seed in (110, 104):
             with self.subTest(seed=seed):
                 ReplayCase.assert_replay_matches(self, self.random_panel(seed), replay_cfg(), 300, 340)
 
