@@ -106,6 +106,33 @@ Primary cell: **all unseen coins (primary set), walk-forward, BTC filter fully o
 
 Whatever the outcome, nothing in the method changes: the method is frozen and this is a measurement.
 
+## Addendum: follow-up cells chosen after seeing the result (post hoc)
+
+Written after the declared run, before running these. The declared run reproduced the universe figures
+exactly and gave a clearly **negative** correlation on unseen coins (all of them and the 12 most traded),
+so the declared reading is "does not generalise". These cells only try to explain why; they do not change
+that reading. Chosen after seeing the result, so they are explanations to weigh, not tests.
+
+- **A. Hindsight-free set.** The unseen set is defined by never reaching the top 30, which is hindsight.
+  Point-in-time alternative: every coin (universe candidates plus the primary unseen set) with a score,
+  *excluding that day's universe members*. Also candidates that are not members that day, alone. Anchor:
+  all candidate coins including members (the audit's measure before 3 December) must reproduce −0.019
+  (t −1.64); and the 12 most traded over the combined set must equal the panel's membership.
+  Reading: if A is still clearly negative (t ≤ −2 in walk-forward, filter fully on or all weeks), the
+  hindsight selection does not explain the result; if near zero or positive, it largely does.
+- **B. Volatility.** The score correlates more with volatility among unseen coins than among members, and
+  [ranking-diagnostic.md](ranking-diagnostic.md) found volatility itself predicts strongly negatively in
+  rank (−0.131). Measured: volatility's own rank correlation on the unseen set, and the score's partial rank
+  correlation with volatility held fixed (within each week), on unseen coins, members and set A.
+  Reading: if the volatility-neutral figure on unseen coins is near zero (|t| < 2), the negative result is
+  the known volatility effect showing through the score; if still clearly negative, it is not only that.
+- **C. Next tier.** Coins ranked 13–24 by point-in-time 90-day median volume over all coins (candidates
+  plus primary unseen): the bot's own selection rule, one band down. Descriptive.
+- **D. Data artefacts.** Five unseen coins have a token swap inside a gap shorter than 7 days, which
+  `split_at_gaps` does not split: COCOS (×1295 on 2021-01-23), DREP (×108, 2021-04-02), BNX (÷110,
+  2023-02-22), QUICK (÷1000, 2023-07-21), SUN (÷1000, 2021-06-18). The primary cell is recomputed without
+  them. Should not change anything (rank correlation over about 190 coins a week).
+
 ### Files
 
 - [unseen_ranking.py](unseen_ranking.py) — run from the worktree or repository root:
