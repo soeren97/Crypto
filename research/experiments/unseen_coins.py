@@ -159,7 +159,7 @@ def members_basket(panel: dict, cfg: dict) -> pd.Series:
     """Equal weight, daily rebalanced, no costs, in yesterday's members (no look-ahead)."""
     close = panel["close"]
     r = close.pct_change(fill_method=None)
-    mem = panel["member"].shift(1).fillna(False).astype(bool)
+    mem = panel["member"].shift(1, fill_value=False).astype(bool)
     r = r.where(mem).iloc[int(cfg["warmup_days"]):].mean(axis=1, skipna=True).fillna(0.0)
     r.iloc[0] = 0.0
     return float(cfg["initial_capital"]) * (1.0 + r).cumprod()
