@@ -63,6 +63,27 @@ audit's weak figure is mostly dilution by cash weeks. Uneven by year; no change 
 looked at (five momentum windows, past 1- and 7-day return, volatility); later experiments built on them
 should say so.
 
+## Follow-up: short-term trades on strong signals only
+
+[short-term.md](short-term.md) (branch `experiment/short-term`, research only): can trades held 15 minutes
+to 3 days, taken only when a signal is unusually strong, beat their costs? Three signals (a rise on heavy
+volume, a crash on heavy volume, coins lagging a strong BTC bar) were tested on 4-hour, 1-hour and
+15-minute candles, plus negative funding on 4-hour candles. Each part was declared before it was run; the
+scripts reproduce the JSON files from the downloaded candles. **Nothing was adopted.**
+
+- Holds of 4 hours or less lose after the 0.30% round trip at every candle size. The strongest 15-minute
+  signals do predict direction slightly (+0.11% gross over 15 minutes), but far below costs.
+- The best-looking result, buying a coin that just crashed on heavy volume and holding 1–3 days, is the
+  whole market rebounding, not a coin pick. Built as a sleeve it lost 62% in 2022 (LUNA among others) and
+  lowered the combined walk-forward Sharpe from 1.39 to 1.26 at a 20% pool.
+- Finer candles did not help: 1 hour beat 4 hours in 4 of 9 shared cells, 15 minutes beat 1 hour in 4 of 9.
+- One near-miss, BTC-led catch-up held 3 days on 1-hour bars (t 1.91 at 2x costs, losing median trade), is
+  worth judging only on data after the freeze, unchanged.
+
+37 trials (12 at 4 hours, 1 sleeve, 12 at 1 hour, 12 at 15 minutes); `research.prior_trials` is not yet
+raised for them (68 → 105). Data (gitignored, main checkout `data/`): `intraday_1h/` and `intraday_15m/`,
+downloaded with [fetch_bars.py](fetch_bars.py).
+
 ## Findings that matter beyond the seven ideas
 
 - **The hour of day matters, partly through the fit.** The unchanged method run on daily candles closing
