@@ -1,0 +1,5030 @@
+{
+  "params": {
+    "trend_window": [
+      30,
+      50,
+      100,
+      150,
+      200
+    ],
+    "mom_window": [
+      20,
+      30,
+      60,
+      90,
+      120
+    ],
+    "regime_window": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "top_k": 5,
+    "trail_stop": 0.2
+  },
+  "data_through": "2026-12-03",
+  "walk_forward_start": "2020-03-04",
+  "sample_dates": {
+    "first": "2018-03-05",
+    "last": "2026-11-23",
+    "n": 456,
+    "same_dates_as_universe_panel": true
+  },
+  "coin_list": {
+    "unseen": 502,
+    "unseen_400_days": 366,
+    "excluded_from_primary": 95,
+    "primary": 407
+  },
+  "unseen_without_data_file": [],
+  "weeks_btc_filter_fully_on": 170,
+  "sets": {
+    "universe_members": {
+      "coins_per_week_median": 12.0,
+      "distinct_coins_scored": 73,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": 0.0361,
+            "t": 1.99,
+            "n": 455
+          },
+          "walk_forward": {
+            "mean": 0.0293,
+            "t": 1.48,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": 0.0811,
+            "t": 2.75,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": 0.094,
+            "t": 2.99,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.0093,
+            "t": 0.41,
+            "n": 285
+          },
+          "walk_forward": {
+            "mean": -0.0173,
+            "t": -0.69,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2018": {
+            "mean": 0.0872,
+            "t": 1.1,
+            "n": 43
+          },
+          "2019": {
+            "mean": 0.0662,
+            "t": 1.27,
+            "n": 52
+          },
+          "2020": {
+            "mean": 0.0353,
+            "t": 0.68,
+            "n": 52
+          },
+          "2021": {
+            "mean": 0.0053,
+            "t": 0.1,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0284,
+            "t": -0.57,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0052,
+            "t": -0.1,
+            "n": 52
+          },
+          "2024": {
+            "mean": 0.0139,
+            "t": 0.28,
+            "n": 53
+          },
+          "2025": {
+            "mean": 0.114,
+            "t": 2.19,
+            "n": 52
+          },
+          "2026": {
+            "mean": 0.0472,
+            "t": 0.88,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2019": {
+            "mean": 0.0744,
+            "t": 0.79,
+            "n": 19
+          },
+          "2020": {
+            "mean": 0.1405,
+            "t": 2.02,
+            "n": 30
+          },
+          "2021": {
+            "mean": 0.0854,
+            "t": 1.12,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0231,
+            "t": -0.31,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.0036,
+            "t": -0.06,
+            "n": 30
+          },
+          "2025": {
+            "mean": 0.2132,
+            "t": 2.69,
+            "n": 24
+          },
+          "2026": {
+            "mean": 0.1616,
+            "t": 1.85,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": 0.0355,
+            "t": 1.96,
+            "n": 455
+          },
+          "walk_forward": {
+            "mean": 0.0285,
+            "t": 1.43,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": 0.0795,
+            "t": 2.68,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": 0.0922,
+            "t": 2.92,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.0093,
+            "t": 0.41,
+            "n": 285
+          },
+          "walk_forward": {
+            "mean": -0.0173,
+            "t": -0.69,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 5174,
+        "above_+300%": 1,
+        "above_+100%": 7,
+        "below_-90%": 0,
+        "largest": [
+          {
+            "date": "2021-04-12",
+            "coin": "DOGE",
+            "next_week_return": 4.78
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0141,
+              "t": 1.98,
+              "n": 453
+            },
+            "walk_forward": {
+              "mean": 0.0154,
+              "t": 1.81,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0323,
+              "t": 2.04,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0383,
+              "t": 2.13,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0033,
+              "t": 0.51,
+              "n": 283
+            },
+            "walk_forward": {
+              "mean": -0.001,
+              "t": -0.15,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0141,
+              "t": 1.98,
+              "n": 453
+            },
+            "walk_forward": {
+              "mean": 0.0154,
+              "t": 1.81,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0323,
+              "t": 2.04,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0383,
+              "t": 2.13,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0033,
+              "t": 0.51,
+              "n": 283
+            },
+            "walk_forward": {
+              "mean": -0.001,
+              "t": -0.15,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0097,
+              "t": 1.78,
+              "n": 453
+            },
+            "walk_forward": {
+              "mean": 0.0097,
+              "t": 1.6,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0205,
+              "t": 2.05,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0246,
+              "t": 2.23,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0033,
+              "t": 0.51,
+              "n": 283
+            },
+            "walk_forward": {
+              "mean": -0.001,
+              "t": -0.15,
+              "n": 204
+            }
+          }
+        }
+      },
+      "eligible_minus_not": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0067,
+              "t": 1.12,
+              "n": 119
+            },
+            "walk_forward": {
+              "mean": 0.0044,
+              "t": 0.68,
+              "n": 103
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0067,
+              "t": 0.73,
+              "n": 66
+            },
+            "walk_forward": {
+              "mean": 0.0015,
+              "t": 0.14,
+              "n": 57
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0066,
+              "t": 0.94,
+              "n": 53
+            },
+            "walk_forward": {
+              "mean": 0.0081,
+              "t": 1.12,
+              "n": 46
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0106,
+              "t": 1.92,
+              "n": 119
+            },
+            "walk_forward": {
+              "mean": 0.0077,
+              "t": 1.24,
+              "n": 103
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0124,
+              "t": 1.45,
+              "n": 66
+            },
+            "walk_forward": {
+              "mean": 0.0088,
+              "t": 0.91,
+              "n": 57
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0085,
+              "t": 1.29,
+              "n": 53
+            },
+            "walk_forward": {
+              "mean": 0.0064,
+              "t": 0.88,
+              "n": 46
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0067,
+              "t": 1.12,
+              "n": 119
+            },
+            "walk_forward": {
+              "mean": 0.0044,
+              "t": 0.68,
+              "n": 103
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0067,
+              "t": 0.73,
+              "n": 66
+            },
+            "walk_forward": {
+              "mean": 0.0015,
+              "t": 0.14,
+              "n": 57
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0066,
+              "t": 0.94,
+              "n": 53
+            },
+            "walk_forward": {
+              "mean": 0.0081,
+              "t": 1.12,
+              "n": 46
+            }
+          }
+        },
+        "pooled_like_audit": {
+          "fwd_return_when_eligible": 0.0205,
+          "fwd_return_when_not": -0.0016,
+          "median_when_eligible": -0.0021,
+          "median_when_not": -0.0063,
+          "hit_rate_when_eligible": 0.4912,
+          "hit_rate_when_not": 0.4713,
+          "coin_weeks_eligible": 1932,
+          "coin_weeks_not": 3242
+        },
+        "pooled_like_audit_without_absurd": {
+          "fwd_return_when_eligible": 0.018,
+          "fwd_return_when_not": -0.0016,
+          "median_when_eligible": -0.0021,
+          "median_when_not": -0.0063,
+          "hit_rate_when_eligible": 0.4909,
+          "hit_rate_when_not": 0.4713,
+          "coin_weeks_eligible": 1931,
+          "coin_weeks_not": 3242
+        }
+      },
+      "eligible_minus_not_among_history_and_volume_ok": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0086,
+              "t": 1.36,
+              "n": 94
+            },
+            "walk_forward": {
+              "mean": 0.0058,
+              "t": 0.88,
+              "n": 87
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0069,
+              "t": 0.64,
+              "n": 44
+            },
+            "walk_forward": {
+              "mean": 0.004,
+              "t": 0.35,
+              "n": 41
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.01,
+              "t": 1.4,
+              "n": 50
+            },
+            "walk_forward": {
+              "mean": 0.0074,
+              "t": 1.0,
+              "n": 46
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0077,
+              "t": 1.32,
+              "n": 94
+            },
+            "walk_forward": {
+              "mean": 0.006,
+              "t": 0.96,
+              "n": 87
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0092,
+              "t": 0.95,
+              "n": 44
+            },
+            "walk_forward": {
+              "mean": 0.0066,
+              "t": 0.64,
+              "n": 41
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0064,
+              "t": 0.91,
+              "n": 50
+            },
+            "walk_forward": {
+              "mean": 0.0054,
+              "t": 0.72,
+              "n": 46
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0086,
+              "t": 1.36,
+              "n": 94
+            },
+            "walk_forward": {
+              "mean": 0.0058,
+              "t": 0.88,
+              "n": 87
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0069,
+              "t": 0.64,
+              "n": 44
+            },
+            "walk_forward": {
+              "mean": 0.004,
+              "t": 0.35,
+              "n": 41
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.01,
+              "t": 1.4,
+              "n": 50
+            },
+            "walk_forward": {
+              "mean": 0.0074,
+              "t": 1.0,
+              "n": 46
+            }
+          }
+        }
+      }
+    },
+    "universe_members_eligible": {
+      "coins_per_week_median": 8.0,
+      "distinct_coins_scored": 58,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": 0.0687,
+            "t": 2.35,
+            "n": 211
+          },
+          "walk_forward": {
+            "mean": 0.0741,
+            "t": 2.39,
+            "n": 188
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": 0.0729,
+            "t": 2.29,
+            "n": 160
+          },
+          "walk_forward": {
+            "mean": 0.0833,
+            "t": 2.49,
+            "n": 142
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.0557,
+            "t": 0.81,
+            "n": 51
+          },
+          "walk_forward": {
+            "mean": 0.0459,
+            "t": 0.62,
+            "n": 46
+          }
+        },
+        "by_year_all_weeks": {
+          "2019": {
+            "mean": 0.0662,
+            "t": 0.57,
+            "n": 16
+          },
+          "2020": {
+            "mean": 0.1608,
+            "t": 2.43,
+            "n": 42
+          },
+          "2021": {
+            "mean": -0.0037,
+            "t": -0.05,
+            "n": 34
+          },
+          "2022": {
+            "mean": -0.1278,
+            "t": -0.86,
+            "n": 3
+          },
+          "2023": {
+            "mean": -0.0299,
+            "t": -0.46,
+            "n": 36
+          },
+          "2024": {
+            "mean": 0.0955,
+            "t": 1.41,
+            "n": 42
+          },
+          "2025": {
+            "mean": 0.1159,
+            "t": 1.3,
+            "n": 24
+          },
+          "2026": {
+            "mean": 0.1055,
+            "t": 1.05,
+            "n": 14
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2019": {
+            "mean": 0.0879,
+            "t": 0.72,
+            "n": 14
+          },
+          "2020": {
+            "mean": 0.1437,
+            "t": 2.12,
+            "n": 30
+          },
+          "2021": {
+            "mean": 0.0636,
+            "t": 0.78,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0114,
+            "t": -0.16,
+            "n": 29
+          },
+          "2024": {
+            "mean": 0.0028,
+            "t": 0.04,
+            "n": 30
+          },
+          "2025": {
+            "mean": 0.1586,
+            "t": 1.6,
+            "n": 20
+          },
+          "2026": {
+            "mean": 0.1567,
+            "t": 1.55,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": 0.0674,
+            "t": 2.3,
+            "n": 211
+          },
+          "walk_forward": {
+            "mean": 0.0727,
+            "t": 2.34,
+            "n": 188
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": 0.0712,
+            "t": 2.22,
+            "n": 160
+          },
+          "walk_forward": {
+            "mean": 0.0814,
+            "t": 2.42,
+            "n": 142
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.0557,
+            "t": 0.81,
+            "n": 51
+          },
+          "walk_forward": {
+            "mean": 0.0459,
+            "t": 0.62,
+            "n": 46
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 1932,
+        "above_+300%": 1,
+        "above_+100%": 5,
+        "below_-90%": 0,
+        "largest": [
+          {
+            "date": "2021-04-12",
+            "coin": "DOGE",
+            "next_week_return": 4.78
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0287,
+              "t": 1.9,
+              "n": 196
+            },
+            "walk_forward": {
+              "mean": 0.032,
+              "t": 1.93,
+              "n": 174
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0364,
+              "t": 2.02,
+              "n": 156
+            },
+            "walk_forward": {
+              "mean": 0.0415,
+              "t": 2.08,
+              "n": 138
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0013,
+              "t": -0.06,
+              "n": 40
+            },
+            "walk_forward": {
+              "mean": -0.0043,
+              "t": -0.18,
+              "n": 36
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0287,
+              "t": 1.9,
+              "n": 196
+            },
+            "walk_forward": {
+              "mean": 0.032,
+              "t": 1.93,
+              "n": 174
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0364,
+              "t": 2.02,
+              "n": 156
+            },
+            "walk_forward": {
+              "mean": 0.0415,
+              "t": 2.08,
+              "n": 138
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0013,
+              "t": -0.06,
+              "n": 40
+            },
+            "walk_forward": {
+              "mean": -0.0043,
+              "t": -0.18,
+              "n": 36
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0185,
+              "t": 1.72,
+              "n": 196
+            },
+            "walk_forward": {
+              "mean": 0.0205,
+              "t": 1.78,
+              "n": 174
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0235,
+              "t": 1.95,
+              "n": 156
+            },
+            "walk_forward": {
+              "mean": 0.0269,
+              "t": 2.05,
+              "n": 138
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0013,
+              "t": -0.06,
+              "n": 40
+            },
+            "walk_forward": {
+              "mean": -0.0043,
+              "t": -0.18,
+              "n": 36
+            }
+          }
+        }
+      }
+    },
+    "universe_members_eligible_more_than_top_k": {
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": 0.0637,
+            "t": 2.09,
+            "n": 182
+          },
+          "walk_forward": {
+            "mean": 0.0715,
+            "t": 2.21,
+            "n": 160
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": 0.074,
+            "t": 2.23,
+            "n": 148
+          },
+          "walk_forward": {
+            "mean": 0.0856,
+            "t": 2.44,
+            "n": 130
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.0189,
+            "t": 0.25,
+            "n": 34
+          },
+          "walk_forward": {
+            "mean": 0.0104,
+            "t": 0.13,
+            "n": 30
+          }
+        }
+      }
+    },
+    "unseen_all": {
+      "coins_per_week_median": 194.0,
+      "distinct_coins_scored": 402,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0833,
+            "t": -9.17,
+            "n": 366
+          },
+          "walk_forward": {
+            "mean": -0.0862,
+            "t": -10.6,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0884,
+            "t": -6.93,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0819,
+            "t": -6.83,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0797,
+            "t": -6.31,
+            "n": 215
+          },
+          "walk_forward": {
+            "mean": -0.0894,
+            "t": -8.1,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2019": {
+            "mean": 0.1149,
+            "t": 0.48,
+            "n": 6
+          },
+          "2020": {
+            "mean": -0.0969,
+            "t": -3.09,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.1446,
+            "t": -6.93,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0854,
+            "t": -4.37,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0859,
+            "t": -4.74,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0953,
+            "t": -6.7,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.0726,
+            "t": -3.12,
+            "n": 52
+          },
+          "2026": {
+            "mean": -0.019,
+            "t": -0.88,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2020": {
+            "mean": -0.0987,
+            "t": -2.38,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.1431,
+            "t": -5.52,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0956,
+            "t": -4.32,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.0735,
+            "t": -3.88,
+            "n": 30
+          },
+          "2025": {
+            "mean": -0.0548,
+            "t": -1.69,
+            "n": 24
+          },
+          "2026": {
+            "mean": 0.0007,
+            "t": 0.02,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0838,
+            "t": -9.23,
+            "n": 366
+          },
+          "walk_forward": {
+            "mean": -0.0867,
+            "t": -10.68,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0894,
+            "t": -7.04,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0829,
+            "t": -6.94,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0798,
+            "t": -6.32,
+            "n": 215
+          },
+          "walk_forward": {
+            "mean": -0.0895,
+            "t": -8.11,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 61015,
+        "above_+300%": 14,
+        "above_+100%": 166,
+        "below_-90%": 4,
+        "largest": [
+          {
+            "date": "2021-01-18",
+            "coin": "COCOS",
+            "next_week_return": 1087.0
+          },
+          {
+            "date": "2021-03-29",
+            "coin": "DREP",
+            "next_week_return": 91.25
+          },
+          {
+            "date": "2026-07-13",
+            "coin": "BANK",
+            "next_week_return": 5.32
+          },
+          {
+            "date": "2020-05-18",
+            "coin": "TFUEL",
+            "next_week_return": 5.29
+          },
+          {
+            "date": "2025-04-21",
+            "coin": "ALPACA",
+            "next_week_return": 4.89
+          },
+          {
+            "date": "2026-06-15",
+            "coin": "SYN",
+            "next_week_return": 4.68
+          },
+          {
+            "date": "2026-08-03",
+            "coin": "TUT",
+            "next_week_return": 4.28
+          },
+          {
+            "date": "2020-11-02",
+            "coin": "CVC~2022",
+            "next_week_return": 4.23
+          },
+          {
+            "date": "2023-12-18",
+            "coin": "MOVR",
+            "next_week_return": 3.99
+          },
+          {
+            "date": "2021-05-10",
+            "coin": "ATM",
+            "next_week_return": 3.81
+          },
+          {
+            "date": "2023-06-26",
+            "coin": "XVG",
+            "next_week_return": 3.55
+          },
+          {
+            "date": "2021-11-29",
+            "coin": "GXS",
+            "next_week_return": 3.51
+          },
+          {
+            "date": "2021-10-11",
+            "coin": "NU",
+            "next_week_return": 3.44
+          },
+          {
+            "date": "2021-02-08",
+            "coin": "VTHO",
+            "next_week_return": 3.12
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0125,
+              "t": -2.63,
+              "n": 365
+            },
+            "walk_forward": {
+              "mean": -0.0115,
+              "t": -2.37,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0075,
+              "t": -0.73,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.005,
+              "t": -0.49,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0161,
+              "t": -4.27,
+              "n": 214
+            },
+            "walk_forward": {
+              "mean": -0.0162,
+              "t": -4.19,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.021,
+              "t": -7.94,
+              "n": 365
+            },
+            "walk_forward": {
+              "mean": -0.0204,
+              "t": -7.83,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0269,
+              "t": -5.19,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0248,
+              "t": -4.9,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0168,
+              "t": -6.46,
+              "n": 214
+            },
+            "walk_forward": {
+              "mean": -0.0172,
+              "t": -6.64,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0155,
+              "t": -4.61,
+              "n": 365
+            },
+            "walk_forward": {
+              "mean": -0.0147,
+              "t": -4.33,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0129,
+              "t": -2.02,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0105,
+              "t": -1.69,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0174,
+              "t": -4.85,
+              "n": 214
+            },
+            "walk_forward": {
+              "mean": -0.0176,
+              "t": -4.78,
+              "n": 204
+            }
+          }
+        }
+      },
+      "eligible_minus_not": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0069,
+              "t": -0.48,
+              "n": 150
+            },
+            "walk_forward": {
+              "mean": -0.0069,
+              "t": -0.48,
+              "n": 150
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0039,
+              "t": -0.19,
+              "n": 104
+            },
+            "walk_forward": {
+              "mean": -0.0039,
+              "t": -0.19,
+              "n": 104
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0137,
+              "t": -1.24,
+              "n": 46
+            },
+            "walk_forward": {
+              "mean": -0.0137,
+              "t": -1.24,
+              "n": 46
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0204,
+              "t": -4.8,
+              "n": 150
+            },
+            "walk_forward": {
+              "mean": -0.0204,
+              "t": -4.8,
+              "n": 150
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0216,
+              "t": -4.62,
+              "n": 104
+            },
+            "walk_forward": {
+              "mean": -0.0216,
+              "t": -4.62,
+              "n": 104
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0175,
+              "t": -1.96,
+              "n": 46
+            },
+            "walk_forward": {
+              "mean": -0.0175,
+              "t": -1.96,
+              "n": 46
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0183,
+              "t": -3.64,
+              "n": 150
+            },
+            "walk_forward": {
+              "mean": -0.0183,
+              "t": -3.64,
+              "n": 150
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0218,
+              "t": -3.83,
+              "n": 104
+            },
+            "walk_forward": {
+              "mean": -0.0218,
+              "t": -3.83,
+              "n": 104
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0104,
+              "t": -1.03,
+              "n": 46
+            },
+            "walk_forward": {
+              "mean": -0.0104,
+              "t": -1.03,
+              "n": 46
+            }
+          }
+        },
+        "pooled_like_audit": {
+          "fwd_return_when_eligible": 0.0142,
+          "fwd_return_when_not": 0.0186,
+          "median_when_eligible": -0.0348,
+          "median_when_not": -0.0115,
+          "hit_rate_when_eligible": 0.4064,
+          "hit_rate_when_not": 0.4509,
+          "coin_weeks_eligible": 3499,
+          "coin_weeks_not": 57516
+        },
+        "pooled_like_audit_without_absurd": {
+          "fwd_return_when_eligible": -0.0119,
+          "fwd_return_when_not": -0.0012,
+          "median_when_eligible": -0.0348,
+          "median_when_not": -0.0116,
+          "hit_rate_when_eligible": 0.4062,
+          "hit_rate_when_not": 0.4507,
+          "coin_weeks_eligible": 3498,
+          "coin_weeks_not": 57503
+        }
+      },
+      "eligible_minus_not_among_history_and_volume_ok": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            },
+            "walk_forward": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            },
+            "walk_forward": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            },
+            "walk_forward": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0149,
+              "t": -2.82,
+              "n": 89
+            },
+            "walk_forward": {
+              "mean": -0.0149,
+              "t": -2.82,
+              "n": 89
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0198,
+              "t": -3.12,
+              "n": 47
+            },
+            "walk_forward": {
+              "mean": -0.0198,
+              "t": -3.12,
+              "n": 47
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0095,
+              "t": -1.09,
+              "n": 42
+            },
+            "walk_forward": {
+              "mean": -0.0095,
+              "t": -1.09,
+              "n": 42
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            },
+            "walk_forward": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            },
+            "walk_forward": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            },
+            "walk_forward": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            }
+          }
+        }
+      }
+    },
+    "unseen_all_incl_tokenized": {
+      "coins_per_week_median": 194.0,
+      "distinct_coins_scored": 440,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0829,
+            "t": -9.13,
+            "n": 366
+          },
+          "walk_forward": {
+            "mean": -0.0858,
+            "t": -10.56,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0884,
+            "t": -6.93,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0818,
+            "t": -6.83,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.079,
+            "t": -6.27,
+            "n": 215
+          },
+          "walk_forward": {
+            "mean": -0.0886,
+            "t": -8.04,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2019": {
+            "mean": 0.1149,
+            "t": 0.48,
+            "n": 6
+          },
+          "2020": {
+            "mean": -0.0969,
+            "t": -3.09,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.1446,
+            "t": -6.93,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0854,
+            "t": -4.37,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0859,
+            "t": -4.74,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0953,
+            "t": -6.7,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.0726,
+            "t": -3.12,
+            "n": 52
+          },
+          "2026": {
+            "mean": -0.0156,
+            "t": -0.74,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2020": {
+            "mean": -0.0987,
+            "t": -2.38,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.1431,
+            "t": -5.52,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0956,
+            "t": -4.32,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.0735,
+            "t": -3.88,
+            "n": 30
+          },
+          "2025": {
+            "mean": -0.0548,
+            "t": -1.69,
+            "n": 24
+          },
+          "2026": {
+            "mean": 0.001,
+            "t": 0.02,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0834,
+            "t": -9.2,
+            "n": 366
+          },
+          "walk_forward": {
+            "mean": -0.0863,
+            "t": -10.64,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0894,
+            "t": -7.04,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0829,
+            "t": -6.94,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0791,
+            "t": -6.28,
+            "n": 215
+          },
+          "walk_forward": {
+            "mean": -0.0887,
+            "t": -8.06,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 61116,
+        "above_+300%": 14,
+        "above_+100%": 166,
+        "below_-90%": 4,
+        "largest": [
+          {
+            "date": "2021-01-18",
+            "coin": "COCOS",
+            "next_week_return": 1087.0
+          },
+          {
+            "date": "2021-03-29",
+            "coin": "DREP",
+            "next_week_return": 91.25
+          },
+          {
+            "date": "2026-07-13",
+            "coin": "BANK",
+            "next_week_return": 5.32
+          },
+          {
+            "date": "2020-05-18",
+            "coin": "TFUEL",
+            "next_week_return": 5.29
+          },
+          {
+            "date": "2025-04-21",
+            "coin": "ALPACA",
+            "next_week_return": 4.89
+          },
+          {
+            "date": "2026-06-15",
+            "coin": "SYN",
+            "next_week_return": 4.68
+          },
+          {
+            "date": "2026-08-03",
+            "coin": "TUT",
+            "next_week_return": 4.28
+          },
+          {
+            "date": "2020-11-02",
+            "coin": "CVC~2022",
+            "next_week_return": 4.23
+          },
+          {
+            "date": "2023-12-18",
+            "coin": "MOVR",
+            "next_week_return": 3.99
+          },
+          {
+            "date": "2021-05-10",
+            "coin": "ATM",
+            "next_week_return": 3.81
+          },
+          {
+            "date": "2023-06-26",
+            "coin": "XVG",
+            "next_week_return": 3.55
+          },
+          {
+            "date": "2021-11-29",
+            "coin": "GXS",
+            "next_week_return": 3.51
+          },
+          {
+            "date": "2021-10-11",
+            "coin": "NU",
+            "next_week_return": 3.44
+          },
+          {
+            "date": "2021-02-08",
+            "coin": "VTHO",
+            "next_week_return": 3.12
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0125,
+              "t": -2.63,
+              "n": 365
+            },
+            "walk_forward": {
+              "mean": -0.0115,
+              "t": -2.37,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0075,
+              "t": -0.73,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.005,
+              "t": -0.49,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.016,
+              "t": -4.27,
+              "n": 214
+            },
+            "walk_forward": {
+              "mean": -0.0162,
+              "t": -4.19,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0209,
+              "t": -7.93,
+              "n": 365
+            },
+            "walk_forward": {
+              "mean": -0.0203,
+              "t": -7.81,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0269,
+              "t": -5.19,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0248,
+              "t": -4.9,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0167,
+              "t": -6.44,
+              "n": 214
+            },
+            "walk_forward": {
+              "mean": -0.0171,
+              "t": -6.62,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0155,
+              "t": -4.61,
+              "n": 365
+            },
+            "walk_forward": {
+              "mean": -0.0146,
+              "t": -4.33,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0129,
+              "t": -2.02,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0105,
+              "t": -1.69,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0174,
+              "t": -4.85,
+              "n": 214
+            },
+            "walk_forward": {
+              "mean": -0.0176,
+              "t": -4.78,
+              "n": 204
+            }
+          }
+        }
+      },
+      "eligible_minus_not": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0069,
+              "t": -0.48,
+              "n": 150
+            },
+            "walk_forward": {
+              "mean": -0.0069,
+              "t": -0.48,
+              "n": 150
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0039,
+              "t": -0.19,
+              "n": 104
+            },
+            "walk_forward": {
+              "mean": -0.0039,
+              "t": -0.19,
+              "n": 104
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0137,
+              "t": -1.24,
+              "n": 46
+            },
+            "walk_forward": {
+              "mean": -0.0137,
+              "t": -1.24,
+              "n": 46
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0204,
+              "t": -4.81,
+              "n": 150
+            },
+            "walk_forward": {
+              "mean": -0.0204,
+              "t": -4.81,
+              "n": 150
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0217,
+              "t": -4.62,
+              "n": 104
+            },
+            "walk_forward": {
+              "mean": -0.0217,
+              "t": -4.62,
+              "n": 104
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0176,
+              "t": -1.96,
+              "n": 46
+            },
+            "walk_forward": {
+              "mean": -0.0176,
+              "t": -1.96,
+              "n": 46
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0183,
+              "t": -3.64,
+              "n": 150
+            },
+            "walk_forward": {
+              "mean": -0.0183,
+              "t": -3.64,
+              "n": 150
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0218,
+              "t": -3.83,
+              "n": 104
+            },
+            "walk_forward": {
+              "mean": -0.0218,
+              "t": -3.83,
+              "n": 104
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0104,
+              "t": -1.03,
+              "n": 46
+            },
+            "walk_forward": {
+              "mean": -0.0104,
+              "t": -1.03,
+              "n": 46
+            }
+          }
+        },
+        "pooled_like_audit": {
+          "fwd_return_when_eligible": 0.0142,
+          "fwd_return_when_not": 0.0185,
+          "median_when_eligible": -0.0348,
+          "median_when_not": -0.0115,
+          "hit_rate_when_eligible": 0.4064,
+          "hit_rate_when_not": 0.4509,
+          "coin_weeks_eligible": 3499,
+          "coin_weeks_not": 57617
+        },
+        "pooled_like_audit_without_absurd": {
+          "fwd_return_when_eligible": -0.0119,
+          "fwd_return_when_not": -0.0012,
+          "median_when_eligible": -0.0348,
+          "median_when_not": -0.0115,
+          "hit_rate_when_eligible": 0.4062,
+          "hit_rate_when_not": 0.4507,
+          "coin_weeks_eligible": 3498,
+          "coin_weeks_not": 57604
+        }
+      },
+      "eligible_minus_not_among_history_and_volume_ok": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            },
+            "walk_forward": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            },
+            "walk_forward": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            },
+            "walk_forward": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0149,
+              "t": -2.82,
+              "n": 89
+            },
+            "walk_forward": {
+              "mean": -0.0149,
+              "t": -2.82,
+              "n": 89
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0198,
+              "t": -3.12,
+              "n": 47
+            },
+            "walk_forward": {
+              "mean": -0.0198,
+              "t": -3.12,
+              "n": 47
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0095,
+              "t": -1.09,
+              "n": 42
+            },
+            "walk_forward": {
+              "mean": -0.0095,
+              "t": -1.09,
+              "n": 42
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            },
+            "walk_forward": {
+              "mean": -0.004,
+              "t": -0.64,
+              "n": 89
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            },
+            "walk_forward": {
+              "mean": -0.0095,
+              "t": -1.19,
+              "n": 47
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            },
+            "walk_forward": {
+              "mean": 0.0021,
+              "t": 0.21,
+              "n": 42
+            }
+          }
+        }
+      }
+    },
+    "unseen_eligible": {
+      "coins_per_week_median": 9.0,
+      "distinct_coins_scored": 237,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0569,
+            "t": -1.91,
+            "n": 136
+          },
+          "walk_forward": {
+            "mean": -0.0569,
+            "t": -1.91,
+            "n": 136
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0898,
+            "t": -2.63,
+            "n": 98
+          },
+          "walk_forward": {
+            "mean": -0.0898,
+            "t": -2.63,
+            "n": 98
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.028,
+            "t": 0.48,
+            "n": 38
+          },
+          "walk_forward": {
+            "mean": 0.028,
+            "t": 0.48,
+            "n": 38
+          }
+        },
+        "by_year_all_weeks": {
+          "2021": {
+            "mean": -0.0514,
+            "t": -1.09,
+            "n": 31
+          },
+          "2022": {
+            "mean": 0.0792,
+            "t": 0.35,
+            "n": 3
+          },
+          "2023": {
+            "mean": -0.1242,
+            "t": -1.88,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.0441,
+            "t": -1.1,
+            "n": 39
+          },
+          "2025": {
+            "mean": -0.0687,
+            "t": -0.8,
+            "n": 25
+          },
+          "2026": {
+            "mean": 0.0976,
+            "t": 0.43,
+            "n": 8
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2021": {
+            "mean": -0.083,
+            "t": -1.63,
+            "n": 22
+          },
+          "2023": {
+            "mean": -0.131,
+            "t": -1.81,
+            "n": 25
+          },
+          "2024": {
+            "mean": -0.0618,
+            "t": -1.41,
+            "n": 27
+          },
+          "2025": {
+            "mean": -0.1618,
+            "t": -1.58,
+            "n": 18
+          },
+          "2026": {
+            "mean": 0.1468,
+            "t": 0.61,
+            "n": 6
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0571,
+            "t": -1.92,
+            "n": 136
+          },
+          "walk_forward": {
+            "mean": -0.0571,
+            "t": -1.92,
+            "n": 136
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0901,
+            "t": -2.64,
+            "n": 98
+          },
+          "walk_forward": {
+            "mean": -0.0901,
+            "t": -2.64,
+            "n": 98
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.028,
+            "t": 0.48,
+            "n": 38
+          },
+          "walk_forward": {
+            "mean": 0.028,
+            "t": 0.48,
+            "n": 38
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 3499,
+        "above_+300%": 1,
+        "above_+100%": 15,
+        "below_-90%": 0,
+        "largest": [
+          {
+            "date": "2021-03-29",
+            "coin": "DREP",
+            "next_week_return": 91.25
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0078,
+              "t": -0.6,
+              "n": 124
+            },
+            "walk_forward": {
+              "mean": -0.0078,
+              "t": -0.6,
+              "n": 124
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0207,
+              "t": -1.38,
+              "n": 94
+            },
+            "walk_forward": {
+              "mean": -0.0207,
+              "t": -1.38,
+              "n": 94
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0327,
+              "t": 1.33,
+              "n": 30
+            },
+            "walk_forward": {
+              "mean": 0.0327,
+              "t": 1.33,
+              "n": 30
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0137,
+              "t": -1.17,
+              "n": 124
+            },
+            "walk_forward": {
+              "mean": -0.0137,
+              "t": -1.17,
+              "n": 124
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0277,
+              "t": -2.11,
+              "n": 94
+            },
+            "walk_forward": {
+              "mean": -0.0277,
+              "t": -2.11,
+              "n": 94
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0302,
+              "t": 1.27,
+              "n": 30
+            },
+            "walk_forward": {
+              "mean": 0.0302,
+              "t": 1.27,
+              "n": 30
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0078,
+              "t": -0.6,
+              "n": 124
+            },
+            "walk_forward": {
+              "mean": -0.0078,
+              "t": -0.6,
+              "n": 124
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0207,
+              "t": -1.38,
+              "n": 94
+            },
+            "walk_forward": {
+              "mean": -0.0207,
+              "t": -1.38,
+              "n": 94
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0327,
+              "t": 1.33,
+              "n": 30
+            },
+            "walk_forward": {
+              "mean": 0.0327,
+              "t": 1.33,
+              "n": 30
+            }
+          }
+        }
+      }
+    },
+    "unseen_top12": {
+      "coins_per_week_median": 11.0,
+      "distinct_coins_scored": 193,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0685,
+            "t": -3.58,
+            "n": 365
+          },
+          "walk_forward": {
+            "mean": -0.0697,
+            "t": -3.57,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0859,
+            "t": -2.85,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0781,
+            "t": -2.56,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0563,
+            "t": -2.27,
+            "n": 214
+          },
+          "walk_forward": {
+            "mean": -0.0636,
+            "t": -2.51,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2019": {
+            "mean": 0.181,
+            "t": 0.87,
+            "n": 5
+          },
+          "2020": {
+            "mean": -0.1499,
+            "t": -3.64,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.0567,
+            "t": -1.0,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0965,
+            "t": -1.85,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0985,
+            "t": -2.19,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0699,
+            "t": -1.26,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.0316,
+            "t": -0.59,
+            "n": 52
+          },
+          "2026": {
+            "mean": 0.0066,
+            "t": 0.14,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2020": {
+            "mean": -0.1904,
+            "t": -3.26,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.0363,
+            "t": -0.46,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.1355,
+            "t": -2.33,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.01,
+            "t": -0.13,
+            "n": 30
+          },
+          "2025": {
+            "mean": -0.0455,
+            "t": -0.55,
+            "n": 24
+          },
+          "2026": {
+            "mean": -0.0879,
+            "t": -0.9,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0685,
+            "t": -3.58,
+            "n": 365
+          },
+          "walk_forward": {
+            "mean": -0.0697,
+            "t": -3.57,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0859,
+            "t": -2.85,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0781,
+            "t": -2.56,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0563,
+            "t": -2.27,
+            "n": 214
+          },
+          "walk_forward": {
+            "mean": -0.0636,
+            "t": -2.51,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 3884,
+        "above_+300%": 0,
+        "above_+100%": 6,
+        "below_-90%": 0,
+        "largest": []
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0064,
+              "t": -0.87,
+              "n": 363
+            },
+            "walk_forward": {
+              "mean": -0.0068,
+              "t": -0.91,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0026,
+              "t": -0.21,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0014,
+              "t": -0.11,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.009,
+              "t": -1.03,
+              "n": 212
+            },
+            "walk_forward": {
+              "mean": -0.0107,
+              "t": -1.18,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0064,
+              "t": -0.87,
+              "n": 363
+            },
+            "walk_forward": {
+              "mean": -0.0068,
+              "t": -0.91,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0026,
+              "t": -0.21,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0014,
+              "t": -0.11,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.009,
+              "t": -1.03,
+              "n": 212
+            },
+            "walk_forward": {
+              "mean": -0.0107,
+              "t": -1.18,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0064,
+              "t": -0.87,
+              "n": 363
+            },
+            "walk_forward": {
+              "mean": -0.0068,
+              "t": -0.91,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0026,
+              "t": -0.21,
+              "n": 151
+            },
+            "walk_forward": {
+              "mean": -0.0014,
+              "t": -0.11,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.009,
+              "t": -1.03,
+              "n": 212
+            },
+            "walk_forward": {
+              "mean": -0.0107,
+              "t": -1.18,
+              "n": 204
+            }
+          }
+        }
+      },
+      "eligible_minus_not": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0005,
+              "t": 0.06,
+              "n": 82
+            },
+            "walk_forward": {
+              "mean": 0.0005,
+              "t": 0.06,
+              "n": 82
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0121,
+              "t": 1.19,
+              "n": 64
+            },
+            "walk_forward": {
+              "mean": 0.0121,
+              "t": 1.19,
+              "n": 64
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0406,
+              "t": -2.38,
+              "n": 18
+            },
+            "walk_forward": {
+              "mean": -0.0406,
+              "t": -2.38,
+              "n": 18
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0071,
+              "t": -0.86,
+              "n": 82
+            },
+            "walk_forward": {
+              "mean": -0.0071,
+              "t": -0.86,
+              "n": 82
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0015,
+              "t": -0.15,
+              "n": 64
+            },
+            "walk_forward": {
+              "mean": -0.0015,
+              "t": -0.15,
+              "n": 64
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0273,
+              "t": -1.86,
+              "n": 18
+            },
+            "walk_forward": {
+              "mean": -0.0273,
+              "t": -1.86,
+              "n": 18
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0005,
+              "t": 0.06,
+              "n": 82
+            },
+            "walk_forward": {
+              "mean": 0.0005,
+              "t": 0.06,
+              "n": 82
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0121,
+              "t": 1.19,
+              "n": 64
+            },
+            "walk_forward": {
+              "mean": 0.0121,
+              "t": 1.19,
+              "n": 64
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0406,
+              "t": -2.38,
+              "n": 18
+            },
+            "walk_forward": {
+              "mean": -0.0406,
+              "t": -2.38,
+              "n": 18
+            }
+          }
+        },
+        "pooled_like_audit": {
+          "fwd_return_when_eligible": -0.0013,
+          "fwd_return_when_not": -0.0036,
+          "median_when_eligible": -0.0259,
+          "median_when_not": -0.0153,
+          "hit_rate_when_eligible": 0.4166,
+          "hit_rate_when_not": 0.4489,
+          "coin_weeks_eligible": 725,
+          "coin_weeks_not": 3159
+        },
+        "pooled_like_audit_without_absurd": {
+          "fwd_return_when_eligible": -0.0013,
+          "fwd_return_when_not": -0.0036,
+          "median_when_eligible": -0.0259,
+          "median_when_not": -0.0153,
+          "hit_rate_when_eligible": 0.4166,
+          "hit_rate_when_not": 0.4489,
+          "coin_weeks_eligible": 725,
+          "coin_weeks_not": 3159
+        }
+      },
+      "eligible_minus_not_among_history_and_volume_ok": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.033,
+              "t": -2.14,
+              "n": 29
+            },
+            "walk_forward": {
+              "mean": -0.033,
+              "t": -2.14,
+              "n": 29
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0085,
+              "t": -0.57,
+              "n": 19
+            },
+            "walk_forward": {
+              "mean": -0.0085,
+              "t": -0.57,
+              "n": 19
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0795,
+              "t": -2.63,
+              "n": 10
+            },
+            "walk_forward": {
+              "mean": -0.0795,
+              "t": -2.63,
+              "n": 10
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0245,
+              "t": -1.84,
+              "n": 29
+            },
+            "walk_forward": {
+              "mean": -0.0245,
+              "t": -1.84,
+              "n": 29
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0085,
+              "t": -0.58,
+              "n": 19
+            },
+            "walk_forward": {
+              "mean": -0.0085,
+              "t": -0.58,
+              "n": 19
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.055,
+              "t": -2.17,
+              "n": 10
+            },
+            "walk_forward": {
+              "mean": -0.055,
+              "t": -2.17,
+              "n": 10
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.033,
+              "t": -2.14,
+              "n": 29
+            },
+            "walk_forward": {
+              "mean": -0.033,
+              "t": -2.14,
+              "n": 29
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0085,
+              "t": -0.57,
+              "n": 19
+            },
+            "walk_forward": {
+              "mean": -0.0085,
+              "t": -0.57,
+              "n": 19
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0795,
+              "t": -2.63,
+              "n": 10
+            },
+            "walk_forward": {
+              "mean": -0.0795,
+              "t": -2.63,
+              "n": 10
+            }
+          }
+        }
+      }
+    },
+    "unseen_top12_incl_tokenized": {
+      "coins_per_week_median": 11.0,
+      "distinct_coins_scored": 198,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0705,
+            "t": -3.7,
+            "n": 365
+          },
+          "walk_forward": {
+            "mean": -0.0718,
+            "t": -3.69,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0855,
+            "t": -2.83,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0777,
+            "t": -2.54,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0599,
+            "t": -2.43,
+            "n": 214
+          },
+          "walk_forward": {
+            "mean": -0.0675,
+            "t": -2.68,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2019": {
+            "mean": 0.181,
+            "t": 0.87,
+            "n": 5
+          },
+          "2020": {
+            "mean": -0.1499,
+            "t": -3.64,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.0567,
+            "t": -1.0,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0965,
+            "t": -1.85,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0985,
+            "t": -2.19,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0699,
+            "t": -1.26,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.0316,
+            "t": -0.59,
+            "n": 52
+          },
+          "2026": {
+            "mean": -0.0087,
+            "t": -0.19,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2020": {
+            "mean": -0.1904,
+            "t": -3.26,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.0363,
+            "t": -0.46,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.1355,
+            "t": -2.33,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.01,
+            "t": -0.13,
+            "n": 30
+          },
+          "2025": {
+            "mean": -0.0455,
+            "t": -0.55,
+            "n": 24
+          },
+          "2026": {
+            "mean": -0.0805,
+            "t": -0.81,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0705,
+            "t": -3.7,
+            "n": 365
+          },
+          "walk_forward": {
+            "mean": -0.0718,
+            "t": -3.69,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0855,
+            "t": -2.83,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0777,
+            "t": -2.54,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0599,
+            "t": -2.43,
+            "n": 214
+          },
+          "walk_forward": {
+            "mean": -0.0675,
+            "t": -2.68,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 3875,
+        "above_+300%": 0,
+        "above_+100%": 6,
+        "below_-90%": 0,
+        "largest": []
+      }
+    },
+    "unseen_top12_eligible": {
+      "coins_per_week_median": 4.0,
+      "distinct_coins_scored": 88,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0894,
+            "t": -1.8,
+            "n": 89
+          },
+          "walk_forward": {
+            "mean": -0.0894,
+            "t": -1.8,
+            "n": 89
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0935,
+            "t": -1.73,
+            "n": 74
+          },
+          "walk_forward": {
+            "mean": -0.0935,
+            "t": -1.73,
+            "n": 74
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0693,
+            "t": -0.53,
+            "n": 15
+          },
+          "walk_forward": {
+            "mean": -0.0693,
+            "t": -0.53,
+            "n": 15
+          }
+        },
+        "by_year_all_weeks": {
+          "2021": {
+            "mean": -0.008,
+            "t": -0.09,
+            "n": 24
+          },
+          "2022": {
+            "mean": -0.381,
+            "t": NaN,
+            "n": 1
+          },
+          "2023": {
+            "mean": -0.0427,
+            "t": -0.41,
+            "n": 18
+          },
+          "2024": {
+            "mean": -0.0924,
+            "t": -0.96,
+            "n": 29
+          },
+          "2025": {
+            "mean": -0.2526,
+            "t": -2.27,
+            "n": 14
+          },
+          "2026": {
+            "mean": -0.1333,
+            "t": -0.28,
+            "n": 3
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2021": {
+            "mean": -0.0039,
+            "t": -0.04,
+            "n": 19
+          },
+          "2023": {
+            "mean": -0.0671,
+            "t": -0.63,
+            "n": 17
+          },
+          "2024": {
+            "mean": -0.0806,
+            "t": -0.74,
+            "n": 23
+          },
+          "2025": {
+            "mean": -0.2038,
+            "t": -1.88,
+            "n": 13
+          },
+          "2026": {
+            "mean": -0.6,
+            "t": NaN,
+            "n": 2
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0894,
+            "t": -1.8,
+            "n": 89
+          },
+          "walk_forward": {
+            "mean": -0.0894,
+            "t": -1.8,
+            "n": 89
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0935,
+            "t": -1.73,
+            "n": 74
+          },
+          "walk_forward": {
+            "mean": -0.0935,
+            "t": -1.73,
+            "n": 74
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0693,
+            "t": -0.53,
+            "n": 15
+          },
+          "walk_forward": {
+            "mean": -0.0693,
+            "t": -0.53,
+            "n": 15
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 725,
+        "above_+300%": 0,
+        "above_+100%": 3,
+        "below_-90%": 0,
+        "largest": []
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0191,
+              "t": -1.01,
+              "n": 73
+            },
+            "walk_forward": {
+              "mean": -0.0191,
+              "t": -1.01,
+              "n": 73
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0135,
+              "t": -0.63,
+              "n": 62
+            },
+            "walk_forward": {
+              "mean": -0.0135,
+              "t": -0.63,
+              "n": 62
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0506,
+              "t": -1.39,
+              "n": 11
+            },
+            "walk_forward": {
+              "mean": -0.0506,
+              "t": -1.39,
+              "n": 11
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0191,
+              "t": -1.01,
+              "n": 73
+            },
+            "walk_forward": {
+              "mean": -0.0191,
+              "t": -1.01,
+              "n": 73
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0135,
+              "t": -0.63,
+              "n": 62
+            },
+            "walk_forward": {
+              "mean": -0.0135,
+              "t": -0.63,
+              "n": 62
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0506,
+              "t": -1.39,
+              "n": 11
+            },
+            "walk_forward": {
+              "mean": -0.0506,
+              "t": -1.39,
+              "n": 11
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0191,
+              "t": -1.01,
+              "n": 73
+            },
+            "walk_forward": {
+              "mean": -0.0191,
+              "t": -1.01,
+              "n": 73
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0135,
+              "t": -0.63,
+              "n": 62
+            },
+            "walk_forward": {
+              "mean": -0.0135,
+              "t": -0.63,
+              "n": 62
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0506,
+              "t": -1.39,
+              "n": 11
+            },
+            "walk_forward": {
+              "mean": -0.0506,
+              "t": -1.39,
+              "n": 11
+            }
+          }
+        }
+      }
+    }
+  },
+  "post_hoc": {
+    "combined_top12_equals_universe_membership": true,
+    "A_all_candidates_incl_members_anchor": {
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0186,
+            "t": -1.64,
+            "n": 455
+          },
+          "walk_forward": {
+            "mean": -0.0369,
+            "t": -4.1,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0243,
+            "t": -1.61,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0273,
+            "t": -1.91,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0152,
+            "t": -0.97,
+            "n": 285
+          },
+          "walk_forward": {
+            "mean": -0.0439,
+            "t": -3.79,
+            "n": 204
+          }
+        }
+      }
+    },
+    "A_outside_universe_all_coins": {
+      "coins_per_week_median": 294.0,
+      "distinct_coins_scored": 582,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0654,
+            "t": -6.56,
+            "n": 423
+          },
+          "walk_forward": {
+            "mean": -0.0715,
+            "t": -9.94,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0723,
+            "t": -5.33,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0717,
+            "t": -6.81,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0607,
+            "t": -4.35,
+            "n": 253
+          },
+          "walk_forward": {
+            "mean": -0.0713,
+            "t": -7.28,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2018": {
+            "mean": 0.2182,
+            "t": 1.71,
+            "n": 11
+          },
+          "2019": {
+            "mean": -0.0921,
+            "t": -1.67,
+            "n": 52
+          },
+          "2020": {
+            "mean": -0.0538,
+            "t": -2.23,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.115,
+            "t": -6.03,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0768,
+            "t": -4.28,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0768,
+            "t": -4.32,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0811,
+            "t": -6.4,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.0491,
+            "t": -2.17,
+            "n": 52
+          },
+          "2026": {
+            "mean": -0.0352,
+            "t": -1.86,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2019": {
+            "mean": -0.0401,
+            "t": -0.45,
+            "n": 19
+          },
+          "2020": {
+            "mean": -0.0869,
+            "t": -2.92,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.1057,
+            "t": -4.1,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0943,
+            "t": -4.6,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.0736,
+            "t": -4.63,
+            "n": 30
+          },
+          "2025": {
+            "mean": -0.0275,
+            "t": -0.91,
+            "n": 24
+          },
+          "2026": {
+            "mean": -0.0303,
+            "t": -0.8,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0655,
+            "t": -6.58,
+            "n": 423
+          },
+          "walk_forward": {
+            "mean": -0.0716,
+            "t": -9.97,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0726,
+            "t": -5.36,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0721,
+            "t": -6.85,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0608,
+            "t": -4.35,
+            "n": 253
+          },
+          "walk_forward": {
+            "mean": -0.0713,
+            "t": -7.29,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 99545,
+        "above_+300%": 19,
+        "above_+100%": 277,
+        "below_-90%": 7,
+        "largest": [
+          {
+            "date": "2021-01-18",
+            "coin": "COCOS",
+            "next_week_return": 1087.0
+          },
+          {
+            "date": "2021-03-29",
+            "coin": "DREP",
+            "next_week_return": 91.25
+          },
+          {
+            "date": "2021-03-29",
+            "coin": "WIN",
+            "next_week_return": 6.22
+          },
+          {
+            "date": "2021-03-29",
+            "coin": "WRX",
+            "next_week_return": 5.93
+          },
+          {
+            "date": "2026-07-13",
+            "coin": "BANK",
+            "next_week_return": 5.32
+          },
+          {
+            "date": "2020-05-18",
+            "coin": "TFUEL",
+            "next_week_return": 5.29
+          },
+          {
+            "date": "2023-02-13",
+            "coin": "CFX",
+            "next_week_return": 5.29
+          },
+          {
+            "date": "2026-09-14",
+            "coin": "ONE",
+            "next_week_return": 5.0
+          },
+          {
+            "date": "2025-04-21",
+            "coin": "ALPACA",
+            "next_week_return": 4.89
+          },
+          {
+            "date": "2026-06-15",
+            "coin": "SYN",
+            "next_week_return": 4.68
+          },
+          {
+            "date": "2026-08-03",
+            "coin": "TUT",
+            "next_week_return": 4.28
+          },
+          {
+            "date": "2020-11-02",
+            "coin": "CVC~2022",
+            "next_week_return": 4.23
+          },
+          {
+            "date": "2023-12-18",
+            "coin": "MOVR",
+            "next_week_return": 3.99
+          },
+          {
+            "date": "2021-05-10",
+            "coin": "ATM",
+            "next_week_return": 3.81
+          },
+          {
+            "date": "2023-06-26",
+            "coin": "XVG",
+            "next_week_return": 3.55
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0047,
+              "t": -1.24,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": -0.0049,
+              "t": -1.45,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0003,
+              "t": -0.05,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.001,
+              "t": 0.15,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0077,
+              "t": -2.04,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": -0.0091,
+              "t": -2.76,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0149,
+              "t": -4.95,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": -0.0172,
+              "t": -7.84,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0175,
+              "t": -2.99,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": -0.0202,
+              "t": -5.0,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0131,
+              "t": -4.22,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": -0.015,
+              "t": -6.28,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0055,
+              "t": -1.56,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": -0.0058,
+              "t": -2.01,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0013,
+              "t": -0.19,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": -0.0001,
+              "t": -0.02,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0084,
+              "t": -2.27,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": -0.01,
+              "t": -3.13,
+              "n": 204
+            }
+          }
+        }
+      }
+    },
+    "A_outside_universe_candidates_only": {
+      "coins_per_week_median": 104.0,
+      "distinct_coins_scored": 180,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0487,
+            "t": -4.54,
+            "n": 423
+          },
+          "walk_forward": {
+            "mean": -0.0509,
+            "t": -5.83,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0541,
+            "t": -3.47,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0526,
+            "t": -3.76,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0451,
+            "t": -3.09,
+            "n": 253
+          },
+          "walk_forward": {
+            "mean": -0.0497,
+            "t": -4.45,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2018": {
+            "mean": 0.2182,
+            "t": 1.71,
+            "n": 11
+          },
+          "2019": {
+            "mean": -0.0983,
+            "t": -1.77,
+            "n": 52
+          },
+          "2020": {
+            "mean": -0.0276,
+            "t": -1.13,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.0876,
+            "t": -3.57,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0527,
+            "t": -2.34,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0532,
+            "t": -2.54,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0574,
+            "t": -2.94,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.008,
+            "t": -0.3,
+            "n": 52
+          },
+          "2026": {
+            "mean": -0.0628,
+            "t": -3.24,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2019": {
+            "mean": -0.0414,
+            "t": -0.47,
+            "n": 19
+          },
+          "2020": {
+            "mean": -0.0582,
+            "t": -1.72,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.0692,
+            "t": -1.82,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0814,
+            "t": -3.03,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.073,
+            "t": -2.92,
+            "n": 30
+          },
+          "2025": {
+            "mean": 0.0272,
+            "t": 0.77,
+            "n": 24
+          },
+          "2026": {
+            "mean": -0.0834,
+            "t": -2.13,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0488,
+            "t": -4.54,
+            "n": 423
+          },
+          "walk_forward": {
+            "mean": -0.0509,
+            "t": -5.83,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0542,
+            "t": -3.47,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0526,
+            "t": -3.76,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0451,
+            "t": -3.09,
+            "n": 253
+          },
+          "walk_forward": {
+            "mean": -0.0497,
+            "t": -4.45,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 38530,
+        "above_+300%": 5,
+        "above_+100%": 111,
+        "below_-90%": 3,
+        "largest": [
+          {
+            "date": "2021-03-29",
+            "coin": "WIN",
+            "next_week_return": 6.22
+          },
+          {
+            "date": "2021-03-29",
+            "coin": "WRX",
+            "next_week_return": 5.93
+          },
+          {
+            "date": "2023-02-13",
+            "coin": "CFX",
+            "next_week_return": 5.29
+          },
+          {
+            "date": "2026-09-14",
+            "coin": "ONE",
+            "next_week_return": 5.0
+          },
+          {
+            "date": "2021-01-25",
+            "coin": "DOGE",
+            "next_week_return": 3.17
+          }
+        ]
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0039,
+              "t": 0.94,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": 0.005,
+              "t": 1.28,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0073,
+              "t": 0.89,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.009,
+              "t": 1.17,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0015,
+              "t": 0.37,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": 0.0021,
+              "t": 0.56,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0081,
+              "t": -2.38,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": -0.0097,
+              "t": -3.38,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0051,
+              "t": -0.75,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": -0.007,
+              "t": -1.23,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0102,
+              "t": -2.97,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": -0.0116,
+              "t": -4.26,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0043,
+              "t": 1.06,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": 0.0055,
+              "t": 1.43,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0085,
+              "t": 1.03,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0103,
+              "t": 1.34,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0015,
+              "t": 0.37,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": 0.0021,
+              "t": 0.56,
+              "n": 204
+            }
+          }
+        }
+      }
+    },
+    "A_everything_incl_members": {
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0383,
+            "t": -3.58,
+            "n": 455
+          },
+          "walk_forward": {
+            "mean": -0.0632,
+            "t": -8.55,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0527,
+            "t": -4.04,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0587,
+            "t": -5.36,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0297,
+            "t": -1.95,
+            "n": 285
+          },
+          "walk_forward": {
+            "mean": -0.0664,
+            "t": -6.65,
+            "n": 204
+          }
+        }
+      }
+    },
+    "B_volatility_own_ic": {
+      "unseen_all": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0934,
+            "t": -9.96,
+            "n": 379
+          },
+          "walk_forward": {
+            "mean": -0.1016,
+            "t": -11.04,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.111,
+            "t": -7.83,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.1124,
+            "t": -7.79,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0818,
+            "t": -6.59,
+            "n": 228
+          },
+          "walk_forward": {
+            "mean": -0.0938,
+            "t": -7.86,
+            "n": 204
+          }
+        }
+      },
+      "universe_members": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.1214,
+            "t": -6.19,
+            "n": 456
+          },
+          "walk_forward": {
+            "mean": -0.1306,
+            "t": -5.56,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.151,
+            "t": -4.81,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.1407,
+            "t": -4.06,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.1037,
+            "t": -4.14,
+            "n": 286
+          },
+          "walk_forward": {
+            "mean": -0.1232,
+            "t": -3.87,
+            "n": 204
+          }
+        }
+      },
+      "outside_universe_all_coins": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0934,
+            "t": -8.79,
+            "n": 439
+          },
+          "walk_forward": {
+            "mean": -0.0964,
+            "t": -10.48,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.1072,
+            "t": -7.67,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.1073,
+            "t": -7.19,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0846,
+            "t": -5.68,
+            "n": 269
+          },
+          "walk_forward": {
+            "mean": -0.0886,
+            "t": -7.62,
+            "n": 204
+          }
+        }
+      }
+    },
+    "B_score_ic_volatility_held_fixed": {
+      "unseen_all": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0568,
+            "t": -6.08,
+            "n": 364
+          },
+          "walk_forward": {
+            "mean": -0.055,
+            "t": -6.14,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0636,
+            "t": -4.77,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0563,
+            "t": -4.49,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.052,
+            "t": -4.04,
+            "n": 213
+          },
+          "walk_forward": {
+            "mean": -0.054,
+            "t": -4.32,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2019": {
+            "mean": -0.0545,
+            "t": -0.21,
+            "n": 4
+          },
+          "2020": {
+            "mean": -0.0733,
+            "t": -2.48,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.1293,
+            "t": -7.26,
+            "n": 52
+          },
+          "2022": {
+            "mean": -0.0603,
+            "t": -2.75,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0613,
+            "t": -2.93,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0711,
+            "t": -4.13,
+            "n": 53
+          },
+          "2025": {
+            "mean": -0.0226,
+            "t": -0.74,
+            "n": 52
+          },
+          "2026": {
+            "mean": 0.0284,
+            "t": 1.25,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2020": {
+            "mean": -0.0819,
+            "t": -2.08,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.127,
+            "t": -5.08,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.0709,
+            "t": -3.22,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.044,
+            "t": -1.91,
+            "n": 30
+          },
+          "2025": {
+            "mean": -0.0138,
+            "t": -0.34,
+            "n": 24
+          },
+          "2026": {
+            "mean": 0.0207,
+            "t": 0.44,
+            "n": 9
+          }
+        }
+      },
+      "unseen_top12": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0238,
+            "t": -1.17,
+            "n": 363
+          },
+          "walk_forward": {
+            "mean": -0.0243,
+            "t": -1.18,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.057,
+            "t": -1.77,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0481,
+            "t": -1.48,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0002,
+            "t": -0.01,
+            "n": 212
+          },
+          "walk_forward": {
+            "mean": -0.0072,
+            "t": -0.27,
+            "n": 204
+          }
+        }
+      },
+      "universe_members": {
+        "all_weeks": {
+          "full_history": {
+            "mean": 0.0634,
+            "t": 3.4,
+            "n": 453
+          },
+          "walk_forward": {
+            "mean": 0.0605,
+            "t": 2.99,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": 0.1029,
+            "t": 3.52,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": 0.1144,
+            "t": 3.68,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": 0.0397,
+            "t": 1.65,
+            "n": 283
+          },
+          "walk_forward": {
+            "mean": 0.0217,
+            "t": 0.82,
+            "n": 204
+          }
+        }
+      },
+      "outside_universe_all_coins": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0371,
+            "t": -3.65,
+            "n": 418
+          },
+          "walk_forward": {
+            "mean": -0.0402,
+            "t": -4.88,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0484,
+            "t": -3.32,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0442,
+            "t": -4.05,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0294,
+            "t": -2.11,
+            "n": 248
+          },
+          "walk_forward": {
+            "mean": -0.0373,
+            "t": -3.16,
+            "n": 204
+          }
+        }
+      }
+    },
+    "C_volume_rank_13_to_24": {
+      "coins_per_week_median": 12.0,
+      "distinct_coins_scored": 129,
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0262,
+            "t": -1.48,
+            "n": 423
+          },
+          "walk_forward": {
+            "mean": -0.0229,
+            "t": -1.22,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0519,
+            "t": -1.87,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0518,
+            "t": -1.74,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0089,
+            "t": -0.39,
+            "n": 253
+          },
+          "walk_forward": {
+            "mean": -0.0021,
+            "t": -0.09,
+            "n": 204
+          }
+        },
+        "by_year_all_weeks": {
+          "2018": {
+            "mean": 0.2182,
+            "t": 1.71,
+            "n": 11
+          },
+          "2019": {
+            "mean": -0.1152,
+            "t": -1.96,
+            "n": 52
+          },
+          "2020": {
+            "mean": -0.0332,
+            "t": -0.75,
+            "n": 52
+          },
+          "2021": {
+            "mean": -0.0717,
+            "t": -1.34,
+            "n": 52
+          },
+          "2022": {
+            "mean": 0.076,
+            "t": 1.57,
+            "n": 52
+          },
+          "2023": {
+            "mean": -0.0407,
+            "t": -0.83,
+            "n": 52
+          },
+          "2024": {
+            "mean": -0.0662,
+            "t": -1.41,
+            "n": 53
+          },
+          "2025": {
+            "mean": 0.0442,
+            "t": 0.82,
+            "n": 52
+          },
+          "2026": {
+            "mean": -0.0565,
+            "t": -1.35,
+            "n": 47
+          }
+        },
+        "by_year_filter_fully_on": {
+          "2019": {
+            "mean": -0.0684,
+            "t": -0.74,
+            "n": 19
+          },
+          "2020": {
+            "mean": -0.0652,
+            "t": -1.05,
+            "n": 30
+          },
+          "2021": {
+            "mean": -0.1213,
+            "t": -1.59,
+            "n": 28
+          },
+          "2023": {
+            "mean": -0.075,
+            "t": -1.17,
+            "n": 30
+          },
+          "2024": {
+            "mean": -0.0972,
+            "t": -1.74,
+            "n": 30
+          },
+          "2025": {
+            "mean": 0.1638,
+            "t": 2.25,
+            "n": 24
+          },
+          "2026": {
+            "mean": -0.1033,
+            "t": -1.05,
+            "n": 9
+          }
+        }
+      },
+      "ic_without_absurd_weeks": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.0262,
+            "t": -1.48,
+            "n": 423
+          },
+          "walk_forward": {
+            "mean": -0.0229,
+            "t": -1.22,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0519,
+            "t": -1.87,
+            "n": 170
+          },
+          "walk_forward": {
+            "mean": -0.0518,
+            "t": -1.74,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.0089,
+            "t": -0.39,
+            "n": 253
+          },
+          "walk_forward": {
+            "mean": -0.0021,
+            "t": -0.09,
+            "n": 204
+          }
+        }
+      },
+      "outliers": {
+        "coin_weeks": 4724,
+        "above_+300%": 0,
+        "above_+100%": 5,
+        "below_-90%": 0,
+        "largest": []
+      },
+      "top_minus_bottom_fifth": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0002,
+              "t": -0.02,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": 0.0016,
+              "t": 0.23,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0032,
+              "t": 0.24,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0015,
+              "t": 0.11,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0024,
+              "t": -0.37,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": 0.0017,
+              "t": 0.25,
+              "n": 204
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0002,
+              "t": -0.02,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": 0.0016,
+              "t": 0.23,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0032,
+              "t": 0.24,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0015,
+              "t": 0.11,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0024,
+              "t": -0.37,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": 0.0017,
+              "t": 0.25,
+              "n": 204
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0002,
+              "t": -0.02,
+              "n": 418
+            },
+            "walk_forward": {
+              "mean": 0.0016,
+              "t": 0.23,
+              "n": 351
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0032,
+              "t": 0.24,
+              "n": 170
+            },
+            "walk_forward": {
+              "mean": 0.0015,
+              "t": 0.11,
+              "n": 147
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": -0.0024,
+              "t": -0.37,
+              "n": 248
+            },
+            "walk_forward": {
+              "mean": 0.0017,
+              "t": 0.25,
+              "n": 204
+            }
+          }
+        }
+      },
+      "eligible_minus_not": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0031,
+              "t": 0.32,
+              "n": 114
+            },
+            "walk_forward": {
+              "mean": 0.0045,
+              "t": 0.45,
+              "n": 109
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0023,
+              "t": -0.17,
+              "n": 74
+            },
+            "walk_forward": {
+              "mean": -0.0006,
+              "t": -0.04,
+              "n": 70
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0131,
+              "t": 1.1,
+              "n": 40
+            },
+            "walk_forward": {
+              "mean": 0.0137,
+              "t": 1.13,
+              "n": 39
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": -0.0004,
+              "t": -0.05,
+              "n": 114
+            },
+            "walk_forward": {
+              "mean": -0.0001,
+              "t": -0.01,
+              "n": 109
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0032,
+              "t": -0.24,
+              "n": 74
+            },
+            "walk_forward": {
+              "mean": -0.0032,
+              "t": -0.23,
+              "n": 70
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0046,
+              "t": 0.46,
+              "n": 40
+            },
+            "walk_forward": {
+              "mean": 0.0056,
+              "t": 0.54,
+              "n": 39
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0031,
+              "t": 0.32,
+              "n": 114
+            },
+            "walk_forward": {
+              "mean": 0.0045,
+              "t": 0.45,
+              "n": 109
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": -0.0023,
+              "t": -0.17,
+              "n": 74
+            },
+            "walk_forward": {
+              "mean": -0.0006,
+              "t": -0.04,
+              "n": 70
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0131,
+              "t": 1.1,
+              "n": 40
+            },
+            "walk_forward": {
+              "mean": 0.0137,
+              "t": 1.13,
+              "n": 39
+            }
+          }
+        },
+        "pooled_like_audit": {
+          "fwd_return_when_eligible": 0.0083,
+          "fwd_return_when_not": 0.0025,
+          "median_when_eligible": -0.015,
+          "median_when_not": -0.01,
+          "hit_rate_when_eligible": 0.4485,
+          "hit_rate_when_not": 0.4606,
+          "coin_weeks_eligible": 1389,
+          "coin_weeks_not": 3335
+        },
+        "pooled_like_audit_without_absurd": {
+          "fwd_return_when_eligible": 0.0083,
+          "fwd_return_when_not": 0.0025,
+          "median_when_eligible": -0.015,
+          "median_when_not": -0.01,
+          "hit_rate_when_eligible": 0.4485,
+          "hit_rate_when_not": 0.4606,
+          "coin_weeks_eligible": 1389,
+          "coin_weeks_not": 3335
+        }
+      },
+      "eligible_minus_not_among_history_and_volume_ok": {
+        "mean": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0142,
+              "t": 1.82,
+              "n": 70
+            },
+            "walk_forward": {
+              "mean": 0.0143,
+              "t": 1.81,
+              "n": 69
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0093,
+              "t": 1.0,
+              "n": 37
+            },
+            "walk_forward": {
+              "mean": 0.0093,
+              "t": 1.0,
+              "n": 37
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0197,
+              "t": 1.52,
+              "n": 33
+            },
+            "walk_forward": {
+              "mean": 0.0201,
+              "t": 1.5,
+              "n": 32
+            }
+          }
+        },
+        "median": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0076,
+              "t": 1.14,
+              "n": 70
+            },
+            "walk_forward": {
+              "mean": 0.0077,
+              "t": 1.12,
+              "n": 69
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0011,
+              "t": 0.13,
+              "n": 37
+            },
+            "walk_forward": {
+              "mean": 0.0011,
+              "t": 0.13,
+              "n": 37
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.015,
+              "t": 1.42,
+              "n": 33
+            },
+            "walk_forward": {
+              "mean": 0.0153,
+              "t": 1.4,
+              "n": 32
+            }
+          }
+        },
+        "mean_without_absurd": {
+          "all_weeks": {
+            "full_history": {
+              "mean": 0.0142,
+              "t": 1.82,
+              "n": 70
+            },
+            "walk_forward": {
+              "mean": 0.0143,
+              "t": 1.81,
+              "n": 69
+            }
+          },
+          "btc_filter_fully_on": {
+            "full_history": {
+              "mean": 0.0093,
+              "t": 1.0,
+              "n": 37
+            },
+            "walk_forward": {
+              "mean": 0.0093,
+              "t": 1.0,
+              "n": 37
+            }
+          },
+          "btc_filter_partly_or_off": {
+            "full_history": {
+              "mean": 0.0197,
+              "t": 1.52,
+              "n": 33
+            },
+            "walk_forward": {
+              "mean": 0.0201,
+              "t": 1.5,
+              "n": 32
+            }
+          }
+        }
+      }
+    },
+    "D_unseen_all_without_redenominated_coins": {
+      "coins_removed": [
+        "BNX",
+        "COCOS",
+        "DREP",
+        "QUICK",
+        "SUN"
+      ],
+      "ic": {
+        "all_weeks": {
+          "full_history": {
+            "mean": -0.085,
+            "t": -9.2,
+            "n": 366
+          },
+          "walk_forward": {
+            "mean": -0.0867,
+            "t": -10.66,
+            "n": 351
+          }
+        },
+        "btc_filter_fully_on": {
+          "full_history": {
+            "mean": -0.0907,
+            "t": -6.89,
+            "n": 151
+          },
+          "walk_forward": {
+            "mean": -0.0827,
+            "t": -6.99,
+            "n": 147
+          }
+        },
+        "btc_filter_partly_or_off": {
+          "full_history": {
+            "mean": -0.081,
+            "t": -6.36,
+            "n": 215
+          },
+          "walk_forward": {
+            "mean": -0.0896,
+            "t": -8.06,
+            "n": 204
+          }
+        }
+      }
+    }
+  },
+  "score_vs_volatility_rank_correlation": {
+    "universe_members": 0.217,
+    "unseen_all": 0.385
+  }
+}

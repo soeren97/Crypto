@@ -288,8 +288,60 @@ def main() -> None:
     S["unseen_top12_incl_tokenized"] = analyse(Sn, fwd_n, Ma & T12a, regime, spreads=False)
     S["unseen_top12_eligible"] = analyse(Sn, fwd_n, Mp & T12p & En, regime)
 
-    # descriptive: how the score lines up with volatility in each set (rank correlation, mean over days)
+    # ------------------------------------------------------------------ post hoc (see addendum in the .md)
+    print("post hoc ...", flush=True)
     Vu, Vn = us["vol"].loc[idx], ns["vol"].loc[idx]
+    cands = list(close.columns)
+    assert not set(cands) & set(prim)
+    both = lambda a, b: pd.concat([a[cands], b[prim]], axis=1)  # noqa: E731
+    Sx, Fx = both(Su, Sn), both(fwd_u, fwd_n)
+    Vx = both(us["vol"].loc[idx], ns["vol"].loc[idx])
+    qv_all = both(up["quote_volume"], pn["quote_volume"])
+    top12_all = h.universe.membership(qv_all, int(cfg["universe_size"]), int(cfg["universe_volume_days"]))
+    member_x = pd.concat([member, pd.DataFrame(False, index=close.index, columns=prim)], axis=1)
+    member_matches = bool((top12_all == member_x).all().all())
+    med = qv_all.rolling(int(cfg["universe_volume_days"]), min_periods=int(cfg["universe_volume_days"])).median()
+    vrank = med.rank(axis=1, ascending=False, method="first")
+    band = ((vrank > 12) & (vrank <= 24) & med.notna()).loc[idx]
+    Mx_mem = member_x.loc[idx]
+    is_cand = pd.DataFrame(np.broadcast_to(Sx.columns.isin(cands), Sx.shape), index=idx, columns=Sx.columns)
+    true_x = pd.DataFrame(True, index=idx, columns=Sx.columns)
+    artefacts = {"COCOS", "DREP", "BNX", "QUICK", "SUN"}
+    Mp_clean = Mp & ~pd.DataFrame(np.broadcast_to(cl.columns.isin(artefacts), Mp.shape), index=idx, columns=cl.columns)
+
+    def partial_ic(S, F, V, M) -> pd.Series:
+        """Per week: Spearman correlation of S with F holding V fixed (partial rank correlation)."""
+        v = S.notna() & F.notna() & V.notna() & M
+        ok = v.sum(axis=1) >= 5
+        rs, rf, rv = (X.where(v).rank(axis=1) for X in (S, F, V))
+        sf, sv, vf = rs.corrwith(rf, axis=1), rs.corrwith(rv, axis=1), rv.corrwith(rf, axis=1)
+        p = (sf - sv * vf) / np.sqrt((1 - sv ** 2) * (1 - vf ** 2))
+        return p[ok].replace([np.inf, -np.inf], np.nan).dropna()
+
+    ph: dict = {"combined_top12_equals_universe_membership": member_matches}
+    ph["A_all_candidates_incl_members_anchor"] = {"ic": splits(ic_series(Sx, Fx, is_cand), regime, by_year=False)}
+    ph["A_outside_universe_all_coins"] = analyse(Sx, Fx, ~Mx_mem, regime)
+    ph["A_outside_universe_candidates_only"] = analyse(Sx, Fx, ~Mx_mem & is_cand, regime)
+    ph["A_everything_incl_members"] = {"ic": splits(ic_series(Sx, Fx, true_x), regime, by_year=False)}
+    ph["B_volatility_own_ic"] = {
+        "unseen_all": splits(ic_series(Vn, fwd_n, Mp), regime, by_year=False),
+        "universe_members": splits(ic_series(us["vol"].loc[idx], fwd_u, Mu), regime, by_year=False),
+        "outside_universe_all_coins": splits(ic_series(Vx, Fx, ~Mx_mem), regime, by_year=False)}
+    ph["B_score_ic_volatility_held_fixed"] = {
+        "unseen_all": splits(partial_ic(Sn, fwd_n, ns["vol"].loc[idx], Mp), regime),
+        "unseen_top12": splits(partial_ic(Sn, fwd_n, ns["vol"].loc[idx], Mp & T12p), regime, by_year=False),
+        "universe_members": splits(partial_ic(Su, fwd_u, us["vol"].loc[idx], Mu), regime, by_year=False),
+        "outside_universe_all_coins": splits(partial_ic(Sx, Fx, Vx, ~Mx_mem), regime, by_year=False)}
+    # eligibility of candidates without the membership condition (the band is outside the universe)
+    us_nm = strategy.compute_signals({key: v for key, v in up.items() if key != "member"}, params, risk, rc)
+    assert us_nm["score"].equals(us["score"])
+    ph["C_volume_rank_13_to_24"] = analyse(Sx, Fx, band, regime, E=both(us_nm["eligible"].loc[idx], En),
+                                           A=both(gates_u, An))
+    ph["D_unseen_all_without_redenominated_coins"] = {"coins_removed": sorted(artefacts),
+                                                      "ic": splits(ic_series(Sn, fwd_n, Mp_clean), regime, by_year=False)}
+    out["post_hoc"] = ph
+
+    # descriptive: how the score lines up with volatility in each set (rank correlation, mean over days)
     out["score_vs_volatility_rank_correlation"] = {
         "universe_members": round(float(Su.where(Mu).rank(axis=1).corrwith(Vu.where(Mu).rank(axis=1), axis=1).mean()), 3),
         "unseen_all": round(float(Sn.where(Mp).rank(axis=1).corrwith(Vn.where(Mp).rank(axis=1), axis=1).mean()), 3),
@@ -302,6 +354,16 @@ def main() -> None:
         f = lambda d: f"{d['mean']:+.3f} (t {d['t']:.2f}, n {d['n']})" if d["mean"] is not None else "n/a"  # noqa: E731
         print(f"{name:<44} all full {f(ic['all_weeks']['full_history'])} | wf {f(ic['all_weeks']['walk_forward'])}"
               f" | on wf {f(ic['btc_filter_fully_on']['walk_forward'])} | off wf {f(ic['btc_filter_partly_or_off']['walk_forward'])}")
+    print("post hoc:", "combined top 12 == membership:", member_matches)
+    for name, s in ph.items():
+        if isinstance(s, dict) and "ic" in s:
+            ic = s["ic"]
+            print(f"  {name:<44} all full {f(ic['all_weeks']['full_history'])} | wf {f(ic['all_weeks']['walk_forward'])}"
+                  f" | on wf {f(ic['btc_filter_fully_on']['walk_forward'])}")
+    for grp in ("B_volatility_own_ic", "B_score_ic_volatility_held_fixed"):
+        for name, ic in ph[grp].items():
+            print(f"  {grp}/{name:<28} all wf {f(ic['all_weeks']['walk_forward'])} | on wf {f(ic['btc_filter_fully_on']['walk_forward'])}"
+                  f" | off wf {f(ic['btc_filter_partly_or_off']['walk_forward'])}")
     print(f"wrote {OUT_PATH}")
 
 

@@ -1,7 +1,7 @@
 # Does the coin ranking predict on coins it was never designed on?
 
 **Date:** 5 December 2026
-**Status:** declared, not yet run
+**Status:** measured. **The ranking does not generalise:** on coins outside the universe the score predicts the *wrong* way. Nothing changes in the frozen method.
 
 This file is written in two steps, like the other write-ups here. The declaration was committed before any
 result on the unseen coins was computed; results and verdict are appended after.
@@ -139,3 +139,147 @@ that reading. Chosen after seeing the result, so they are explanations to weigh,
   `python research/experiments/unseen_ranking.py --coins-only` writes the coin list;
   `python research/experiments/unseen_ranking.py` computes everything and writes
   [unseen-ranking.json](unseen-ranking.json). Reads market data from the main checkout via `harness.py`.
+
+## Results (data to 2026-12-02; 456 weekly samples from 2018-03-05)
+
+The machinery checks out: on universe members the script reproduces the known figures to the digit
+(+0.036 / t 1.99 all weeks; +0.029 / 1.48 walk-forward; +0.094 / 2.99 filter fully on; −0.017 / −0.69
+otherwise; +0.071 / 2.21 ranked among the eligible). The unseen panel has the same dates as the universe
+panel, and the BTC filter is identical in both. Unseen coins only get scores from late 2019 on, so their
+full-history and walk-forward figures are nearly the same numbers.
+
+### Rank correlation of score with next week's return (walk-forward, 2020-03-04 on)
+
+| Coins | Coins a week | All weeks | BTC filter fully on | Partly or off |
+|---|---|---|---|---|
+| Universe members (the real thing) | 12 | +0.029 (t 1.48) | **+0.094 (t 2.99)** | −0.017 (t −0.69) |
+| Universe members, eligible only | | +0.074 (t 2.39) | +0.083 (t 2.49) | +0.046 (t 0.62) |
+| **Unseen, all (primary)** | 194 | −0.086 (t −10.6) | **−0.082 (t −6.83)** | −0.089 (t −8.10) |
+| Unseen, including tokenized shares | | −0.086 (t −10.6) | −0.082 (t −6.83) | −0.089 (t −8.04) |
+| Unseen, eligible only | 9 | −0.057 (t −1.91) | −0.090 (t −2.63) | +0.028 (t 0.48) |
+| **Unseen, 12 most traded** | 11 | −0.070 (t −3.57) | **−0.078 (t −2.56)** | −0.064 (t −2.51) |
+| Unseen, 12 most traded, eligible only | 4 | −0.089 (t −1.80) | −0.093 (t −1.73) | −0.069 (t −0.53) |
+
+Full history (2018 on), filter fully on: members +0.081 (t 2.75), unseen −0.088 (t −6.93), unseen 12 most
+traded −0.086 (t −2.85).
+
+**By year**, all weeks, unseen (primary): 2020 −0.097, 2021 −0.145, 2022 −0.085, 2023 −0.086, 2024 −0.095,
+2025 −0.073 (each t between −3.1 and −6.9), 2026 −0.019 (t −0.9). With the filter fully on: 2020 −0.099,
+2021 −0.143, 2023 −0.096, 2024 −0.074, 2025 −0.055, 2026 +0.001. Members over the same years (all weeks,
+2020–2026): +0.035, +0.005, −0.028, −0.005, +0.014, +0.114, +0.047. The negative sign on unseen coins is
+structural: it holds with the filter on and off, and in every full year from 2020 to 2025.
+
+### Returns: top against bottom fifth, eligible against not (walk-forward, filter fully on, per week)
+
+| | Members | Unseen (primary) | Unseen, 12 most traded |
+|---|---|---|---|
+| Top minus bottom fifth by score, mean | +3.8% (t 2.13) | −0.5% (t −0.49) | −0.1% (t −0.11) |
+| same, median | (= mean, see note) | **−2.5% (t −4.90)** | (= mean) |
+| same, mean without coin-weeks > +300% | +2.5% (t 2.23) | −1.1% (t −1.69) | −0.1% |
+| Eligible minus not eligible, mean | +0.2% (t 0.14) | −0.4% (t −0.19) | +1.2% (t 1.19) |
+| same, median | | **−2.2% (t −4.62)** | −0.2% (t −0.15) |
+| same, mean without > +300% | | −2.2% (t −3.83) | |
+| Eligible minus not, among coins passing history and volume gates, mean / median | | −1.0% (t −1.19) / −2.0% (t −3.12) | |
+
+Note: with about 12 coins a week a fifth is 2 coins, so the median of the fifth equals its mean.
+
+- On unseen coins the high-score coins have clearly lower *median* returns, but their *mean* is not
+  clearly lower (a few big winners sit among them). Profit follows the mean, so the honest summary is: on
+  unseen coins the score does not pick winners and leans towards picking losers.
+- **Does the trend filter separate winners from losers?** Within the same week, not on members (+0.2%,
+  t 0.14) and, on unseen coins, it leans the wrong way (median −2.2%, t −4.6). The pooled figure the audit
+  shows (eligible coin-weeks +2.05% against −0.16% for the rest, members, all weeks) is market timing:
+  nothing is eligible when the BTC filter is off. The filter's value is *when* to hold, not *which* coin.
+
+### Outliers
+
+| Set | Coin-weeks | > +300% | > +100% | < −90% |
+|---|---|---|---|---|
+| Members | 5,174 | 1 (DOGE, April 2021, +478%) | 7 | 0 |
+| Unseen (primary) | 61,015 | 14 | 166 | 4 |
+| Unseen, 12 most traded | 3,884 | 0 | 6 | 0 |
+
+Two of the 14 are not returns but token swaps (see D below): COCOS ×1088 (week of 2021-01-18) and DREP ×92
+(2021-03-29). The other twelve (BANK, TFUEL, ALPACA, SYN, TUT, CVC, MOVR, ATM, XVG, GXS, NU, VTHO; +312%
+to +532%) look like real pumps but were not checked one by one. Dropping all coin-weeks above +300% changes
+the rank correlations by at most 0.001 (primary, filter on: −0.083, t −6.94) and changes no reading. The
+spreads move more (they are means), as the table shows; the one-sided trim removes winners, which pulls the
+high-score group's mean down, so the trimmed means lean against the score.
+
+### Reading, as declared
+
+Primary cell (unseen, walk-forward, filter fully on): **−0.082, t −6.83. The ranking does not generalise.**
+The 12-most-traded cell, the like-for-like comparison with +0.094, is −0.078 (t −2.56): not half as strong,
+but the opposite sign. Trimming does not change this. None of the secondary cells is positive with t ≥ 2.
+
+## Post-hoc follow-up (addendum cells A–D, chosen after seeing the above)
+
+| Cell (walk-forward) | All weeks | Filter fully on |
+|---|---|---|
+| Anchor: all candidate coins incl. members (old audit measure; full history −0.019, t −1.64: reproduced) | −0.037 (t −4.10) | −0.027 (t −1.91) |
+| **A. Every coin outside that day's universe** (candidates + unseen, point in time, about 290 a week) | **−0.071 (t −9.94)** | **−0.072 (t −6.81)** |
+| A. Candidate coins outside that day's universe only (about 100 a week) | −0.051 (t −5.83) | −0.053 (t −3.76) |
+| **C. Volume rank 13–24 that day** (the bot's own rule, one band down; 12 a week) | −0.023 (t −1.22) | −0.052 (t −1.74) |
+| B. Volatility's own correlation, unseen / members | −0.102 (t −11.0) / −0.131 (t −5.56) | −0.112 / −0.141 |
+| **B. Score with volatility held fixed, unseen (primary)** | **−0.055 (t −6.14)** | −0.056 (t −4.49) |
+| B. same, unseen 12 most traded | −0.024 (t −1.18) | −0.048 (t −1.48) |
+| B. same, every coin outside the universe | −0.040 (t −4.88) | −0.044 (t −4.05) |
+| B. same, universe members | +0.060 (t 2.99) | +0.114 (t 3.68) |
+| D. Unseen (primary) without the five token-swap coins | −0.087 (t −10.66) | −0.083 (t −6.99) |
+
+The 12 most traded coins over the combined set equal the panel's universe membership on every day (checked).
+
+- **A: not hindsight.** Coins outside the universe *at the time*, chosen with no knowledge of the future,
+  show the same negative correlation (−0.072, t −6.8, filter on). Even candidate coins in the weeks they
+  were outside the top 12 are negative. So "coins that never made the top 30" being a hindsight set does not
+  explain the result.
+- **B: partly volatility, not only.** The score lines up with volatility more on unseen coins (rank
+  correlation 0.385) than on members (0.217), and high-volatility coins have lower median returns.
+  Holding volatility fixed shrinks the unseen figure from −0.086 to −0.055 but it stays clearly negative
+  (t −6.1). Among the 12 most traded unseen coins it goes to about zero. On members, holding volatility
+  fixed makes the ranking *stronger* (+0.114, t 3.68, filter on). This is a post-hoc look at a combination
+  of two signals already examined; it is not a tested variant, and building on it would count as one.
+- **C: the edge does not reach one band down.** Coins ranked 13–24 by trading volume, which the bot would
+  rank if `universe_size` were 24, show −0.023 (t −1.2), and −0.052 (t −1.7) with the filter on. Nothing
+  positive.
+- **D:** the token-swap coins change nothing (as expected for rank correlations).
+
+## What it means
+
+- **The ranking's predictive power is confined to the roughly 12 most-traded coins.** On every other set
+  examined (all unseen coins, the most-traded unseen coins, everything outside the universe point in time,
+  the next band of 12 by volume) the correlation is zero or negative: below the top tier, high scores tend
+  to fade the next week rather than continue. So the positive figure in the universe is not a general
+  property of risk-adjusted momentum that carries over to new coins; it belongs to the most liquid coins,
+  or to these coins over this history. It is not proof that the windows were overfitted (they were fitted
+  on the universe, and the score is generic), but it is a reason to trust the universe figure less, not
+  more.
+- **It is consistent with how the bot is built**, since the bot only ranks the 12 most traded coins each
+  day. It does make `universe_size` a sensitive setting: a wider universe would add coins on which the
+  score points the wrong way. Do not widen it.
+- **The trend filter's value is timing, not selection**: within a week it does not separate winners from
+  losers among members, and on unseen coins its picks have lower median returns.
+- **No change to the method** (frozen). The audit's warning about the ranking stands, with one more reason.
+
+## Other findings (not fixed; reported)
+
+- **`universe.PEGGED` misses most tokenized shares.** 93 Binance tokenized shares and ETFs (NVDAB, TSLAB,
+  SQQQB, UVXYB, ...: ticker + "B", listed from June 2026) pass `exclusion_reason`, as do BEAR and BULL
+  (3x BTC tokens; the leveraged rule requires a prefix). None is a candidate today, but one that becomes
+  heavily traded would enter the universe at the next `universe` rebuild.
+- **`split_at_gaps` misses token swaps inside short gaps.** COCOS (×1295 across a 4-day gap, 2021-01-23),
+  DREP (×108, 4 days, 2021-04-02), BNX (÷110, 6 days, 2023-02-22), QUICK (÷1000, 4 days, 2023-07-21) and
+  SUN (÷1000, 4 days, 2021-06-18) each stay one continuous coin with a 100–1000× price jump. All five are
+  outside the universe, so the bot and the audit are unaffected today; if one were a candidate, its
+  returns, momentum and stops around the swap would be wrong. A scan of all candidates for day-to-day
+  moves above 10× or below 1/10 found only LUNA's 2022 collapse, which is real and whose relisting is split
+  correctly (18-day gap).
+
+## Reproduce
+
+From the worktree (or repository) root, with market data in the main checkout's `data/`:
+
+    python research/experiments/unseen_ranking.py
+
+It reuses [unseen-ranking-coins.json](unseen-ranking-coins.json) (rebuild with `--coins-only`) and writes
+[unseen-ranking.json](unseen-ranking.json) (under a minute, one process).
