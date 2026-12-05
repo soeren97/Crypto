@@ -3,16 +3,22 @@
 **Date:** 5 December 2026
 **Question:** the method trades the 12 most-traded coins of the day. Would it have done about as well on
 any 12 coins, or did the real universe happen to be a good draw?
-**Answer: the real universe is not typical. It is better than 97–100% of random 12-coin universes on
-growth, Sharpe and time underwater, in every pool, at fixed parameters and with refitting.** Part of the
-gap is mechanical (random coins from the candidate list are often too thinly traded to buy), but even with
-that removed the real universe sits at the 92nd percentile on growth and the 98th on drawdown. The trend
-rules themselves help on any coins: they beat the draw's own buy-and-hold on Sharpe in 96–100% of draws
-and on worst drawdown in all of them. The real universe's coins were *worse* to buy and hold than random
-ones (2.6% a year against a median 12.3% over the walk-forward period), so the edge is not that the
-volume ranking picked coins that rose; it more likely comes from the ranking's constant turnover into
-coins that are newly active, which random draws do not do (29 coins entering a year against about 5).
-That explanation is a reading of the diagnostics, not something this run tested.
+**Answer: the real universe is not typical.** Over the walk-forward period at fixed parameters its Sharpe
+(1.47) beats 97% of random 12-coin universes drawn from the 186 candidates (pool A) and 98% of those
+drawn from all 688 usable coins (pool B); with refitting, 97% of 30 draws. Part of the gap is mechanical:
+random candidates are often too thinly traded for the $5M volume filter, so their slots sit in cash. With
+the filter off on the same draws (A0) the real universe is still at the 89th percentile on Sharpe (just
+under the declared 90 line), 92nd on growth and 98th on drawdown. Growth percentiles (100 in A, 99 in B)
+partly reflect exposure: the real universe is about twice as invested as a random draw (14.4% of capital
+on average against 7–8.5%), so Sharpe is the fairer comparison.
+
+The trend rules help on any coins: they beat the draw's own buy-and-hold on Sharpe in 96–100% of draws
+and on worst drawdown in all of them. And the real universe's coins were *worse* to buy and hold than
+random ones over the walk-forward period (2.6% a year, against medians of 12.3% in pool A, which is
+selected with hindsight, and 7.7% in pool B), so the edge is not that the volume ranking picked coins that
+rose. Candidate explanations, none tested here: the ranking's turnover into newly active coins (about 24
+tradable entries a year against about 5 in a random draw), the higher exposure, full liquidity, and
+cleaner trends in heavily traded coins.
 
 **Status:** declared in commit a0fc2fe, run with the declared seed, results below the line.
 
@@ -204,13 +210,19 @@ Daily rebalancing of thin coins with stale closes also flatters equal-weight buy
 
 | Diagnostic (walk-forward, median of draws) | A | A0 | B | Real |
 |---|---|---|---|---|
-| Tradable members per day (of 12) | **6.8** | 12 | 12 | 12 |
+| Tradable members per day (of 12) | **6.8** | 12 | 12 | 11.3* |
 | Average share invested | 7.0% | 8.5% | 8.4% | **14.4%** |
 | Member-days shared with the real universe | 10% | 10% | 4% | 100% |
-| Coins entering the universe per year (full history) | 5.4 | 5.4 | 7.7 | **29** |
+| Coins entering the universe per year (full history) | 5.4 | 5.4 | 7.7 | **29** (24 with 200 days of history)* |
 | Distinct coins used | 46 | 46 | 63 | 79 |
 | Breaker trips (full history) | 1 | 2 | 3 | 1 |
 | Correlation of draw CAGR with overlap with the real universe | 0.61 | 0.35 | 0.31 | |
+
+\* Corrected after the run. The script counts "tradable" as member and liquid; for draws, membership
+already requires 200 days of history, but the real universe's membership only needs 90 days of volume, so
+its slots include new listings the method cannot buy yet. The JSON's `tradable_per_day_wf` of 12.0 and
+`entries_per_year` of 29.2 for the real universe omit that rule; with it they are 11.3 and 23.9 (computed
+from the same data, no re-run). The draws' figures are unaffected.
 
 - **The volume filter explains about half of pool A's gap.** In A, a random candidate is often below the
   $5M daily turnover the method requires, so only 6.8 of 12 slots are tradable and the rest sit in cash.
@@ -218,12 +230,14 @@ Daily rebalancing of thin coins with stale closes also flatters equal-weight buy
   for the real universe. It also raises drawdowns (median 14.3% to 16.6%) and breaker trips: thin coins
   are riskier to hold.
 - **The rest is not "the coins happened to rise".** Buy-and-hold of the real universe's coins made 2.6% a
-  year over the walk-forward period against a median 12.3% for random draws, yet the method made 19.5% on
-  the real coins against 10–15% on random ones. The real universe spends twice as much of its capital
-  invested (14.4% against 7–8.5%) and turns over far faster: 29 coins enter it a year, against about 5 in a
-  random draw, whose priorities are fixed. A ranking by recent volume keeps feeding the method coins that
-  are newly active, which is what a trend rule needs. This is the most plausible reading, but it was not
-  tested here: a draw whose priorities are reshuffled every few weeks would separate turnover from volume.
+  year over the walk-forward period against a median 12.3% for pool A draws (7.7% for pool B, which has no
+  hindsight selection), yet the method made 19.5% on the real coins against 10–15% on random ones. The
+  real universe spends twice as much of its capital invested (14.4% against 7–8.5%) and turns over far
+  faster: about 24 tradable coins enter it a year, against about 5 in a random draw, whose priorities are
+  fixed. Candidate explanations: a ranking by recent volume keeps feeding the method newly active coins,
+  which is what a trend rule needs; heavily traded coins may trend more cleanly; and the higher exposure
+  follows from either. None was tested here. A draw whose priorities are reshuffled every few weeks would
+  separate turnover from volume (a suggested follow-up, not run because it was not declared).
 - **Pool B is about as good as A0 on growth but riskier**: median drawdown 20% and 14% of draws hit the 25%
   halt, against 1% in A0. Coins that were never among the 30 most traded are thinner, gappier and more
   prone to collapse; the stale-close effect gives them small measured volatility and so full 25% weights.
@@ -248,9 +262,9 @@ it does for the real universe (19.5% to 18.2%), and the real universe stays in t
 
 - Real universe above the 90th percentile of A on walk-forward growth and Sharpe (100th, 97th): by the
   declared rule, **the result depends on the coins: lucky or volume-selected**, not typical.
-- A0 closes about half the gap (real at 92nd and 89th), so roughly half is the volume filter leaving random
-  draws in cash. The remaining gap is not explained by the real coins rising more; the turnover of the
-  volume ranking is the most likely source (not tested).
+- A0 closes about half the gap (real at 92nd on growth and 89th on Sharpe, just under the 90 line), so
+  roughly half is the volume filter leaving random draws in cash. The remaining gap is not explained by the
+  real coins rising more; turnover, exposure and cleaner trends in liquid coins are candidates (not tested).
 - B is not far below A0 on growth but much worse on drawdown and halts: choosing from coins that were ever
   large matters mostly for risk.
 - **Trend rules add value regardless of coins**: they beat buy-and-hold of the same coins on Sharpe in
