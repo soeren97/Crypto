@@ -16,6 +16,11 @@ Usage from a script inside a worktree:
 Or from the command line (baseline):  python harness.py <worktree root>
 
 Never touches model.json, grid_cache.pkl or research/trials.jsonl.
+
+Holdout: panels end at the freeze's `holdout_start` (research/freeze.json), so a design experiment
+never sees the unseen period, even when data/ already holds later candles. `h.panel()` and
+`h.evaluate()` cut automatically; a panel built another way should go through `h.cut(panel)`.
+Pass `holdout=True` only to measure the frozen method on the unseen period itself.
 """
 from __future__ import annotations
 
@@ -28,6 +33,15 @@ from pathlib import Path
 
 # Market data of the main checkout (data/ is gitignored, so a git worktree has none).
 MAIN_DATA = Path(__file__).resolve().parents[2] / "data"
+FREEZE = Path(__file__).resolve().parents[2] / "research" / "freeze.json"
+
+
+def holdout_start():
+    """Last day of design data (the freeze's holdout_start), or None if the method is not frozen."""
+    if not FREEZE.exists():
+        return None
+    import pandas as pd
+    return pd.Timestamp(json.loads(FREEZE.read_text(encoding="utf-8"))["holdout_start"])
 
 
 class H:
@@ -57,18 +71,27 @@ class H:
     def cfg(self) -> dict:
         return self.config.load_config(self.root / "config.json")
 
-    def panel(self, cfg: dict) -> dict:
-        key = cfg.get("universe_mode", "fixed")
+    @staticmethod
+    def cut(panel: dict, holdout: bool = False) -> dict:
+        """The panel without the unseen period (days after the freeze's holdout_start)."""
+        end = None if holdout else holdout_start()
+        if end is None or panel["close"].index[-1] <= end:
+            return panel
+        return {k: v.loc[:end] for k, v in panel.items()}
+
+    def panel(self, cfg: dict, holdout: bool = False) -> dict:
+        key = (cfg.get("universe_mode", "fixed"), holdout)
         if key not in self._panels:
-            self._panels[key] = self.data.load_panel(cfg, update=False)
+            self._panels[key] = self.cut(self.data.load_panel(cfg, update=False), holdout)
         return self._panels[key]
 
-    def evaluate(self, cfg: dict, label: str, panel: dict | None = None, stress: bool = True) -> dict:
+    def evaluate(self, cfg: dict, label: str, panel: dict | None = None, stress: bool = True,
+                 holdout: bool = False) -> dict:
         """Walk-forward (the honest number) plus full-history backtest at the fitted params,
         and full-history stress rows: 2x costs and orders filled a day late."""
         t0 = time.time()
         cfg = copy.deepcopy(cfg)
-        panel = panel if panel is not None else self.panel(cfg)
+        panel = self.cut(panel, holdout) if panel is not None else self.panel(cfg, holdout)
         fit = self.optimize.fit(panel, cfg, verbose=False, save=False, use_cache=False)
         model = fit["model"]
         wf_eq = fit["wf"]["oos_equity"]
