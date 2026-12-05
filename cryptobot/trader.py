@@ -86,6 +86,24 @@ def refit_gate(model: dict, cfg: dict) -> tuple[bool, str]:
     return not problems, "; ".join(problems) or "passed"
 
 
+def without_unconfirmed_days(panel: dict[str, pd.DataFrame], regime_coin: str) -> dict[str, pd.DataFrame]:
+    """Drops the newest day(s) while the regime coin's candle for them is not in yet.
+
+    If BTC's update fails, or arrives later than the other coins', the newest row has every coin but
+    BTC. Treated as a closed day, the market filter would read "off" for want of a price, the whole
+    book would be sold, and the day marked as done. Instead the day waits until BTC's candle is in;
+    meanwhile the loss limits are still watched with live prices. A long outage shows up as stale data.
+    Only trailing days are dropped: gaps further back are history, the same for trader and backtest.
+    """
+    have = panel["close"][regime_coin].notna().to_numpy()
+    if not len(have) or have[-1] or not have.any():
+        return panel
+    last = panel["close"].index[np.flatnonzero(have)[-1]]
+    log.warning("no %s candle yet for %s; waiting before treating it as a closed day",
+                regime_coin, ", ".join(str(d.date()) for d in panel["close"].index[panel["close"].index > last]))
+    return {k: v.loc[:last] for k, v in panel.items()}
+
+
 class Trader:
     def __init__(self, cfg: dict):
         setup_logging()
@@ -237,7 +255,7 @@ class Trader:
 
     def run_once(self) -> dict:
         cfg, st = self.cfg, self.state
-        panel = load_panel(cfg, update=True)
+        panel = without_unconfirmed_days(load_panel(cfg, update=True), cfg["regime_coin"])
         self._sync_with_exchange()
         self._maybe_refit(panel)
         params, _ = active_params(cfg)

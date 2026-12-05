@@ -410,7 +410,11 @@ authoritative record. From 2026, providers also collect transaction data for rep
 ## Running by itself
 
 `python -m cryptobot run` loops forever: every `poll_minutes` it checks loss limits, and when a new daily
-candle has closed it rebalances. State is saved in `state/` after every order and every cycle, so it can
+candle has closed it rebalances. A day counts as closed only once Bitcoin's candle for it is in: if
+Bitcoin's update fails or arrives late, the bot waits (loss limits are still checked) instead of reading
+the market filter as "off" and selling. All coins are fetched against one cutoff time, so a cycle that
+runs across 00:00 UTC cannot give some coins a day that others lack. A held coin whose own update fails
+is still sold that day (a late candle cannot yet be told from a delisting). State is saved in `state/` after every order and every cycle, so it can
 be stopped and restarted freely; activity is logged to `state/bot.log` and `state/trades.csv` (see "The trade record").
 
 Every `refit_days` it recalibrates, but the new parameters replace `model.json` only if their
