@@ -25,7 +25,11 @@ from .strategy import compute_signals
 from .universe import load_candidates
 
 SEVERITY_ORDER = {"critical": 0, "serious": 1, "warning": 2, "info": 3}
-WEIGHTS = {"growth": 15, "steadiness": 25, "risk_control": 20, "robustness": 20, "luck_independence": 15, "predictive_power": 5}
+# "overfitting" holds the deflated Sharpe ratio, the only check that depends on how many method variants
+# have been tried; it was one of five equal parts of "luck_independence" (weight 15), so 12 + 3 keeps the
+# overall score exactly where it was.
+WEIGHTS = {"growth": 15, "steadiness": 25, "risk_control": 20, "robustness": 20, "luck_independence": 12,
+           "overfitting": 3, "predictive_power": 5}
 
 
 def _lin(x: float, lo: float, hi: float) -> float:
@@ -385,9 +389,10 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
             _lin(top10_share, 0.80, 0.25),
             _lin(top_coin_share, 0.60, 0.25),
             _lin(best_year_share, 0.70, 0.30),
-            _lin(deflated["dsr"], 0.50, 0.95),
             _lin(half_ratio, 0.0, 0.8),
         ])),
+        # falls as more method variants are tried (research.trial_count)
+        "overfitting": _lin(deflated["dsr"], 0.50, 0.95),
         "predictive_power": float(np.mean([
             _lin(power["ic_t_stat"], 0.0, 3.0),
             _lin(power["fwd_return_when_buyable"] - power["fwd_return_when_not"], 0.0, 0.01),

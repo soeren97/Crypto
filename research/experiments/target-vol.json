@@ -1,0 +1,3583 @@
+{
+  "declared_in": "research/experiments/target-vol.md",
+  "fixed_params": {
+    "trend_window": [
+      30,
+      50,
+      100,
+      150,
+      200
+    ],
+    "mom_window": [
+      20,
+      30,
+      60,
+      90,
+      120
+    ],
+    "regime_window": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "top_k": 5,
+    "trail_stop": 0.2
+  },
+  "hours_control": {
+    "end": "2026-12-01",
+    "final_1d": 37574.29,
+    "orders_1d": 2136,
+    "final_h0_from_4h": 37574.29,
+    "orders_h0_from_4h": 2136,
+    "cagr_1d": 0.1635
+  },
+  "variants": [
+    {
+      "key": "tv0.20",
+      "target_vol": 0.2,
+      "breaker_drawdown": 0.12,
+      "harness": {
+        "label": "tv0.20",
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.1815,
+          "volatility": 0.1252,
+          "sharpe": 1.394,
+          "max_drawdown": 0.1243,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.23,
+            "2021": 0.558,
+            "2022": -0.0218,
+            "2023": 0.1621,
+            "2024": 0.2569,
+            "2025": 0.0571,
+            "2026": 0.0647
+          }
+        },
+        "full": {
+          "cagr": 0.1634,
+          "volatility": 0.1201,
+          "sharpe": 1.3192,
+          "max_drawdown": 0.123,
+          "longest_underwater_days": 452.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0085,
+            "2019": 0.1454,
+            "2020": 0.3486,
+            "2021": 0.5177,
+            "2022": -0.0206,
+            "2023": 0.1666,
+            "2024": 0.2569,
+            "2025": 0.0571,
+            "2026": 0.0647
+          },
+          "orders": 2136,
+          "turnover_per_year": 7.55,
+          "fees": 1481.01,
+          "avg_invested": 0.1231
+        },
+        "full_2x_costs": {
+          "cagr": 0.1441,
+          "volatility": 0.1192,
+          "sharpe": 1.1883,
+          "max_drawdown": 0.1292,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0088,
+            "2019": 0.1387,
+            "2020": 0.3394,
+            "2021": 0.5011,
+            "2022": -0.0224,
+            "2023": 0.1587,
+            "2024": 0.1492,
+            "2025": 0.0406,
+            "2026": 0.0562
+          },
+          "orders": 2126,
+          "turnover_per_year": 7.52,
+          "fees": 2768.54
+        },
+        "full_delay_1d": {
+          "cagr": 0.1816,
+          "volatility": 0.1256,
+          "sharpe": 1.391,
+          "max_drawdown": 0.1324,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0075,
+            "2019": 0.1833,
+            "2020": 0.4404,
+            "2021": 0.6732,
+            "2022": -0.0538,
+            "2023": 0.1844,
+            "2024": 0.2405,
+            "2025": 0.0402,
+            "2026": 0.0517
+          },
+          "orders": 2781,
+          "turnover_per_year": 7.73,
+          "fees": 1768.47
+        },
+        "seconds": 20.7,
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            8,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.3
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.3
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.3
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.2
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ]
+      },
+      "wf_halt_enforced": {
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.1815,
+          "volatility": 0.1252,
+          "sharpe": 1.394,
+          "max_drawdown": 0.1243,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.23,
+            "2021": 0.558,
+            "2022": -0.0218,
+            "2023": 0.1621,
+            "2024": 0.2569,
+            "2025": 0.0571,
+            "2026": 0.0647
+          }
+        },
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            8,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.3
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.3
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.3
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.2
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ],
+        "halted_combinations": [],
+        "identical_to_not_enforced": true
+      },
+      "monte_carlo": {
+        "p_loss_1y": 0.127,
+        "p5_return_1y": -0.0584,
+        "median_return_1y": 0.1748,
+        "p95_return_1y": 0.5235,
+        "p95_max_drawdown_1y": 0.1413,
+        "p_halt_1y": 0.0
+      },
+      "fixed_full_halt_not_enforced": {
+        "final_equity": 37574.29,
+        "orders": 2136,
+        "cagr": 0.1634,
+        "sharpe": 1.3192,
+        "volatility": 0.1201,
+        "max_drawdown": 0.123,
+        "longest_underwater_days": 452,
+        "cagr_per_dd": 1.328,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0206
+        },
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1454,
+          "2020": 0.3486,
+          "2021": 0.5177,
+          "2022": -0.0206,
+          "2023": 0.1666,
+          "2024": 0.2569,
+          "2025": 0.0571,
+          "2026": 0.0647
+        },
+        "avg_invested_all_days": 0.1231,
+        "avg_invested_when_invested": 0.2204,
+        "peak_invested": 0.7328,
+        "peak_invested_date": "2025-07-27",
+        "invested_days": 1785,
+        "max_weight_binds_share": 0.0196,
+        "max_exposure_binds_share": 0.0,
+        "avg_target_before_exposure_cap": 0.2222,
+        "breaker_trips": 1,
+        "breaker_trip_dates": [
+          "2020-05-10"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_full_halt_enforced": {
+        "final_equity": 37574.29,
+        "orders": 2136,
+        "cagr": 0.1634,
+        "sharpe": 1.3192,
+        "volatility": 0.1201,
+        "max_drawdown": 0.123,
+        "longest_underwater_days": 452,
+        "cagr_per_dd": 1.328,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0206
+        },
+        "years": {
+          "2018": -0.0085,
+          "2019": 0.1454,
+          "2020": 0.3486,
+          "2021": 0.5177,
+          "2022": -0.0206,
+          "2023": 0.1666,
+          "2024": 0.2569,
+          "2025": 0.0571,
+          "2026": 0.0647
+        },
+        "avg_invested_all_days": 0.1231,
+        "avg_invested_when_invested": 0.2204,
+        "peak_invested": 0.7328,
+        "peak_invested_date": "2025-07-27",
+        "invested_days": 1785,
+        "max_weight_binds_share": 0.0196,
+        "max_exposure_binds_share": 0.0,
+        "avg_target_before_exposure_cap": 0.2222,
+        "breaker_trips": 1,
+        "breaker_trip_dates": [
+          "2020-05-10"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_stress": {
+        "2x_costs": {
+          "final_equity": 32464.17,
+          "cagr": 0.1441,
+          "sharpe": 1.1883,
+          "max_drawdown": 0.1292,
+          "orders": 2126,
+          "breaker_trips": 3,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "2x_costs_halt": {
+          "final_equity": 32464.17,
+          "cagr": 0.1441,
+          "sharpe": 1.1883,
+          "max_drawdown": 0.1292,
+          "orders": 2126,
+          "breaker_trips": 3,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d": {
+          "final_equity": 43043.42,
+          "cagr": 0.1816,
+          "sharpe": 1.391,
+          "max_drawdown": 0.1324,
+          "orders": 2781,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d_halt": {
+          "final_equity": 43043.42,
+          "cagr": 0.1816,
+          "sharpe": 1.391,
+          "max_drawdown": 0.1324,
+          "orders": 2781,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        }
+      },
+      "crash": {
+        "dates": [
+          "2025-07-27",
+          "2024-03-04",
+          "2020-10-27"
+        ],
+        "exposure": [
+          0.7328296432192747,
+          0.571398907600137,
+          0.5629900979016537
+        ],
+        "rows": [
+          {
+            "shape": "slow",
+            "label": "All protections on",
+            "avg_loss": 0.09703341717599678,
+            "worst_loss": 0.10960034554983045
+          },
+          {
+            "shape": "slow",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.09703376199437552,
+            "worst_loss": 0.10960061570234902
+          },
+          {
+            "shape": "slow",
+            "label": "Trailing stop off",
+            "avg_loss": 0.09917515707211792,
+            "worst_loss": 0.11520018092457018
+          },
+          {
+            "shape": "slow",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.09917652350110118,
+            "worst_loss": 0.11520190529497154
+          },
+          {
+            "shape": "single",
+            "label": "All protections on",
+            "avg_loss": 0.0526948936926754,
+            "worst_loss": 0.06167301426824401
+          },
+          {
+            "shape": "single",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.052695047140088214,
+            "worst_loss": 0.06167317322354027
+          },
+          {
+            "shape": "single",
+            "label": "Trailing stop off",
+            "avg_loss": 0.05269374124532211,
+            "worst_loss": 0.061672222168740576
+          },
+          {
+            "shape": "single",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.052694188421882115,
+            "worst_loss": 0.061673506621262364
+          },
+          {
+            "shape": "gap",
+            "label": "All protections on",
+            "avg_loss": 0.22533486179871984,
+            "worst_loss": 0.24386449118945575
+          },
+          {
+            "shape": "gap",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.22488444570353283,
+            "worst_loss": 0.24386650901245543
+          }
+        ],
+        "gap_detail": [
+          {
+            "date": "2025-07-27",
+            "exposure": 0.7328,
+            "loss_from_day": 0.2439,
+            "drawdown_from_all_time_high": 0.2439,
+            "halt_fired": false,
+            "halt_date": null,
+            "halt_reason": null
+          },
+          {
+            "date": "2024-03-04",
+            "exposure": 0.5714,
+            "loss_from_day": 0.2165,
+            "drawdown_from_all_time_high": 0.2165,
+            "halt_fired": false,
+            "halt_date": null,
+            "halt_reason": null
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.563,
+            "loss_from_day": 0.2156,
+            "drawdown_from_all_time_high": 0.2353,
+            "halt_fired": false,
+            "halt_date": null,
+            "halt_reason": null
+          }
+        ]
+      },
+      "after_tax": {
+        "halt_enforced": {
+          "orders": 2136,
+          "years": 8.747,
+          "before_tax_usd": 0.1634,
+          "before_tax_dkk": 0.1807,
+          "usdt_as_crypto": {
+            "kept": 0.1027,
+            "sold_at_end": 0.1011,
+            "end_kept_dkk": 142280,
+            "end_liquidated_dkk": 140507
+          },
+          "usdt_as_money": {
+            "kept": 0.1116,
+            "sold_at_end": 0.1116,
+            "end_kept_dkk": 152711,
+            "end_liquidated_dkk": 152711
+          }
+        },
+        "halt_not_enforced": {
+          "orders": 2136,
+          "years": 8.747,
+          "before_tax_usd": 0.1634,
+          "before_tax_dkk": 0.1807,
+          "usdt_as_crypto": {
+            "kept": 0.1027,
+            "sold_at_end": 0.1011,
+            "end_kept_dkk": 142280,
+            "end_liquidated_dkk": 140507
+          },
+          "usdt_as_money": {
+            "kept": 0.1116,
+            "sold_at_end": 0.1116,
+            "end_kept_dkk": 152711,
+            "end_liquidated_dkk": 152711
+          }
+        }
+      },
+      "hours": {
+        "0": {
+          "cagr": 0.1635,
+          "sharpe": 1.3196,
+          "max_drawdown": 0.123,
+          "breaker_trips": 1,
+          "halt_limit_days": 0,
+          "orders": 2136
+        },
+        "4": {
+          "cagr": 0.1678,
+          "sharpe": 1.3153,
+          "max_drawdown": 0.1235,
+          "breaker_trips": 1,
+          "halt_limit_days": 0,
+          "orders": 2112
+        },
+        "8": {
+          "cagr": 0.1856,
+          "sharpe": 1.4178,
+          "max_drawdown": 0.1395,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2054
+        },
+        "12": {
+          "cagr": 0.1654,
+          "sharpe": 1.3137,
+          "max_drawdown": 0.1346,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2107
+        },
+        "16": {
+          "cagr": 0.162,
+          "sharpe": 1.2971,
+          "max_drawdown": 0.1711,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2091
+        },
+        "20": {
+          "cagr": 0.1714,
+          "sharpe": 1.355,
+          "max_drawdown": 0.1574,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2230
+        }
+      },
+      "seconds": 2619.1
+    },
+    {
+      "key": "tv0.25",
+      "target_vol": 0.25,
+      "breaker_drawdown": 0.12,
+      "harness": {
+        "label": "tv0.25",
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.2135,
+          "volatility": 0.1551,
+          "sharpe": 1.3246,
+          "max_drawdown": 0.1448,
+          "longest_underwater_days": 465.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.2762,
+            "2021": 0.5831,
+            "2022": -0.0251,
+            "2023": 0.2164,
+            "2024": 0.3696,
+            "2025": 0.0383,
+            "2026": 0.0836
+          }
+        },
+        "full": {
+          "cagr": 0.2065,
+          "volatility": 0.1501,
+          "sharpe": 1.3244,
+          "max_drawdown": 0.1451,
+          "longest_underwater_days": 452.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0106,
+            "2019": 0.1805,
+            "2020": 0.4598,
+            "2021": 0.6544,
+            "2022": -0.0231,
+            "2023": 0.2164,
+            "2024": 0.3696,
+            "2025": 0.0383,
+            "2026": 0.0836
+          },
+          "orders": 2199,
+          "turnover_per_year": 9.38,
+          "fees": 2295.71,
+          "avg_invested": 0.1526
+        },
+        "full_2x_costs": {
+          "cagr": 0.1882,
+          "volatility": 0.1491,
+          "sharpe": 1.2304,
+          "max_drawdown": 0.1611,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.011,
+            "2019": 0.1716,
+            "2020": 0.4365,
+            "2021": 0.6307,
+            "2022": -0.0255,
+            "2023": 0.1839,
+            "2024": 0.317,
+            "2025": 0.0216,
+            "2026": 0.0731
+          },
+          "orders": 2172,
+          "turnover_per_year": 9.28,
+          "fees": 4222.59
+        },
+        "full_delay_1d": {
+          "cagr": 0.232,
+          "volatility": 0.1561,
+          "sharpe": 1.4139,
+          "max_drawdown": 0.2222,
+          "longest_underwater_days": 756.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0094,
+            "2019": 0.2355,
+            "2020": 0.5391,
+            "2021": 0.8717,
+            "2022": -0.0654,
+            "2023": 0.144,
+            "2024": 0.4912,
+            "2025": 0.0376,
+            "2026": 0.0636
+          },
+          "orders": 2868,
+          "turnover_per_year": 9.46,
+          "fees": 2746.97
+        },
+        "seconds": 358.1,
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            8,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.2
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.2
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.2
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.2
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.2
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ]
+      },
+      "wf_halt_enforced": {
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.2135,
+          "volatility": 0.1551,
+          "sharpe": 1.3246,
+          "max_drawdown": 0.1448,
+          "longest_underwater_days": 465.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.2762,
+            "2021": 0.5831,
+            "2022": -0.0251,
+            "2023": 0.2164,
+            "2024": 0.3696,
+            "2025": 0.0383,
+            "2026": 0.0836
+          }
+        },
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            8,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.2
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.2
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.2
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.2
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.2
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ],
+        "halted_combinations": [],
+        "identical_to_not_enforced": true
+      },
+      "monte_carlo": {
+        "p_loss_1y": 0.144,
+        "p5_return_1y": -0.0858,
+        "median_return_1y": 0.2,
+        "p95_return_1y": 0.6672,
+        "p95_max_drawdown_1y": 0.1797,
+        "p_halt_1y": 0.0035
+      },
+      "fixed_full_halt_not_enforced": {
+        "final_equity": 51650.35,
+        "orders": 2199,
+        "cagr": 0.2065,
+        "sharpe": 1.3244,
+        "volatility": 0.1501,
+        "max_drawdown": 0.1451,
+        "longest_underwater_days": 452,
+        "cagr_per_dd": 1.4228,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0231
+        },
+        "years": {
+          "2018": -0.0106,
+          "2019": 0.1805,
+          "2020": 0.4598,
+          "2021": 0.6544,
+          "2022": -0.0231,
+          "2023": 0.2164,
+          "2024": 0.3696,
+          "2025": 0.0383,
+          "2026": 0.0836
+        },
+        "avg_invested_all_days": 0.1526,
+        "avg_invested_when_invested": 0.2778,
+        "peak_invested": 0.8938,
+        "peak_invested_date": "2025-07-27",
+        "invested_days": 1756,
+        "max_weight_binds_share": 0.0336,
+        "max_exposure_binds_share": 0.0023,
+        "avg_target_before_exposure_cap": 0.28,
+        "breaker_trips": 4,
+        "breaker_trip_dates": [
+          "2020-03-07",
+          "2023-08-02",
+          "2024-10-01",
+          "2025-05-04"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_full_halt_enforced": {
+        "final_equity": 51650.35,
+        "orders": 2199,
+        "cagr": 0.2065,
+        "sharpe": 1.3244,
+        "volatility": 0.1501,
+        "max_drawdown": 0.1451,
+        "longest_underwater_days": 452,
+        "cagr_per_dd": 1.4228,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0231
+        },
+        "years": {
+          "2018": -0.0106,
+          "2019": 0.1805,
+          "2020": 0.4598,
+          "2021": 0.6544,
+          "2022": -0.0231,
+          "2023": 0.2164,
+          "2024": 0.3696,
+          "2025": 0.0383,
+          "2026": 0.0836
+        },
+        "avg_invested_all_days": 0.1526,
+        "avg_invested_when_invested": 0.2778,
+        "peak_invested": 0.8938,
+        "peak_invested_date": "2025-07-27",
+        "invested_days": 1756,
+        "max_weight_binds_share": 0.0336,
+        "max_exposure_binds_share": 0.0023,
+        "avg_target_before_exposure_cap": 0.28,
+        "breaker_trips": 4,
+        "breaker_trip_dates": [
+          "2020-03-07",
+          "2023-08-02",
+          "2024-10-01",
+          "2025-05-04"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_stress": {
+        "2x_costs": {
+          "final_equity": 45209.54,
+          "cagr": 0.1882,
+          "sharpe": 1.2304,
+          "max_drawdown": 0.1611,
+          "orders": 2172,
+          "breaker_trips": 4,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "2x_costs_halt": {
+          "final_equity": 45209.54,
+          "cagr": 0.1882,
+          "sharpe": 1.2304,
+          "max_drawdown": 0.1611,
+          "orders": 2172,
+          "breaker_trips": 4,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d": {
+          "final_equity": 62037.9,
+          "cagr": 0.232,
+          "sharpe": 1.4139,
+          "max_drawdown": 0.2222,
+          "orders": 2868,
+          "breaker_trips": 5,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d_halt": {
+          "final_equity": 62037.9,
+          "cagr": 0.232,
+          "sharpe": 1.4139,
+          "max_drawdown": 0.2222,
+          "orders": 2868,
+          "breaker_trips": 5,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        }
+      },
+      "crash": {
+        "dates": [
+          "2025-07-27",
+          "2024-03-04",
+          "2020-10-27"
+        ],
+        "exposure": [
+          0.8938145994717764,
+          0.7010142484376556,
+          0.700572258445611
+        ],
+        "rows": [
+          {
+            "shape": "slow",
+            "label": "All protections on",
+            "avg_loss": 0.1166837730003426,
+            "worst_loss": 0.13300437496444673
+          },
+          {
+            "shape": "slow",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.12095493436593303,
+            "worst_loss": 0.1388398028938086
+          },
+          {
+            "shape": "slow",
+            "label": "Trailing stop off",
+            "avg_loss": 0.11057548418957353,
+            "worst_loss": 0.13193624146384986
+          },
+          {
+            "shape": "slow",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.12373399929659339,
+            "worst_loss": 0.1461479455711321
+          },
+          {
+            "shape": "single",
+            "label": "All protections on",
+            "avg_loss": 0.06638526315354147,
+            "worst_loss": 0.07775666568678008
+          },
+          {
+            "shape": "single",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.06638491090815017,
+            "worst_loss": 0.07775610580315451
+          },
+          {
+            "shape": "single",
+            "label": "Trailing stop off",
+            "avg_loss": 0.0773001956682116,
+            "worst_loss": 0.10153940019009944
+          },
+          {
+            "shape": "single",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.06646552800851409,
+            "worst_loss": 0.07775692307618731
+          },
+          {
+            "shape": "gap",
+            "label": "All protections on",
+            "avg_loss": 0.27633744891410056,
+            "worst_loss": 0.2994696388996718
+          },
+          {
+            "shape": "gap",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.28152363264395375,
+            "worst_loss": 0.29960206532000566
+          }
+        ],
+        "gap_detail": [
+          {
+            "date": "2025-07-27",
+            "exposure": 0.8938,
+            "loss_from_day": 0.2995,
+            "drawdown_from_all_time_high": 0.3037,
+            "halt_fired": true,
+            "halt_date": "2025-07-28",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2024-03-04",
+            "exposure": 0.701,
+            "loss_from_day": 0.271,
+            "drawdown_from_all_time_high": 0.271,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.7006,
+            "loss_from_day": 0.2585,
+            "drawdown_from_all_time_high": 0.2822,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ],
+        "gap_at_baseline_dates": [
+          {
+            "date": "2025-07-27",
+            "exposure": 0.8938,
+            "loss_from_day": 0.2995,
+            "drawdown_from_all_time_high": 0.3037,
+            "halt_fired": true,
+            "halt_date": "2025-07-28",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2024-03-04",
+            "exposure": 0.701,
+            "loss_from_day": 0.271,
+            "drawdown_from_all_time_high": 0.271,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.7006,
+            "loss_from_day": 0.2585,
+            "drawdown_from_all_time_high": 0.2822,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ]
+      },
+      "after_tax": {
+        "halt_enforced": {
+          "orders": 2199,
+          "years": 8.747,
+          "before_tax_usd": 0.2065,
+          "before_tax_dkk": 0.2244,
+          "usdt_as_crypto": {
+            "kept": 0.1286,
+            "sold_at_end": 0.1271,
+            "end_kept_dkk": 174339,
+            "end_liquidated_dkk": 172339
+          },
+          "usdt_as_money": {
+            "kept": 0.1387,
+            "sold_at_end": 0.1387,
+            "end_kept_dkk": 188415,
+            "end_liquidated_dkk": 188415
+          }
+        },
+        "halt_not_enforced": {
+          "orders": 2199,
+          "years": 8.747,
+          "before_tax_usd": 0.2065,
+          "before_tax_dkk": 0.2244,
+          "usdt_as_crypto": {
+            "kept": 0.1286,
+            "sold_at_end": 0.1271,
+            "end_kept_dkk": 174339,
+            "end_liquidated_dkk": 172339
+          },
+          "usdt_as_money": {
+            "kept": 0.1387,
+            "sold_at_end": 0.1387,
+            "end_kept_dkk": 188415,
+            "end_liquidated_dkk": 188415
+          }
+        }
+      },
+      "hours": {
+        "0": {
+          "cagr": 0.2066,
+          "sharpe": 1.3249,
+          "max_drawdown": 0.1451,
+          "breaker_trips": 4,
+          "halt_limit_days": 0,
+          "orders": 2199
+        },
+        "4": {
+          "cagr": 0.2119,
+          "sharpe": 1.3203,
+          "max_drawdown": 0.1421,
+          "breaker_trips": 4,
+          "halt_limit_days": 0,
+          "orders": 2208
+        },
+        "8": {
+          "cagr": 0.2187,
+          "sharpe": 1.3448,
+          "max_drawdown": 0.1779,
+          "breaker_trips": 6,
+          "halt_limit_days": 0,
+          "orders": 2159
+        },
+        "12": {
+          "cagr": 0.2018,
+          "sharpe": 1.2935,
+          "max_drawdown": 0.1789,
+          "breaker_trips": 6,
+          "halt_limit_days": 0,
+          "orders": 2145
+        },
+        "16": {
+          "cagr": 0.2031,
+          "sharpe": 1.3047,
+          "max_drawdown": 0.179,
+          "breaker_trips": 3,
+          "halt_limit_days": 0,
+          "orders": 2142
+        },
+        "20": {
+          "cagr": 0.2196,
+          "sharpe": 1.3883,
+          "max_drawdown": 0.1805,
+          "breaker_trips": 4,
+          "halt_limit_days": 0,
+          "orders": 2313
+        }
+      },
+      "seconds": 1735.1,
+      "hours_vs_baseline": {
+        "by_hour": {
+          "0": {
+            "cagr": 0.0431,
+            "max_drawdown": 0.0221,
+            "breaker_trips": 3.0,
+            "sharpe": 0.0053
+          },
+          "4": {
+            "cagr": 0.0441,
+            "max_drawdown": 0.0186,
+            "breaker_trips": 3.0,
+            "sharpe": 0.005
+          },
+          "8": {
+            "cagr": 0.0331,
+            "max_drawdown": 0.0384,
+            "breaker_trips": 4.0,
+            "sharpe": -0.073
+          },
+          "12": {
+            "cagr": 0.0364,
+            "max_drawdown": 0.0443,
+            "breaker_trips": 4.0,
+            "sharpe": -0.0202
+          },
+          "16": {
+            "cagr": 0.0411,
+            "max_drawdown": 0.0079,
+            "breaker_trips": 1.0,
+            "sharpe": 0.0076
+          },
+          "20": {
+            "cagr": 0.0482,
+            "max_drawdown": 0.0231,
+            "breaker_trips": 2.0,
+            "sharpe": 0.0333
+          }
+        },
+        "cagr_higher": 6,
+        "max_dd_higher": 6,
+        "trips_more": 6,
+        "sharpe_higher": 4
+      }
+    },
+    {
+      "key": "tv0.30",
+      "target_vol": 0.3,
+      "breaker_drawdown": 0.12,
+      "harness": {
+        "label": "tv0.30",
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.3
+        },
+        "walk_forward": {
+          "cagr": 0.2948,
+          "volatility": 0.1898,
+          "sharpe": 1.4552,
+          "max_drawdown": 0.1705,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.5152,
+            "2021": 0.8566,
+            "2022": -0.0313,
+            "2023": 0.2981,
+            "2024": 0.4157,
+            "2025": 0.0491,
+            "2026": 0.0882
+          }
+        },
+        "full": {
+          "cagr": 0.2615,
+          "volatility": 0.1786,
+          "sharpe": 1.3894,
+          "max_drawdown": 0.1745,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0128,
+            "2019": 0.2472,
+            "2020": 0.5792,
+            "2021": 0.9312,
+            "2022": -0.0313,
+            "2023": 0.2981,
+            "2024": 0.4157,
+            "2025": 0.0491,
+            "2026": 0.0882
+          },
+          "orders": 2168,
+          "turnover_per_year": 10.88,
+          "fees": 3605.45,
+          "avg_invested": 0.1806
+        },
+        "full_2x_costs": {
+          "cagr": 0.2433,
+          "volatility": 0.1786,
+          "sharpe": 1.3081,
+          "max_drawdown": 0.1922,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0132,
+            "2019": 0.2379,
+            "2020": 0.5567,
+            "2021": 0.9041,
+            "2022": -0.0343,
+            "2023": 0.2656,
+            "2024": 0.3723,
+            "2025": 0.0281,
+            "2026": 0.0762
+          },
+          "orders": 2161,
+          "turnover_per_year": 10.75,
+          "fees": 6622.64
+        },
+        "full_delay_1d": {
+          "cagr": 0.297,
+          "volatility": 0.1877,
+          "sharpe": 1.4787,
+          "max_drawdown": 0.2142,
+          "longest_underwater_days": 732.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.012,
+            "2019": 0.2951,
+            "2020": 0.6826,
+            "2021": 1.0754,
+            "2022": -0.0786,
+            "2023": 0.3227,
+            "2024": 0.54,
+            "2025": 0.0785,
+            "2026": 0.0753
+          },
+          "orders": 2910,
+          "turnover_per_year": 11.03,
+          "fees": 4436.09
+        },
+        "seconds": 26.0,
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            5,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.2
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.3
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.3
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.3
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.3
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.3
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.3
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.3
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.3
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.3
+          ]
+        ]
+      },
+      "wf_halt_enforced": {
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.3
+        },
+        "walk_forward": {
+          "cagr": 0.2948,
+          "volatility": 0.1898,
+          "sharpe": 1.4552,
+          "max_drawdown": 0.1705,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.5152,
+            "2021": 0.8566,
+            "2022": -0.0313,
+            "2023": 0.2981,
+            "2024": 0.4157,
+            "2025": 0.0491,
+            "2026": 0.0882
+          }
+        },
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            5,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.2
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.3
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.3
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.3
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.3
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.3
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.3
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.3
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.3
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.3
+          ]
+        ],
+        "halted_combinations": [],
+        "identical_to_not_enforced": true
+      },
+      "monte_carlo": {
+        "p_loss_1y": 0.1265,
+        "p5_return_1y": -0.092,
+        "median_return_1y": 0.2789,
+        "p95_return_1y": 0.9033,
+        "p95_max_drawdown_1y": 0.2093,
+        "p_halt_1y": 0.016
+      },
+      "fixed_full_halt_not_enforced": {
+        "final_equity": 65739.4,
+        "orders": 2239,
+        "cagr": 0.2402,
+        "sharpe": 1.2914,
+        "volatility": 0.179,
+        "max_drawdown": 0.2248,
+        "longest_underwater_days": 731,
+        "cagr_per_dd": 1.0687,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0289
+        },
+        "years": {
+          "2018": -0.0128,
+          "2019": 0.2327,
+          "2020": 0.5793,
+          "2021": 0.8127,
+          "2022": -0.0289,
+          "2023": 0.2321,
+          "2024": 0.345,
+          "2025": 0.0721,
+          "2026": 0.0938
+        },
+        "avg_invested_all_days": 0.179,
+        "avg_invested_when_invested": 0.3276,
+        "peak_invested": 0.8808,
+        "peak_invested_date": "2024-03-04",
+        "invested_days": 1746,
+        "max_weight_binds_share": 0.0888,
+        "max_exposure_binds_share": 0.0115,
+        "avg_target_before_exposure_cap": 0.3317,
+        "breaker_trips": 6,
+        "breaker_trip_dates": [
+          "2019-08-28",
+          "2020-02-26",
+          "2023-06-07",
+          "2024-05-19",
+          "2024-10-09",
+          "2025-02-13"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_full_halt_enforced": {
+        "final_equity": 65739.4,
+        "orders": 2239,
+        "cagr": 0.2402,
+        "sharpe": 1.2914,
+        "volatility": 0.179,
+        "max_drawdown": 0.2248,
+        "longest_underwater_days": 731,
+        "cagr_per_dd": 1.0687,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0289
+        },
+        "years": {
+          "2018": -0.0128,
+          "2019": 0.2327,
+          "2020": 0.5793,
+          "2021": 0.8127,
+          "2022": -0.0289,
+          "2023": 0.2321,
+          "2024": 0.345,
+          "2025": 0.0721,
+          "2026": 0.0938
+        },
+        "avg_invested_all_days": 0.179,
+        "avg_invested_when_invested": 0.3276,
+        "peak_invested": 0.8808,
+        "peak_invested_date": "2024-03-04",
+        "invested_days": 1746,
+        "max_weight_binds_share": 0.0888,
+        "max_exposure_binds_share": 0.0115,
+        "avg_target_before_exposure_cap": 0.3317,
+        "breaker_trips": 6,
+        "breaker_trip_dates": [
+          "2019-08-28",
+          "2020-02-26",
+          "2023-06-07",
+          "2024-05-19",
+          "2024-10-09",
+          "2025-02-13"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_stress": {
+        "2x_costs": {
+          "final_equity": 59617.1,
+          "cagr": 0.2264,
+          "sharpe": 1.2285,
+          "max_drawdown": 0.2186,
+          "orders": 2215,
+          "breaker_trips": 7,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "2x_costs_halt": {
+          "final_equity": 59617.1,
+          "cagr": 0.2264,
+          "sharpe": 1.2285,
+          "max_drawdown": 0.2186,
+          "orders": 2215,
+          "breaker_trips": 7,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d": {
+          "final_equity": 95497.84,
+          "cagr": 0.2943,
+          "sharpe": 1.4609,
+          "max_drawdown": 0.1993,
+          "orders": 2971,
+          "breaker_trips": 5,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d_halt": {
+          "final_equity": 95497.84,
+          "cagr": 0.2943,
+          "sharpe": 1.4609,
+          "max_drawdown": 0.1993,
+          "orders": 2971,
+          "breaker_trips": 5,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        }
+      },
+      "crash": {
+        "dates": [
+          "2024-03-04",
+          "2025-07-27",
+          "2020-10-27"
+        ],
+        "exposure": [
+          0.8808110468468869,
+          0.869392674023836,
+          0.8369590657538012
+        ],
+        "rows": [
+          {
+            "shape": "slow",
+            "label": "All protections on",
+            "avg_loss": 0.11840875379025291,
+            "worst_loss": 0.12608580882106268
+          },
+          {
+            "shape": "slow",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.14305255050175605,
+            "worst_loss": 0.17044597292139763
+          },
+          {
+            "shape": "slow",
+            "label": "Trailing stop off",
+            "avg_loss": 0.12151740311976504,
+            "worst_loss": 0.12608454614415032
+          },
+          {
+            "shape": "slow",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.1460935394477666,
+            "worst_loss": 0.17827369244275015
+          },
+          {
+            "shape": "single",
+            "label": "All protections on",
+            "avg_loss": 0.08003641100440417,
+            "worst_loss": 0.09310424490287739
+          },
+          {
+            "shape": "single",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.08003628320870759,
+            "worst_loss": 0.09310508952549579
+          },
+          {
+            "shape": "single",
+            "label": "Trailing stop off",
+            "avg_loss": 0.07835864712960368,
+            "worst_loss": 0.09393170194762113
+          },
+          {
+            "shape": "single",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.08030899811852998,
+            "worst_loss": 0.0939278961457144
+          },
+          {
+            "shape": "gap",
+            "label": "All protections on",
+            "avg_loss": 0.32094108252042913,
+            "worst_loss": 0.3406648280710851
+          },
+          {
+            "shape": "gap",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.3273316495157732,
+            "worst_loss": 0.35317335309796394
+          }
+        ],
+        "gap_detail": [
+          {
+            "date": "2024-03-04",
+            "exposure": 0.8808,
+            "loss_from_day": 0.3407,
+            "drawdown_from_all_time_high": 0.3407,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2025-07-27",
+            "exposure": 0.8694,
+            "loss_from_day": 0.3133,
+            "drawdown_from_all_time_high": 0.3133,
+            "halt_fired": true,
+            "halt_date": "2025-07-28",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.837,
+            "loss_from_day": 0.3089,
+            "drawdown_from_all_time_high": 0.3359,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ],
+        "gap_at_baseline_dates": [
+          {
+            "date": "2025-07-27",
+            "exposure": 0.8694,
+            "loss_from_day": 0.3133,
+            "drawdown_from_all_time_high": 0.3133,
+            "halt_fired": true,
+            "halt_date": "2025-07-28",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2024-03-04",
+            "exposure": 0.8808,
+            "loss_from_day": 0.3407,
+            "drawdown_from_all_time_high": 0.3407,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.837,
+            "loss_from_day": 0.3089,
+            "drawdown_from_all_time_high": 0.3359,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ]
+      },
+      "after_tax": {
+        "halt_enforced": {
+          "orders": 2239,
+          "years": 8.747,
+          "before_tax_usd": 0.2402,
+          "before_tax_dkk": 0.2586,
+          "usdt_as_crypto": {
+            "kept": 0.1491,
+            "sold_at_end": 0.1475,
+            "end_kept_dkk": 204006,
+            "end_liquidated_dkk": 201657
+          },
+          "usdt_as_money": {
+            "kept": 0.1593,
+            "sold_at_end": 0.1593,
+            "end_kept_dkk": 220552,
+            "end_liquidated_dkk": 220552
+          }
+        },
+        "halt_not_enforced": {
+          "orders": 2239,
+          "years": 8.747,
+          "before_tax_usd": 0.2402,
+          "before_tax_dkk": 0.2586,
+          "usdt_as_crypto": {
+            "kept": 0.1491,
+            "sold_at_end": 0.1475,
+            "end_kept_dkk": 204006,
+            "end_liquidated_dkk": 201657
+          },
+          "usdt_as_money": {
+            "kept": 0.1593,
+            "sold_at_end": 0.1593,
+            "end_kept_dkk": 220552,
+            "end_liquidated_dkk": 220552
+          }
+        }
+      },
+      "hours": {
+        "0": {
+          "cagr": 0.2404,
+          "sharpe": 1.2918,
+          "max_drawdown": 0.2248,
+          "breaker_trips": 6,
+          "halt_limit_days": 0,
+          "orders": 2239
+        },
+        "4": {
+          "cagr": 0.2595,
+          "sharpe": 1.3414,
+          "max_drawdown": 0.1686,
+          "breaker_trips": 7,
+          "halt_limit_days": 0,
+          "orders": 2220
+        },
+        "8": {
+          "cagr": 0.2734,
+          "sharpe": 1.3911,
+          "max_drawdown": 0.2274,
+          "breaker_trips": 8,
+          "halt_limit_days": 0,
+          "orders": 2173
+        },
+        "12": {
+          "cagr": 0.2488,
+          "sharpe": 1.329,
+          "max_drawdown": 0.2092,
+          "breaker_trips": 8,
+          "halt_limit_days": 0,
+          "orders": 2189
+        },
+        "16": {
+          "cagr": 0.1948,
+          "sharpe": 1.1583,
+          "max_drawdown": 0.2623,
+          "breaker_trips": 6,
+          "halt_limit_days": 669,
+          "orders": 1751
+        },
+        "20": {
+          "cagr": 0.2405,
+          "sharpe": 1.2948,
+          "max_drawdown": 0.2416,
+          "breaker_trips": 7,
+          "halt_limit_days": 0,
+          "orders": 2337
+        }
+      },
+      "seconds": 211.7,
+      "hours_vs_baseline": {
+        "by_hour": {
+          "0": {
+            "cagr": 0.0769,
+            "max_drawdown": 0.1018,
+            "breaker_trips": 5.0,
+            "sharpe": -0.0278
+          },
+          "4": {
+            "cagr": 0.0917,
+            "max_drawdown": 0.0451,
+            "breaker_trips": 6.0,
+            "sharpe": 0.0261
+          },
+          "8": {
+            "cagr": 0.0878,
+            "max_drawdown": 0.0879,
+            "breaker_trips": 6.0,
+            "sharpe": -0.0267
+          },
+          "12": {
+            "cagr": 0.0834,
+            "max_drawdown": 0.0746,
+            "breaker_trips": 6.0,
+            "sharpe": 0.0153
+          },
+          "16": {
+            "cagr": 0.0328,
+            "max_drawdown": 0.0912,
+            "breaker_trips": 4.0,
+            "sharpe": -0.1388
+          },
+          "20": {
+            "cagr": 0.0691,
+            "max_drawdown": 0.0842,
+            "breaker_trips": 5.0,
+            "sharpe": -0.0602
+          }
+        },
+        "cagr_higher": 6,
+        "max_dd_higher": 6,
+        "trips_more": 6,
+        "sharpe_higher": 2
+      }
+    },
+    {
+      "key": "tv0.40",
+      "target_vol": 0.4,
+      "breaker_drawdown": 0.12,
+      "harness": {
+        "label": "tv0.40",
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.3959,
+          "volatility": 0.2472,
+          "sharpe": 1.4719,
+          "max_drawdown": 0.2527,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.8228,
+            "2021": 1.2285,
+            "2022": -0.0438,
+            "2023": 0.3547,
+            "2024": 0.4805,
+            "2025": 0.0916,
+            "2026": 0.1165
+          }
+        },
+        "full": {
+          "cagr": 0.346,
+          "volatility": 0.2335,
+          "sharpe": 1.3882,
+          "max_drawdown": 0.2527,
+          "longest_underwater_days": 465.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0182,
+            "2019": 0.3345,
+            "2020": 0.9444,
+            "2021": 1.2216,
+            "2022": -0.0276,
+            "2023": 0.3547,
+            "2024": 0.4805,
+            "2025": 0.0916,
+            "2026": 0.1165
+          },
+          "orders": 2233,
+          "turnover_per_year": 14.38,
+          "fees": 7484.39,
+          "avg_invested": 0.2301
+        },
+        "full_2x_costs": {
+          "cagr": 0.305,
+          "volatility": 0.2334,
+          "sharpe": 1.2563,
+          "max_drawdown": 0.2648,
+          "longest_underwater_days": 755.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0189,
+            "2019": 0.3171,
+            "2020": 0.8871,
+            "2021": 1.1663,
+            "2022": -0.0447,
+            "2023": 0.2087,
+            "2024": 0.4362,
+            "2025": 0.0625,
+            "2026": 0.1026
+          },
+          "orders": 2249,
+          "turnover_per_year": 14.44,
+          "fees": 12583.58
+        },
+        "full_delay_1d": {
+          "cagr": 0.3641,
+          "volatility": 0.2445,
+          "sharpe": 1.3913,
+          "max_drawdown": 0.2613,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.016,
+            "2019": 0.4096,
+            "2020": 0.9154,
+            "2021": 1.6366,
+            "2022": -0.0973,
+            "2023": 0.3482,
+            "2024": 0.615,
+            "2025": 0.0001,
+            "2026": 0.0982
+          },
+          "orders": 2959,
+          "turnover_per_year": 15.03,
+          "fees": 9138.31
+        },
+        "seconds": 27.6,
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            5,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.2
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.2
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.2
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.2
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ]
+      },
+      "wf_halt_enforced": {
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 8,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.3192,
+          "volatility": 0.2336,
+          "sharpe": 1.3019,
+          "max_drawdown": 0.275,
+          "longest_underwater_days": 993.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.8228,
+            "2021": 1.2285,
+            "2022": -0.0438,
+            "2023": 0.3547,
+            "2024": 0.041,
+            "2025": 0.0632,
+            "2026": 0.1137
+          }
+        },
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            5,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.2
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.2
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.2
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.2
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.0
+          ],
+          [
+            "2025-02-06",
+            8,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            8,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            8,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            8,
+            0.2
+          ]
+        ],
+        "halted_combinations": [
+          {
+            "top_k": 5,
+            "trail_stop": 0.0,
+            "date": "2024-10-25",
+            "reason": "drawdown"
+          },
+          {
+            "top_k": 5,
+            "trail_stop": 0.2,
+            "date": "2024-10-25",
+            "reason": "drawdown"
+          },
+          {
+            "top_k": 5,
+            "trail_stop": 0.3,
+            "date": "2023-11-02",
+            "reason": "drawdown"
+          }
+        ],
+        "identical_to_not_enforced": false
+      },
+      "monte_carlo": {
+        "p_loss_1y": 0.129,
+        "p5_return_1y": -0.1211,
+        "median_return_1y": 0.3675,
+        "p95_return_1y": 1.3063,
+        "p95_max_drawdown_1y": 0.2599,
+        "p_halt_1y": 0.063
+      },
+      "fixed_full_halt_not_enforced": {
+        "final_equity": 134532.4,
+        "orders": 2233,
+        "cagr": 0.346,
+        "sharpe": 1.3882,
+        "volatility": 0.2335,
+        "max_drawdown": 0.2527,
+        "longest_underwater_days": 465,
+        "cagr_per_dd": 1.3694,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0276
+        },
+        "years": {
+          "2018": -0.0182,
+          "2019": 0.3345,
+          "2020": 0.9444,
+          "2021": 1.2216,
+          "2022": -0.0276,
+          "2023": 0.3547,
+          "2024": 0.4805,
+          "2025": 0.0916,
+          "2026": 0.1165
+        },
+        "avg_invested_all_days": 0.2301,
+        "avg_invested_when_invested": 0.4291,
+        "peak_invested": 0.9911,
+        "peak_invested_date": "2024-03-03",
+        "invested_days": 1714,
+        "max_weight_binds_share": 0.238,
+        "max_exposure_binds_share": 0.035,
+        "avg_target_before_exposure_cap": 0.4383,
+        "breaker_trips": 9,
+        "breaker_trip_dates": [
+          "2019-07-11",
+          "2020-02-25",
+          "2020-09-21",
+          "2022-04-05",
+          "2023-05-24",
+          "2024-04-13",
+          "2024-08-26",
+          "2025-02-01",
+          "2026-10-29"
+        ],
+        "halt_limit_days": 1,
+        "first_halt_limit_date": "2024-10-25",
+        "halted": false,
+        "halt_reason": "drawdown 25.3% from all-time high exceeded 25%",
+        "first_halt_limit_reason": "drawdown"
+      },
+      "fixed_full_halt_enforced": {
+        "final_equity": 77707.51,
+        "orders": 1718,
+        "cagr": 0.2641,
+        "sharpe": 1.23,
+        "volatility": 0.208,
+        "max_drawdown": 0.2534,
+        "longest_underwater_days": 993,
+        "cagr_per_dd": 1.0423,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0276
+        },
+        "years": {
+          "2018": -0.0182,
+          "2019": 0.3345,
+          "2020": 0.9444,
+          "2021": 1.2216,
+          "2022": -0.0276,
+          "2023": 0.3547,
+          "2024": 0.0423,
+          "2025": 0.0,
+          "2026": 0.0
+        },
+        "avg_invested_all_days": 0.1662,
+        "avg_invested_when_invested": 0.4099,
+        "peak_invested": 0.9911,
+        "peak_invested_date": "2024-03-03",
+        "invested_days": 1296,
+        "max_weight_binds_share": 0.1296,
+        "max_exposure_binds_share": 0.0201,
+        "avg_target_before_exposure_cap": 0.4158,
+        "breaker_trips": 7,
+        "breaker_trip_dates": [
+          "2019-07-11",
+          "2020-02-25",
+          "2020-09-21",
+          "2022-04-05",
+          "2023-05-24",
+          "2024-04-13",
+          "2024-08-26"
+        ],
+        "halt_limit_days": 770,
+        "first_halt_limit_date": "2024-10-25",
+        "halted": true,
+        "halt_reason": "drawdown 25.3% from all-time high exceeded 25%",
+        "first_halt_limit_reason": "drawdown"
+      },
+      "fixed_stress": {
+        "2x_costs": {
+          "final_equity": 102623.62,
+          "cagr": 0.305,
+          "sharpe": 1.2563,
+          "max_drawdown": 0.2648,
+          "orders": 2249,
+          "breaker_trips": 11,
+          "halt_limit_days": 4,
+          "first_halt_limit_date": "2024-10-25",
+          "first_halt_limit_reason": "drawdown"
+        },
+        "2x_costs_halt": {
+          "final_equity": 61886.33,
+          "cagr": 0.2317,
+          "sharpe": 1.1056,
+          "max_drawdown": 0.2663,
+          "orders": 1735,
+          "breaker_trips": 8,
+          "halt_limit_days": 770,
+          "first_halt_limit_date": "2024-10-25",
+          "first_halt_limit_reason": "drawdown"
+        },
+        "delay_1d": {
+          "final_equity": 151204.06,
+          "cagr": 0.3641,
+          "sharpe": 1.3913,
+          "max_drawdown": 0.2613,
+          "orders": 2959,
+          "breaker_trips": 9,
+          "halt_limit_days": 16,
+          "first_halt_limit_date": "2023-10-03",
+          "first_halt_limit_reason": "drawdown"
+        },
+        "delay_1d_halt": {
+          "final_equity": 58147.92,
+          "cagr": 0.2229,
+          "sharpe": 1.1568,
+          "max_drawdown": 0.2525,
+          "orders": 1684,
+          "breaker_trips": 5,
+          "halt_limit_days": 1157,
+          "first_halt_limit_date": "2023-10-03",
+          "first_halt_limit_reason": "drawdown"
+        }
+      },
+      "crash": {
+        "dates": [
+          "2024-03-03",
+          "2020-10-25",
+          "2025-07-27"
+        ],
+        "exposure": [
+          0.9911469779532859,
+          0.9545840973249166,
+          0.9308352106265674
+        ],
+        "rows": [
+          {
+            "shape": "slow",
+            "label": "All protections on",
+            "avg_loss": 0.10985666301626236,
+            "worst_loss": 0.1690602263919272
+          },
+          {
+            "shape": "slow",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.16413643543905443,
+            "worst_loss": 0.19741434443218453
+          },
+          {
+            "shape": "slow",
+            "label": "Trailing stop off",
+            "avg_loss": 0.10796057996981516,
+            "worst_loss": 0.16338749432572253
+          },
+          {
+            "shape": "slow",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.16752300901164596,
+            "worst_loss": 0.20641710655159773
+          },
+          {
+            "shape": "single",
+            "label": "All protections on",
+            "avg_loss": 0.044045268161728414,
+            "worst_loss": 0.07941366671745032
+          },
+          {
+            "shape": "single",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.07876935129561702,
+            "worst_loss": 0.10292577355204602
+          },
+          {
+            "shape": "single",
+            "label": "Trailing stop off",
+            "avg_loss": 0.04446214629397242,
+            "worst_loss": 0.08066469502560969
+          },
+          {
+            "shape": "single",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.08271397269704162,
+            "worst_loss": 0.11476243716408696
+          },
+          {
+            "shape": "gap",
+            "label": "All protections on",
+            "avg_loss": 0.21097212400291387,
+            "worst_loss": 0.3232071791406236
+          },
+          {
+            "shape": "gap",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.3245741192560923,
+            "worst_loss": 0.3337171016891193
+          }
+        ],
+        "gap_detail": [
+          {
+            "date": "2024-03-03",
+            "exposure": 0.9911,
+            "loss_from_day": 0.3097,
+            "drawdown_from_all_time_high": 0.3097,
+            "halt_fired": true,
+            "halt_date": "2024-03-04",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-25",
+            "exposure": 0.9546,
+            "loss_from_day": 0.3232,
+            "drawdown_from_all_time_high": 0.3666,
+            "halt_fired": true,
+            "halt_date": "2020-10-26",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2025-07-27",
+            "exposure": 0.9308,
+            "loss_from_day": 0.0,
+            "drawdown_from_all_time_high": 0.2534,
+            "halt_fired": true,
+            "halt_date": "2025-07-27",
+            "halt_reason": "drawdown"
+          }
+        ],
+        "gap_at_baseline_dates": [
+          {
+            "date": "2025-07-27",
+            "exposure": 0.9308,
+            "loss_from_day": 0.0,
+            "drawdown_from_all_time_high": 0.2534,
+            "halt_fired": true,
+            "halt_date": "2025-07-27",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2024-03-04",
+            "exposure": 0.9431,
+            "loss_from_day": 0.3655,
+            "drawdown_from_all_time_high": 0.3655,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.9068,
+            "loss_from_day": 0.3356,
+            "drawdown_from_all_time_high": 0.3687,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ]
+      },
+      "after_tax": {
+        "halt_enforced": {
+          "orders": 1718,
+          "years": 8.747,
+          "before_tax_usd": 0.2641,
+          "before_tax_dkk": 0.2829,
+          "usdt_as_crypto": {
+            "kept": 0.1786,
+            "sold_at_end": 0.1786,
+            "end_kept_dkk": 254706,
+            "end_liquidated_dkk": 254721
+          },
+          "usdt_as_money": {
+            "kept": 0.1907,
+            "sold_at_end": 0.1907,
+            "end_kept_dkk": 278469,
+            "end_liquidated_dkk": 278469
+          }
+        },
+        "halt_not_enforced": {
+          "orders": 2233,
+          "years": 8.747,
+          "before_tax_usd": 0.346,
+          "before_tax_dkk": 0.366,
+          "usdt_as_crypto": {
+            "kept": 0.2205,
+            "sold_at_end": 0.2189,
+            "end_kept_dkk": 345886,
+            "end_liquidated_dkk": 341804
+          },
+          "usdt_as_money": {
+            "kept": 0.2305,
+            "sold_at_end": 0.2305,
+            "end_kept_dkk": 371430,
+            "end_liquidated_dkk": 371430
+          }
+        }
+      },
+      "hours": {
+        "0": {
+          "cagr": 0.2643,
+          "sharpe": 1.2304,
+          "max_drawdown": 0.2534,
+          "breaker_trips": 7,
+          "halt_limit_days": 768,
+          "orders": 1718
+        },
+        "4": {
+          "cagr": 0.3398,
+          "sharpe": 1.3456,
+          "max_drawdown": 0.2297,
+          "breaker_trips": 10,
+          "halt_limit_days": 0,
+          "orders": 2236
+        },
+        "8": {
+          "cagr": 0.1939,
+          "sharpe": 1.031,
+          "max_drawdown": 0.2567,
+          "breaker_trips": 6,
+          "halt_limit_days": 1157,
+          "orders": 1284
+        },
+        "12": {
+          "cagr": 0.2789,
+          "sharpe": 1.2857,
+          "max_drawdown": 0.2593,
+          "breaker_trips": 8,
+          "halt_limit_days": 771,
+          "orders": 1712
+        },
+        "16": {
+          "cagr": 0.2102,
+          "sharpe": 1.1227,
+          "max_drawdown": 0.257,
+          "breaker_trips": 6,
+          "halt_limit_days": 1157,
+          "orders": 1236
+        },
+        "20": {
+          "cagr": 0.3055,
+          "sharpe": 1.3832,
+          "max_drawdown": 0.2504,
+          "breaker_trips": 9,
+          "halt_limit_days": 789,
+          "orders": 1694
+        }
+      },
+      "seconds": 180.0,
+      "hours_vs_baseline": {
+        "by_hour": {
+          "0": {
+            "cagr": 0.1008,
+            "max_drawdown": 0.1304,
+            "breaker_trips": 6.0,
+            "sharpe": -0.0892
+          },
+          "4": {
+            "cagr": 0.172,
+            "max_drawdown": 0.1062,
+            "breaker_trips": 9.0,
+            "sharpe": 0.0303
+          },
+          "8": {
+            "cagr": 0.0083,
+            "max_drawdown": 0.1172,
+            "breaker_trips": 4.0,
+            "sharpe": -0.3868
+          },
+          "12": {
+            "cagr": 0.1135,
+            "max_drawdown": 0.1247,
+            "breaker_trips": 6.0,
+            "sharpe": -0.028
+          },
+          "16": {
+            "cagr": 0.0482,
+            "max_drawdown": 0.0859,
+            "breaker_trips": 4.0,
+            "sharpe": -0.1744
+          },
+          "20": {
+            "cagr": 0.1341,
+            "max_drawdown": 0.093,
+            "breaker_trips": 7.0,
+            "sharpe": 0.0282
+          }
+        },
+        "cagr_higher": 6,
+        "max_dd_higher": 6,
+        "trips_more": 6,
+        "sharpe_higher": 2
+      }
+    },
+    {
+      "key": "tv0.30_b0.18",
+      "target_vol": 0.3,
+      "breaker_drawdown": 0.18,
+      "harness": {
+        "label": "tv0.30_b0.18",
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.2707,
+          "volatility": 0.1857,
+          "sharpe": 1.3821,
+          "max_drawdown": 0.1791,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.3194,
+            "2021": 0.8999,
+            "2022": -0.0313,
+            "2023": 0.2847,
+            "2024": 0.385,
+            "2025": 0.066,
+            "2026": 0.0938
+          }
+        },
+        "full": {
+          "cagr": 0.2416,
+          "volatility": 0.1793,
+          "sharpe": 1.2956,
+          "max_drawdown": 0.1855,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0128,
+            "2019": 0.2304,
+            "2020": 0.524,
+            "2021": 0.8128,
+            "2022": -0.0289,
+            "2023": 0.2367,
+            "2024": 0.4126,
+            "2025": 0.066,
+            "2026": 0.0938
+          },
+          "orders": 2306,
+          "turnover_per_year": 11.53,
+          "fees": 3387.76,
+          "avg_invested": 0.182
+        },
+        "full_2x_costs": {
+          "cagr": 0.2071,
+          "volatility": 0.178,
+          "sharpe": 1.146,
+          "max_drawdown": 0.2011,
+          "longest_underwater_days": 732.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.0132,
+            "2019": 0.2152,
+            "2020": 0.5074,
+            "2021": 0.7809,
+            "2022": -0.0319,
+            "2023": 0.2039,
+            "2024": 0.2289,
+            "2025": 0.0405,
+            "2026": 0.0816
+          },
+          "orders": 2312,
+          "turnover_per_year": 11.57,
+          "fees": 6023.13
+        },
+        "full_delay_1d": {
+          "cagr": 0.29,
+          "volatility": 0.1883,
+          "sharpe": 1.4456,
+          "max_drawdown": 0.2102,
+          "longest_underwater_days": 731.0,
+          "start": "2018-03-05",
+          "end": "2026-12-03",
+          "years": {
+            "2018": -0.012,
+            "2019": 0.2833,
+            "2020": 0.6885,
+            "2021": 1.1181,
+            "2022": -0.0791,
+            "2023": 0.2676,
+            "2024": 0.5622,
+            "2025": 0.0457,
+            "2026": 0.0727
+          },
+          "orders": 3006,
+          "turnover_per_year": 11.75,
+          "fees": 4658.18
+        },
+        "seconds": 25.2,
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            8,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.3
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.3
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.3
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.3
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ]
+      },
+      "wf_halt_enforced": {
+        "params": {
+          "trend_window": [
+            30,
+            50,
+            100,
+            150,
+            200
+          ],
+          "mom_window": [
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "regime_window": [
+            50,
+            100,
+            150,
+            200
+          ],
+          "top_k": 5,
+          "trail_stop": 0.2
+        },
+        "walk_forward": {
+          "cagr": 0.2707,
+          "volatility": 0.1857,
+          "sharpe": 1.3821,
+          "max_drawdown": 0.1791,
+          "longest_underwater_days": 731.0,
+          "start": "2020-03-04",
+          "end": "2026-12-03",
+          "years": {
+            "2020": 0.3194,
+            "2021": 0.8999,
+            "2022": -0.0313,
+            "2023": 0.2847,
+            "2024": 0.385,
+            "2025": 0.066,
+            "2026": 0.0938
+          }
+        },
+        "folds": [
+          [
+            "2020-03-04",
+            8,
+            0.2
+          ],
+          [
+            "2020-08-31",
+            8,
+            0.2
+          ],
+          [
+            "2021-02-27",
+            5,
+            0.3
+          ],
+          [
+            "2021-08-26",
+            5,
+            0.3
+          ],
+          [
+            "2022-02-22",
+            5,
+            0.3
+          ],
+          [
+            "2022-08-21",
+            5,
+            0.3
+          ],
+          [
+            "2023-02-17",
+            5,
+            0.3
+          ],
+          [
+            "2023-08-16",
+            5,
+            0.3
+          ],
+          [
+            "2024-02-12",
+            5,
+            0.2
+          ],
+          [
+            "2024-08-10",
+            5,
+            0.2
+          ],
+          [
+            "2025-02-06",
+            5,
+            0.2
+          ],
+          [
+            "2025-08-05",
+            5,
+            0.2
+          ],
+          [
+            "2026-02-01",
+            5,
+            0.2
+          ],
+          [
+            "2026-07-31",
+            5,
+            0.2
+          ]
+        ],
+        "halted_combinations": [],
+        "identical_to_not_enforced": true
+      },
+      "monte_carlo": {
+        "p_loss_1y": 0.1385,
+        "p5_return_1y": -0.0989,
+        "median_return_1y": 0.2559,
+        "p95_return_1y": 0.8537,
+        "p95_max_drawdown_1y": 0.2099,
+        "p_halt_1y": 0.0165
+      },
+      "fixed_full_halt_not_enforced": {
+        "final_equity": 66379.75,
+        "orders": 2306,
+        "cagr": 0.2416,
+        "sharpe": 1.2956,
+        "volatility": 0.1793,
+        "max_drawdown": 0.1855,
+        "longest_underwater_days": 731,
+        "cagr_per_dd": 1.3023,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0289
+        },
+        "years": {
+          "2018": -0.0128,
+          "2019": 0.2304,
+          "2020": 0.524,
+          "2021": 0.8128,
+          "2022": -0.0289,
+          "2023": 0.2367,
+          "2024": 0.4126,
+          "2025": 0.066,
+          "2026": 0.0938
+        },
+        "avg_invested_all_days": 0.182,
+        "avg_invested_when_invested": 0.3258,
+        "peak_invested": 0.8808,
+        "peak_invested_date": "2024-03-04",
+        "invested_days": 1785,
+        "max_weight_binds_share": 0.0868,
+        "max_exposure_binds_share": 0.0112,
+        "avg_target_before_exposure_cap": 0.3295,
+        "breaker_trips": 1,
+        "breaker_trip_dates": [
+          "2020-05-11"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_full_halt_enforced": {
+        "final_equity": 66379.75,
+        "orders": 2306,
+        "cagr": 0.2416,
+        "sharpe": 1.2956,
+        "volatility": 0.1793,
+        "max_drawdown": 0.1855,
+        "longest_underwater_days": 731,
+        "cagr_per_dd": 1.3023,
+        "worst_year": {
+          "year": 2022,
+          "return": -0.0289
+        },
+        "years": {
+          "2018": -0.0128,
+          "2019": 0.2304,
+          "2020": 0.524,
+          "2021": 0.8128,
+          "2022": -0.0289,
+          "2023": 0.2367,
+          "2024": 0.4126,
+          "2025": 0.066,
+          "2026": 0.0938
+        },
+        "avg_invested_all_days": 0.182,
+        "avg_invested_when_invested": 0.3258,
+        "peak_invested": 0.8808,
+        "peak_invested_date": "2024-03-04",
+        "invested_days": 1785,
+        "max_weight_binds_share": 0.0868,
+        "max_exposure_binds_share": 0.0112,
+        "avg_target_before_exposure_cap": 0.3295,
+        "breaker_trips": 1,
+        "breaker_trip_dates": [
+          "2020-05-11"
+        ],
+        "halt_limit_days": 0,
+        "first_halt_limit_date": null,
+        "halted": false,
+        "halt_reason": null,
+        "first_halt_limit_reason": null
+      },
+      "fixed_stress": {
+        "2x_costs": {
+          "final_equity": 51888.56,
+          "cagr": 0.2071,
+          "sharpe": 1.146,
+          "max_drawdown": 0.2011,
+          "orders": 2312,
+          "breaker_trips": 3,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "2x_costs_halt": {
+          "final_equity": 51888.56,
+          "cagr": 0.2071,
+          "sharpe": 1.146,
+          "max_drawdown": 0.2011,
+          "orders": 2312,
+          "breaker_trips": 3,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d": {
+          "final_equity": 92746.18,
+          "cagr": 0.29,
+          "sharpe": 1.4456,
+          "max_drawdown": 0.2102,
+          "orders": 3006,
+          "breaker_trips": 1,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        },
+        "delay_1d_halt": {
+          "final_equity": 92746.18,
+          "cagr": 0.29,
+          "sharpe": 1.4456,
+          "max_drawdown": 0.2102,
+          "orders": 3006,
+          "breaker_trips": 1,
+          "halt_limit_days": 0,
+          "first_halt_limit_date": null,
+          "first_halt_limit_reason": null
+        }
+      },
+      "crash": {
+        "dates": [
+          "2024-03-04",
+          "2025-07-27",
+          "2020-10-27"
+        ],
+        "exposure": [
+          0.8808100774518539,
+          0.8693929784157071,
+          0.8369584462607882
+        ],
+        "rows": [
+          {
+            "shape": "slow",
+            "label": "All protections on",
+            "avg_loss": 0.14305152685820244,
+            "worst_loss": 0.17044502863357702
+          },
+          {
+            "shape": "slow",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.14305255050175605,
+            "worst_loss": 0.17044597292139763
+          },
+          {
+            "shape": "slow",
+            "label": "Trailing stop off",
+            "avg_loss": 0.14447981080407676,
+            "worst_loss": 0.1782729036744536
+          },
+          {
+            "shape": "slow",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.1460935394477666,
+            "worst_loss": 0.17827369244275015
+          },
+          {
+            "shape": "single",
+            "label": "All protections on",
+            "avg_loss": 0.08003582517206542,
+            "worst_loss": 0.0931045711713051
+          },
+          {
+            "shape": "single",
+            "label": "Circuit breaker off",
+            "avg_loss": 0.08003628320870759,
+            "worst_loss": 0.09310508952549579
+          },
+          {
+            "shape": "single",
+            "label": "Trailing stop off",
+            "avg_loss": 0.08030762655646866,
+            "worst_loss": 0.09392462934260637
+          },
+          {
+            "shape": "single",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.08030899811852998,
+            "worst_loss": 0.0939278961457144
+          },
+          {
+            "shape": "gap",
+            "label": "All protections on",
+            "avg_loss": 0.32093945535478624,
+            "worst_loss": 0.34066209287929106
+          },
+          {
+            "shape": "gap",
+            "label": "All off (breaker, stop and hard halt)",
+            "avg_loss": 0.3273316495157732,
+            "worst_loss": 0.35317335309796394
+          }
+        ],
+        "gap_detail": [
+          {
+            "date": "2024-03-04",
+            "exposure": 0.8808,
+            "loss_from_day": 0.3407,
+            "drawdown_from_all_time_high": 0.3407,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2025-07-27",
+            "exposure": 0.8694,
+            "loss_from_day": 0.3133,
+            "drawdown_from_all_time_high": 0.3133,
+            "halt_fired": true,
+            "halt_date": "2025-07-28",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.837,
+            "loss_from_day": 0.3089,
+            "drawdown_from_all_time_high": 0.3359,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ],
+        "gap_at_baseline_dates": [
+          {
+            "date": "2025-07-27",
+            "exposure": 0.8694,
+            "loss_from_day": 0.3133,
+            "drawdown_from_all_time_high": 0.3133,
+            "halt_fired": true,
+            "halt_date": "2025-07-28",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2024-03-04",
+            "exposure": 0.8808,
+            "loss_from_day": 0.3407,
+            "drawdown_from_all_time_high": 0.3407,
+            "halt_fired": true,
+            "halt_date": "2024-03-05",
+            "halt_reason": "drawdown"
+          },
+          {
+            "date": "2020-10-27",
+            "exposure": 0.837,
+            "loss_from_day": 0.3089,
+            "drawdown_from_all_time_high": 0.3359,
+            "halt_fired": true,
+            "halt_date": "2020-10-28",
+            "halt_reason": "drawdown"
+          }
+        ]
+      },
+      "after_tax": {
+        "halt_enforced": {
+          "orders": 2306,
+          "years": 8.747,
+          "before_tax_usd": 0.2416,
+          "before_tax_dkk": 0.26,
+          "usdt_as_crypto": {
+            "kept": 0.1487,
+            "sold_at_end": 0.1472,
+            "end_kept_dkk": 203413,
+            "end_liquidated_dkk": 201071
+          },
+          "usdt_as_money": {
+            "kept": 0.1589,
+            "sold_at_end": 0.1589,
+            "end_kept_dkk": 219821,
+            "end_liquidated_dkk": 219821
+          }
+        },
+        "halt_not_enforced": {
+          "orders": 2306,
+          "years": 8.747,
+          "before_tax_usd": 0.2416,
+          "before_tax_dkk": 0.26,
+          "usdt_as_crypto": {
+            "kept": 0.1487,
+            "sold_at_end": 0.1472,
+            "end_kept_dkk": 203413,
+            "end_liquidated_dkk": 201071
+          },
+          "usdt_as_money": {
+            "kept": 0.1589,
+            "sold_at_end": 0.1589,
+            "end_kept_dkk": 219821,
+            "end_liquidated_dkk": 219821
+          }
+        }
+      },
+      "hours": {
+        "0": {
+          "cagr": 0.2417,
+          "sharpe": 1.296,
+          "max_drawdown": 0.1855,
+          "breaker_trips": 1,
+          "halt_limit_days": 0,
+          "orders": 2306
+        },
+        "4": {
+          "cagr": 0.2517,
+          "sharpe": 1.306,
+          "max_drawdown": 0.1746,
+          "breaker_trips": 0,
+          "halt_limit_days": 0,
+          "orders": 2326
+        },
+        "8": {
+          "cagr": 0.2764,
+          "sharpe": 1.4006,
+          "max_drawdown": 0.2075,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2257
+        },
+        "12": {
+          "cagr": 0.2429,
+          "sharpe": 1.2954,
+          "max_drawdown": 0.1981,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2245
+        },
+        "16": {
+          "cagr": 0.2369,
+          "sharpe": 1.2698,
+          "max_drawdown": 0.2392,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2249
+        },
+        "20": {
+          "cagr": 0.2345,
+          "sharpe": 1.2616,
+          "max_drawdown": 0.2294,
+          "breaker_trips": 2,
+          "halt_limit_days": 0,
+          "orders": 2395
+        }
+      },
+      "seconds": 92.7,
+      "hours_vs_baseline": {
+        "by_hour": {
+          "0": {
+            "cagr": 0.0782,
+            "max_drawdown": 0.0625,
+            "breaker_trips": 0.0,
+            "sharpe": -0.0236
+          },
+          "4": {
+            "cagr": 0.0839,
+            "max_drawdown": 0.0511,
+            "breaker_trips": -1.0,
+            "sharpe": -0.0093
+          },
+          "8": {
+            "cagr": 0.0908,
+            "max_drawdown": 0.068,
+            "breaker_trips": 0.0,
+            "sharpe": -0.0172
+          },
+          "12": {
+            "cagr": 0.0775,
+            "max_drawdown": 0.0635,
+            "breaker_trips": 0.0,
+            "sharpe": -0.0183
+          },
+          "16": {
+            "cagr": 0.0749,
+            "max_drawdown": 0.0681,
+            "breaker_trips": 0.0,
+            "sharpe": -0.0273
+          },
+          "20": {
+            "cagr": 0.0631,
+            "max_drawdown": 0.072,
+            "breaker_trips": 0.0,
+            "sharpe": -0.0934
+          }
+        },
+        "cagr_higher": 6,
+        "max_dd_higher": 6,
+        "trips_more": 0,
+        "sharpe_higher": 0
+      }
+    }
+  ]
+}

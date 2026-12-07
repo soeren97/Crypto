@@ -1,0 +1,2932 @@
+[
+  {
+    "experiment": "rebalance-band",
+    "stage": "all",
+    "fixed_params": {
+      "top_k": 5,
+      "trail_stop": 0.2
+    },
+    "gain_rate": 0.37,
+    "holdout_start": "2026-12-03",
+    "variants": [
+      {
+        "label": "baseline 0.25",
+        "rebalance_band": 0.25,
+        "counted_trial": false,
+        "harness": {
+          "label": "baseline 0.25",
+          "params": {
+            "trend_window": [
+              30,
+              50,
+              100,
+              150,
+              200
+            ],
+            "mom_window": [
+              20,
+              30,
+              60,
+              90,
+              120
+            ],
+            "regime_window": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "walk_forward": {
+            "cagr": 0.1815,
+            "volatility": 0.1252,
+            "sharpe": 1.394,
+            "max_drawdown": 0.1243,
+            "longest_underwater_days": 731.0,
+            "start": "2020-03-04",
+            "end": "2026-12-03",
+            "years": {
+              "2020": 0.23,
+              "2021": 0.558,
+              "2022": -0.0218,
+              "2023": 0.1621,
+              "2024": 0.2569,
+              "2025": 0.0571,
+              "2026": 0.0647
+            }
+          },
+          "full": {
+            "cagr": 0.1634,
+            "volatility": 0.1201,
+            "sharpe": 1.3192,
+            "max_drawdown": 0.123,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1454,
+              "2020": 0.3486,
+              "2021": 0.5177,
+              "2022": -0.0206,
+              "2023": 0.1666,
+              "2024": 0.2569,
+              "2025": 0.0571,
+              "2026": 0.0647
+            },
+            "orders": 2136,
+            "turnover_per_year": 7.55,
+            "fees": 1481.01,
+            "avg_invested": 0.1231
+          },
+          "full_2x_costs": {
+            "cagr": 0.1441,
+            "volatility": 0.1192,
+            "sharpe": 1.1883,
+            "max_drawdown": 0.1292,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.1387,
+              "2020": 0.3394,
+              "2021": 0.5011,
+              "2022": -0.0224,
+              "2023": 0.1587,
+              "2024": 0.1492,
+              "2025": 0.0406,
+              "2026": 0.0562
+            },
+            "orders": 2126,
+            "turnover_per_year": 7.52,
+            "fees": 2768.54
+          },
+          "full_delay_1d": {
+            "cagr": 0.1816,
+            "volatility": 0.1256,
+            "sharpe": 1.391,
+            "max_drawdown": 0.1324,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1833,
+              "2020": 0.4404,
+              "2021": 0.6732,
+              "2022": -0.0538,
+              "2023": 0.1844,
+              "2024": 0.2405,
+              "2025": 0.0402,
+              "2026": 0.0517
+            },
+            "orders": 2781,
+            "turnover_per_year": 7.73,
+            "fees": 1768.47
+          },
+          "seconds": 9.1
+        },
+        "fixed": {
+          "params": {
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "metrics": {
+            "cagr": 0.1634,
+            "volatility": 0.1201,
+            "sharpe": 1.3192,
+            "max_drawdown": 0.123,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1454,
+              "2020": 0.3486,
+              "2021": 0.5177,
+              "2022": -0.0206,
+              "2023": 0.1666,
+              "2024": 0.2569,
+              "2025": 0.0571,
+              "2026": 0.0647
+            },
+            "orders": 2136,
+            "turnover_per_year": 7.55,
+            "fees": 1481.01,
+            "avg_invested": 0.1231
+          },
+          "final_equity": 37574.29,
+          "breaker_trips": 1,
+          "holding_periods": 532,
+          "exposure": {
+            "max_single_weight": 0.2224,
+            "max_total_exposure": 0.7328,
+            "avg_invested": 0.1231
+          },
+          "orders_by_kind": {
+            "entries": 532,
+            "top_ups": 467,
+            "trims": 605,
+            "full_exits": 532,
+            "buys": 999,
+            "sells": 1137
+          },
+          "tax_37": {
+            "usdt_as_crypto": {
+              "runs": {
+                "cagr_kept": 0.1027,
+                "cagr_sold_at_end": 0.1011,
+                "end_kept_dkk": 142280.16,
+                "end_sold_dkk": 140506.62,
+                "tax_total_dkk": 74741.64,
+                "disposals_after_netting": 2020,
+                "cagr_pre_tax_dkk": 0.1807,
+                "ledger_rows": 2136,
+                "coin_sales": 1137,
+                "usdt_sales": 999,
+                "coin_sales_flagged_nettable": 524,
+                "rows_merged_by_runs": 116,
+                "gross_gains_dkk": {
+                  "coin": 356429.0,
+                  "usdt": 63266.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 170399.0,
+                  "usdt": 59489.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 9,
+                    "gains": 255.0,
+                    "losses": 557.0,
+                    "tax": -51.0
+                  },
+                  "2019": {
+                    "disposals": 159,
+                    "gains": 19864.0,
+                    "losses": 4490.0,
+                    "tax": 6182.0
+                  },
+                  "2020": {
+                    "disposals": 350,
+                    "gains": 30879.0,
+                    "losses": 20719.0,
+                    "tax": 6038.0
+                  },
+                  "2021": {
+                    "disposals": 303,
+                    "gains": 80558.0,
+                    "losses": 21864.0,
+                    "tax": 24122.0
+                  },
+                  "2022": {
+                    "disposals": 69,
+                    "gains": 9130.0,
+                    "losses": 4435.0,
+                    "tax": 2225.0
+                  },
+                  "2023": {
+                    "disposals": 309,
+                    "gains": 43203.0,
+                    "losses": 27691.0,
+                    "tax": 8785.0
+                  },
+                  "2024": {
+                    "disposals": 370,
+                    "gains": 72635.0,
+                    "losses": 33428.0,
+                    "tax": 18184.0
+                  },
+                  "2025": {
+                    "disposals": 319,
+                    "gains": 32975.0,
+                    "losses": 41947.0,
+                    "tax": 1295.0
+                  },
+                  "2026": {
+                    "disposals": 132,
+                    "gains": 23858.0,
+                    "losses": 10154.0,
+                    "tax": 6188.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1689,
+                  "2020": 0.1266,
+                  "2021": 0.5633,
+                  "2022": -0.1347,
+                  "2023": 0.1063,
+                  "2024": 0.2578,
+                  "2025": -0.1889,
+                  "2026": 0.142
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1025,
+                "cagr_sold_at_end": 0.1009,
+                "end_kept_dkk": 142029.61,
+                "end_sold_dkk": 140259.04,
+                "tax_total_dkk": 74914.3,
+                "disposals_after_netting": 2136
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            },
+            "usdt_as_money": {
+              "runs": {
+                "cagr_kept": 0.1116,
+                "cagr_sold_at_end": 0.1116,
+                "end_kept_dkk": 152710.54,
+                "end_sold_dkk": 152710.54,
+                "tax_total_dkk": 69818.46,
+                "disposals_after_netting": 1022,
+                "cagr_pre_tax_dkk": 0.1807,
+                "ledger_rows": 1137,
+                "coin_sales": 1137,
+                "usdt_sales": 0,
+                "coin_sales_flagged_nettable": 524,
+                "rows_merged_by_runs": 115,
+                "gross_gains_dkk": {
+                  "coin": 356429.0,
+                  "usdt": 0.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 170399.0,
+                  "usdt": -0.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 5,
+                    "gains": 0.0,
+                    "losses": 546.0,
+                    "tax": -142.0
+                  },
+                  "2019": {
+                    "disposals": 83,
+                    "gains": 13904.0,
+                    "losses": 4331.0,
+                    "tax": 4018.0
+                  },
+                  "2020": {
+                    "disposals": 175,
+                    "gains": 29368.0,
+                    "losses": 15255.0,
+                    "tax": 6900.0
+                  },
+                  "2021": {
+                    "disposals": 158,
+                    "gains": 74944.0,
+                    "losses": 20481.0,
+                    "tax": 22404.0
+                  },
+                  "2022": {
+                    "disposals": 36,
+                    "gains": 1814.0,
+                    "losses": 4618.0,
+                    "tax": -529.0
+                  },
+                  "2023": {
+                    "disposals": 149,
+                    "gains": 36495.0,
+                    "losses": 19152.0,
+                    "tax": 8524.0
+                  },
+                  "2024": {
+                    "disposals": 188,
+                    "gains": 70008.0,
+                    "losses": 29416.0,
+                    "tax": 18255.0
+                  },
+                  "2025": {
+                    "disposals": 160,
+                    "gains": 32245.0,
+                    "losses": 26145.0,
+                    "tax": 5133.0
+                  },
+                  "2026": {
+                    "disposals": 68,
+                    "gains": 21182.0,
+                    "losses": 9929.0,
+                    "tax": 5256.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1702,
+                  "2020": 0.1628,
+                  "2021": 0.5548,
+                  "2022": -0.1179,
+                  "2023": 0.1336,
+                  "2024": 0.2655,
+                  "2025": -0.1801,
+                  "2026": 0.113
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1114,
+                "cagr_sold_at_end": 0.1114,
+                "end_kept_dkk": 152442.65,
+                "end_sold_dkk": 152442.65,
+                "tax_total_dkk": 70006.56,
+                "disposals_after_netting": 1137
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            }
+          },
+          "full_2x_costs": {
+            "cagr": 0.1441,
+            "volatility": 0.1192,
+            "sharpe": 1.1883,
+            "max_drawdown": 0.1292,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.1387,
+              "2020": 0.3394,
+              "2021": 0.5011,
+              "2022": -0.0224,
+              "2023": 0.1587,
+              "2024": 0.1492,
+              "2025": 0.0406,
+              "2026": 0.0562
+            },
+            "orders": 2126,
+            "turnover_per_year": 7.52,
+            "fees": 2768.54
+          },
+          "full_delay_1d": {
+            "cagr": 0.1816,
+            "volatility": 0.1256,
+            "sharpe": 1.391,
+            "max_drawdown": 0.1324,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1833,
+              "2020": 0.4404,
+              "2021": 0.6732,
+              "2022": -0.0538,
+              "2023": 0.1844,
+              "2024": 0.2405,
+              "2025": 0.0402,
+              "2026": 0.0517
+            },
+            "orders": 2781,
+            "turnover_per_year": 7.73,
+            "fees": 1768.47
+          }
+        }
+      },
+      {
+        "label": "band 0.35",
+        "rebalance_band": 0.35,
+        "counted_trial": true,
+        "harness": {
+          "label": "band 0.35",
+          "params": {
+            "trend_window": [
+              30,
+              50,
+              100,
+              150,
+              200
+            ],
+            "mom_window": [
+              20,
+              30,
+              60,
+              90,
+              120
+            ],
+            "regime_window": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "walk_forward": {
+            "cagr": 0.1637,
+            "volatility": 0.1239,
+            "sharpe": 1.285,
+            "max_drawdown": 0.1209,
+            "longest_underwater_days": 759.0,
+            "start": "2020-03-04",
+            "end": "2026-12-03",
+            "years": {
+              "2020": 0.2295,
+              "2021": 0.4536,
+              "2022": -0.02,
+              "2023": 0.0783,
+              "2024": 0.2793,
+              "2025": 0.0809,
+              "2026": 0.0654
+            }
+          },
+          "full": {
+            "cagr": 0.1593,
+            "volatility": 0.1201,
+            "sharpe": 1.2903,
+            "max_drawdown": 0.1209,
+            "longest_underwater_days": 759.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1533,
+              "2020": 0.3594,
+              "2021": 0.5061,
+              "2022": -0.02,
+              "2023": 0.0783,
+              "2024": 0.2793,
+              "2025": 0.0809,
+              "2026": 0.0654
+            },
+            "orders": 1804,
+            "turnover_per_year": 6.81,
+            "fees": 1309.35,
+            "avg_invested": 0.1227
+          },
+          "full_2x_costs": {
+            "cagr": 0.1475,
+            "volatility": 0.1193,
+            "sharpe": 1.2121,
+            "max_drawdown": 0.1355,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.147,
+              "2020": 0.324,
+              "2021": 0.4897,
+              "2022": -0.0218,
+              "2023": 0.16,
+              "2024": 0.1609,
+              "2025": 0.0655,
+              "2026": 0.0582
+            },
+            "orders": 1804,
+            "turnover_per_year": 6.86,
+            "fees": 2529.35
+          },
+          "full_delay_1d": {
+            "cagr": 0.1945,
+            "volatility": 0.1263,
+            "sharpe": 1.4697,
+            "max_drawdown": 0.1304,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1743,
+              "2020": 0.4213,
+              "2021": 0.6745,
+              "2022": -0.0519,
+              "2023": 0.1753,
+              "2024": 0.3951,
+              "2025": 0.038,
+              "2026": 0.0572
+            },
+            "orders": 2388,
+            "turnover_per_year": 7.07,
+            "fees": 1658.68
+          },
+          "seconds": 7.5
+        },
+        "fixed": {
+          "params": {
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "metrics": {
+            "cagr": 0.1593,
+            "volatility": 0.1201,
+            "sharpe": 1.2903,
+            "max_drawdown": 0.1209,
+            "longest_underwater_days": 759.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1533,
+              "2020": 0.3594,
+              "2021": 0.5061,
+              "2022": -0.02,
+              "2023": 0.0783,
+              "2024": 0.2793,
+              "2025": 0.0809,
+              "2026": 0.0654
+            },
+            "orders": 1804,
+            "turnover_per_year": 6.81,
+            "fees": 1309.35,
+            "avg_invested": 0.1227
+          },
+          "final_equity": 36449.68,
+          "breaker_trips": 1,
+          "holding_periods": 529,
+          "exposure": {
+            "max_single_weight": 0.2259,
+            "max_total_exposure": 0.7178,
+            "avg_invested": 0.1227
+          },
+          "orders_by_kind": {
+            "entries": 529,
+            "top_ups": 308,
+            "trims": 438,
+            "full_exits": 529,
+            "buys": 837,
+            "sells": 967
+          },
+          "tax_37": {
+            "usdt_as_crypto": {
+              "runs": {
+                "cagr_kept": 0.1011,
+                "cagr_sold_at_end": 0.0995,
+                "end_kept_dkk": 140534.41,
+                "end_sold_dkk": 138699.65,
+                "tax_total_dkk": 71660.37,
+                "disposals_after_netting": 1701,
+                "cagr_pre_tax_dkk": 0.1766,
+                "ledger_rows": 1804,
+                "coin_sales": 967,
+                "usdt_sales": 837,
+                "coin_sales_flagged_nettable": 528,
+                "rows_merged_by_runs": 103,
+                "gross_gains_dkk": {
+                  "coin": 332532.0,
+                  "usdt": 58753.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 155154.0,
+                  "usdt": 54208.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 9,
+                    "gains": 255.0,
+                    "losses": 557.0,
+                    "tax": -51.0
+                  },
+                  "2019": {
+                    "disposals": 141,
+                    "gains": 20124.0,
+                    "losses": 4153.0,
+                    "tax": 6366.0
+                  },
+                  "2020": {
+                    "disposals": 283,
+                    "gains": 31388.0,
+                    "losses": 19731.0,
+                    "tax": 6483.0
+                  },
+                  "2021": {
+                    "disposals": 283,
+                    "gains": 79718.0,
+                    "losses": 21991.0,
+                    "tax": 23778.0
+                  },
+                  "2022": {
+                    "disposals": 64,
+                    "gains": 8703.0,
+                    "losses": 4234.0,
+                    "tax": 2119.0
+                  },
+                  "2023": {
+                    "disposals": 264,
+                    "gains": 32503.0,
+                    "losses": 26387.0,
+                    "tax": 5166.0
+                  },
+                  "2024": {
+                    "disposals": 309,
+                    "gains": 67239.0,
+                    "losses": 29239.0,
+                    "tax": 17276.0
+                  },
+                  "2025": {
+                    "disposals": 245,
+                    "gains": 33951.0,
+                    "losses": 37918.0,
+                    "tax": 2703.0
+                  },
+                  "2026": {
+                    "disposals": 103,
+                    "gains": 22631.0,
+                    "losses": 9187.0,
+                    "tax": 5985.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1769,
+                  "2020": 0.1343,
+                  "2021": 0.5465,
+                  "2022": -0.1312,
+                  "2023": 0.0237,
+                  "2024": 0.3103,
+                  "2025": -0.1671,
+                  "2026": 0.1306
+                }
+              },
+              "none": {
+                "cagr_kept": 0.101,
+                "cagr_sold_at_end": 0.0993,
+                "end_kept_dkk": 140364.75,
+                "end_sold_dkk": 138532.01,
+                "tax_total_dkk": 71777.36,
+                "disposals_after_netting": 1804
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            },
+            "usdt_as_money": {
+              "runs": {
+                "cagr_kept": 0.1098,
+                "cagr_sold_at_end": 0.1098,
+                "end_kept_dkk": 150470.97,
+                "end_sold_dkk": 150470.97,
+                "tax_total_dkk": 66625.73,
+                "disposals_after_netting": 865,
+                "cagr_pre_tax_dkk": 0.1766,
+                "ledger_rows": 967,
+                "coin_sales": 967,
+                "usdt_sales": 0,
+                "coin_sales_flagged_nettable": 528,
+                "rows_merged_by_runs": 102,
+                "gross_gains_dkk": {
+                  "coin": 332532.0,
+                  "usdt": 0.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 155154.0,
+                  "usdt": -0.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 5,
+                    "gains": 0.0,
+                    "losses": 546.0,
+                    "tax": -142.0
+                  },
+                  "2019": {
+                    "disposals": 74,
+                    "gains": 14182.0,
+                    "losses": 4071.0,
+                    "tax": 4189.0
+                  },
+                  "2020": {
+                    "disposals": 142,
+                    "gains": 30049.0,
+                    "losses": 14424.0,
+                    "tax": 7368.0
+                  },
+                  "2021": {
+                    "disposals": 149,
+                    "gains": 74093.0,
+                    "losses": 20666.0,
+                    "tax": 22041.0
+                  },
+                  "2022": {
+                    "disposals": 33,
+                    "gains": 1681.0,
+                    "losses": 4408.0,
+                    "tax": -524.0
+                  },
+                  "2023": {
+                    "disposals": 129,
+                    "gains": 25462.0,
+                    "losses": 18403.0,
+                    "tax": 4636.0
+                  },
+                  "2024": {
+                    "disposals": 156,
+                    "gains": 65449.0,
+                    "losses": 25722.0,
+                    "tax": 17528.0
+                  },
+                  "2025": {
+                    "disposals": 124,
+                    "gains": 33292.0,
+                    "losses": 22963.0,
+                    "tax": 6347.0
+                  },
+                  "2026": {
+                    "disposals": 53,
+                    "gains": 20410.0,
+                    "losses": 9115.0,
+                    "tax": 5182.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1783,
+                  "2020": 0.1703,
+                  "2021": 0.5381,
+                  "2022": -0.1144,
+                  "2023": 0.0477,
+                  "2024": 0.3187,
+                  "2025": -0.1597,
+                  "2026": 0.1038
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1096,
+                "cagr_sold_at_end": 0.1096,
+                "end_kept_dkk": 150290.66,
+                "end_sold_dkk": 150290.66,
+                "tax_total_dkk": 66752.26,
+                "disposals_after_netting": 967
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            }
+          },
+          "full_2x_costs": {
+            "cagr": 0.1475,
+            "volatility": 0.1193,
+            "sharpe": 1.2121,
+            "max_drawdown": 0.1355,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.147,
+              "2020": 0.324,
+              "2021": 0.4897,
+              "2022": -0.0218,
+              "2023": 0.16,
+              "2024": 0.1609,
+              "2025": 0.0655,
+              "2026": 0.0582
+            },
+            "orders": 1804,
+            "turnover_per_year": 6.86,
+            "fees": 2529.35
+          },
+          "full_delay_1d": {
+            "cagr": 0.1945,
+            "volatility": 0.1263,
+            "sharpe": 1.4697,
+            "max_drawdown": 0.1304,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1743,
+              "2020": 0.4213,
+              "2021": 0.6745,
+              "2022": -0.0519,
+              "2023": 0.1753,
+              "2024": 0.3951,
+              "2025": 0.038,
+              "2026": 0.0572
+            },
+            "orders": 2388,
+            "turnover_per_year": 7.07,
+            "fees": 1658.68
+          }
+        }
+      },
+      {
+        "label": "band 0.50",
+        "rebalance_band": 0.5,
+        "counted_trial": true,
+        "harness": {
+          "label": "band 0.50",
+          "params": {
+            "trend_window": [
+              30,
+              50,
+              100,
+              150,
+              200
+            ],
+            "mom_window": [
+              20,
+              30,
+              60,
+              90,
+              120
+            ],
+            "regime_window": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "top_k": 5,
+            "trail_stop": 0.3
+          },
+          "walk_forward": {
+            "cagr": 0.1863,
+            "volatility": 0.1223,
+            "sharpe": 1.4565,
+            "max_drawdown": 0.1192,
+            "longest_underwater_days": 452.0,
+            "start": "2020-03-04",
+            "end": "2026-12-03",
+            "years": {
+              "2020": 0.2234,
+              "2021": 0.5128,
+              "2022": -0.0218,
+              "2023": 0.2286,
+              "2024": 0.2933,
+              "2025": 0.0425,
+              "2026": 0.0559
+            }
+          },
+          "full": {
+            "cagr": 0.1753,
+            "volatility": 0.1171,
+            "sharpe": 1.4373,
+            "max_drawdown": 0.1192,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1276,
+              "2020": 0.4033,
+              "2021": 0.5298,
+              "2022": -0.0218,
+              "2023": 0.2286,
+              "2024": 0.2933,
+              "2025": 0.0425,
+              "2026": 0.0559
+            },
+            "orders": 1415,
+            "turnover_per_year": 5.62,
+            "fees": 1170.03,
+            "avg_invested": 0.1173
+          },
+          "full_2x_costs": {
+            "cagr": 0.1538,
+            "volatility": 0.1156,
+            "sharpe": 1.2946,
+            "max_drawdown": 0.1277,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.1233,
+              "2020": 0.3802,
+              "2021": 0.5206,
+              "2022": -0.0236,
+              "2023": 0.2116,
+              "2024": 0.1693,
+              "2025": 0.0309,
+              "2026": 0.0493
+            },
+            "orders": 1416,
+            "turnover_per_year": 5.62,
+            "fees": 2173.17
+          },
+          "full_delay_1d": {
+            "cagr": 0.1722,
+            "volatility": 0.1189,
+            "sharpe": 1.3943,
+            "max_drawdown": 0.1348,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1272,
+              "2020": 0.4195,
+              "2021": 0.5836,
+              "2022": -0.0579,
+              "2023": 0.2008,
+              "2024": 0.2467,
+              "2025": 0.0713,
+              "2026": 0.0564
+            },
+            "orders": 1877,
+            "turnover_per_year": 5.82,
+            "fees": 1214.89
+          },
+          "seconds": 7.5
+        },
+        "fixed": {
+          "params": {
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "metrics": {
+            "cagr": 0.1611,
+            "volatility": 0.1173,
+            "sharpe": 1.3313,
+            "max_drawdown": 0.1236,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1259,
+              "2020": 0.3775,
+              "2021": 0.502,
+              "2022": -0.0205,
+              "2023": 0.2195,
+              "2024": 0.1917,
+              "2025": 0.0577,
+              "2026": 0.0621
+            },
+            "orders": 1508,
+            "turnover_per_year": 6.05,
+            "fees": 1184.77,
+            "avg_invested": 0.1173
+          },
+          "final_equity": 36927.38,
+          "breaker_trips": 2,
+          "holding_periods": 532,
+          "exposure": {
+            "max_single_weight": 0.205,
+            "max_total_exposure": 0.6182,
+            "avg_invested": 0.1173
+          },
+          "orders_by_kind": {
+            "entries": 532,
+            "top_ups": 152,
+            "trims": 292,
+            "full_exits": 532,
+            "buys": 684,
+            "sells": 824
+          },
+          "tax_37": {
+            "usdt_as_crypto": {
+              "runs": {
+                "cagr_kept": 0.1045,
+                "cagr_sold_at_end": 0.1028,
+                "end_kept_dkk": 144324.69,
+                "end_sold_dkk": 142399.85,
+                "tax_total_dkk": 72188.98,
+                "disposals_after_netting": 1399,
+                "cagr_pre_tax_dkk": 0.1783,
+                "ledger_rows": 1508,
+                "coin_sales": 824,
+                "usdt_sales": 684,
+                "coin_sales_flagged_nettable": 569,
+                "rows_merged_by_runs": 109,
+                "gross_gains_dkk": {
+                  "coin": 326347.0,
+                  "usdt": 56648.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 145381.0,
+                  "usdt": 52717.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 9,
+                    "gains": 255.0,
+                    "losses": 557.0,
+                    "tax": -51.0
+                  },
+                  "2019": {
+                    "disposals": 110,
+                    "gains": 17366.0,
+                    "losses": 3126.0,
+                    "tax": 5613.0
+                  },
+                  "2020": {
+                    "disposals": 236,
+                    "gains": 28536.0,
+                    "losses": 18049.0,
+                    "tax": 5866.0
+                  },
+                  "2021": {
+                    "disposals": 227,
+                    "gains": 78108.0,
+                    "losses": 19486.0,
+                    "tax": 23834.0
+                  },
+                  "2022": {
+                    "disposals": 64,
+                    "gains": 9143.0,
+                    "losses": 4303.0,
+                    "tax": 2264.0
+                  },
+                  "2023": {
+                    "disposals": 214,
+                    "gains": 43976.0,
+                    "losses": 22508.0,
+                    "tax": 10419.0
+                  },
+                  "2024": {
+                    "disposals": 255,
+                    "gains": 61424.0,
+                    "losses": 31298.0,
+                    "tax": 14590.0
+                  },
+                  "2025": {
+                    "disposals": 195,
+                    "gains": 30871.0,
+                    "losses": 36664.0,
+                    "tax": 1890.0
+                  },
+                  "2026": {
+                    "disposals": 89,
+                    "gains": 21788.0,
+                    "losses": 8545.0,
+                    "tax": 5840.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1489,
+                  "2020": 0.1586,
+                  "2021": 0.5499,
+                  "2022": -0.1323,
+                  "2023": 0.1567,
+                  "2024": 0.1827,
+                  "2025": -0.1641,
+                  "2026": 0.1344
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1043,
+                "cagr_sold_at_end": 0.1026,
+                "end_kept_dkk": 144108.67,
+                "end_sold_dkk": 142186.71,
+                "tax_total_dkk": 72288.5,
+                "disposals_after_netting": 1508
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            },
+            "usdt_as_money": {
+              "runs": {
+                "cagr_kept": 0.1131,
+                "cagr_sold_at_end": 0.1131,
+                "end_kept_dkk": 154439.01,
+                "end_sold_dkk": 154439.01,
+                "tax_total_dkk": 67297.48,
+                "disposals_after_netting": 716,
+                "cagr_pre_tax_dkk": 0.1783,
+                "ledger_rows": 824,
+                "coin_sales": 824,
+                "usdt_sales": 0,
+                "coin_sales_flagged_nettable": 569,
+                "rows_merged_by_runs": 108,
+                "gross_gains_dkk": {
+                  "coin": 326347.0,
+                  "usdt": 0.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 145381.0,
+                  "usdt": -0.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 5,
+                    "gains": 0.0,
+                    "losses": 546.0,
+                    "tax": -142.0
+                  },
+                  "2019": {
+                    "disposals": 57,
+                    "gains": 11426.0,
+                    "losses": 3128.0,
+                    "tax": 3414.0
+                  },
+                  "2020": {
+                    "disposals": 118,
+                    "gains": 27262.0,
+                    "losses": 13094.0,
+                    "tax": 6682.0
+                  },
+                  "2021": {
+                    "disposals": 119,
+                    "gains": 73258.0,
+                    "losses": 18438.0,
+                    "tax": 22311.0
+                  },
+                  "2022": {
+                    "disposals": 33,
+                    "gains": 1674.0,
+                    "losses": 4481.0,
+                    "tax": -546.0
+                  },
+                  "2023": {
+                    "disposals": 105,
+                    "gains": 38764.0,
+                    "losses": 15525.0,
+                    "tax": 10306.0
+                  },
+                  "2024": {
+                    "disposals": 131,
+                    "gains": 59426.0,
+                    "losses": 27679.0,
+                    "tax": 14791.0
+                  },
+                  "2025": {
+                    "disposals": 102,
+                    "gains": 29867.0,
+                    "losses": 21415.0,
+                    "tax": 5483.0
+                  },
+                  "2026": {
+                    "disposals": 46,
+                    "gains": 19483.0,
+                    "losses": 8504.0,
+                    "tax": 4998.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1503,
+                  "2020": 0.1968,
+                  "2021": 0.5421,
+                  "2022": -0.1167,
+                  "2023": 0.185,
+                  "2024": 0.1894,
+                  "2025": -0.158,
+                  "2026": 0.108
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1129,
+                "cagr_sold_at_end": 0.1129,
+                "end_kept_dkk": 154227.51,
+                "end_sold_dkk": 154227.51,
+                "tax_total_dkk": 67399.87,
+                "disposals_after_netting": 824
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            }
+          },
+          "full_2x_costs": {
+            "cagr": 0.1626,
+            "volatility": 0.118,
+            "sharpe": 1.3344,
+            "max_drawdown": 0.1325,
+            "longest_underwater_days": 465.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.1207,
+              "2020": 0.361,
+              "2021": 0.4882,
+              "2022": -0.0224,
+              "2023": 0.2023,
+              "2024": 0.2802,
+              "2025": 0.0452,
+              "2026": 0.0553
+            },
+            "orders": 1507,
+            "turnover_per_year": 5.99,
+            "fees": 2324.34
+          },
+          "full_delay_1d": {
+            "cagr": 0.1707,
+            "volatility": 0.1206,
+            "sharpe": 1.366,
+            "max_drawdown": 0.1296,
+            "longest_underwater_days": 755.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1328,
+              "2020": 0.4173,
+              "2021": 0.6934,
+              "2022": -0.0582,
+              "2023": 0.1236,
+              "2024": 0.2371,
+              "2025": 0.0646,
+              "2026": 0.0555
+            },
+            "orders": 1970,
+            "turnover_per_year": 6.24,
+            "fees": 1327.31
+          }
+        },
+        "fitted": {
+          "params": {
+            "top_k": 5,
+            "trail_stop": 0.3
+          },
+          "metrics": {
+            "cagr": 0.1753,
+            "volatility": 0.1171,
+            "sharpe": 1.4373,
+            "max_drawdown": 0.1192,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1276,
+              "2020": 0.4033,
+              "2021": 0.5298,
+              "2022": -0.0218,
+              "2023": 0.2286,
+              "2024": 0.2933,
+              "2025": 0.0425,
+              "2026": 0.0559
+            },
+            "orders": 1415,
+            "turnover_per_year": 5.62,
+            "fees": 1170.03,
+            "avg_invested": 0.1173
+          },
+          "final_equity": 41066.61,
+          "breaker_trips": 0,
+          "holding_periods": 458,
+          "exposure": {
+            "max_single_weight": 0.1925,
+            "max_total_exposure": 0.6185,
+            "avg_invested": 0.1173
+          },
+          "orders_by_kind": {
+            "entries": 458,
+            "top_ups": 168,
+            "trims": 331,
+            "full_exits": 458,
+            "buys": 626,
+            "sells": 789
+          },
+          "tax_37": {
+            "usdt_as_crypto": {
+              "runs": {
+                "cagr_kept": 0.1156,
+                "cagr_sold_at_end": 0.1139,
+                "end_kept_dkk": 157551.53,
+                "end_sold_dkk": 155472.39,
+                "tax_total_dkk": 79335.86,
+                "disposals_after_netting": 1307,
+                "cagr_pre_tax_dkk": 0.1927,
+                "ledger_rows": 1415,
+                "coin_sales": 789,
+                "usdt_sales": 626,
+                "coin_sales_flagged_nettable": 495,
+                "rows_merged_by_runs": 108,
+                "gross_gains_dkk": {
+                  "coin": 351763.0,
+                  "usdt": 57783.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 142363.0,
+                  "usdt": 54688.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 9,
+                    "gains": 255.0,
+                    "losses": 557.0,
+                    "tax": -51.0
+                  },
+                  "2019": {
+                    "disposals": 99,
+                    "gains": 17178.0,
+                    "losses": 2790.0,
+                    "tax": 5630.0
+                  },
+                  "2020": {
+                    "disposals": 195,
+                    "gains": 27138.0,
+                    "losses": 14896.0,
+                    "tax": 6168.0
+                  },
+                  "2021": {
+                    "disposals": 200,
+                    "gains": 75269.0,
+                    "losses": 13991.0,
+                    "tax": 24212.0
+                  },
+                  "2022": {
+                    "disposals": 64,
+                    "gains": 10497.0,
+                    "losses": 4657.0,
+                    "tax": 2673.0
+                  },
+                  "2023": {
+                    "disposals": 220,
+                    "gains": 42193.0,
+                    "losses": 23508.0,
+                    "tax": 9499.0
+                  },
+                  "2024": {
+                    "disposals": 236,
+                    "gains": 78592.0,
+                    "losses": 30302.0,
+                    "tax": 21201.0
+                  },
+                  "2025": {
+                    "disposals": 196,
+                    "gains": 33667.0,
+                    "losses": 41145.0,
+                    "tax": 1759.0
+                  },
+                  "2026": {
+                    "disposals": 88,
+                    "gains": 23519.0,
+                    "losses": 9757.0,
+                    "tax": 6165.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1507,
+                  "2020": 0.1816,
+                  "2021": 0.5778,
+                  "2022": -0.1296,
+                  "2023": 0.162,
+                  "2024": 0.2951,
+                  "2025": -0.2028,
+                  "2026": 0.1302
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1155,
+                "cagr_sold_at_end": 0.1138,
+                "end_kept_dkk": 157423.09,
+                "end_sold_dkk": 155345.61,
+                "tax_total_dkk": 79412.9,
+                "disposals_after_netting": 1415
+              },
+              "runs_minus_none_cagr_sold": 0.0001
+            },
+            "usdt_as_money": {
+              "runs": {
+                "cagr_kept": 0.124,
+                "cagr_sold_at_end": 0.124,
+                "end_kept_dkk": 168232.84,
+                "end_sold_dkk": 168232.84,
+                "tax_total_dkk": 74884.09,
+                "disposals_after_netting": 682,
+                "cagr_pre_tax_dkk": 0.1927,
+                "ledger_rows": 789,
+                "coin_sales": 789,
+                "usdt_sales": 0,
+                "coin_sales_flagged_nettable": 495,
+                "rows_merged_by_runs": 107,
+                "gross_gains_dkk": {
+                  "coin": 351763.0,
+                  "usdt": 0.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 142363.0,
+                  "usdt": -0.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 5,
+                    "gains": 0.0,
+                    "losses": 546.0,
+                    "tax": -142.0
+                  },
+                  "2019": {
+                    "disposals": 53,
+                    "gains": 11193.0,
+                    "losses": 2793.0,
+                    "tax": 3415.0
+                  },
+                  "2020": {
+                    "disposals": 99,
+                    "gains": 26245.0,
+                    "losses": 10406.0,
+                    "tax": 7005.0
+                  },
+                  "2021": {
+                    "disposals": 110,
+                    "gains": 72369.0,
+                    "losses": 13616.0,
+                    "tax": 23236.0
+                  },
+                  "2022": {
+                    "disposals": 33,
+                    "gains": 1737.0,
+                    "losses": 4832.0,
+                    "tax": -613.0
+                  },
+                  "2023": {
+                    "disposals": 108,
+                    "gains": 36378.0,
+                    "losses": 16352.0,
+                    "tax": 9208.0
+                  },
+                  "2024": {
+                    "disposals": 126,
+                    "gains": 77200.0,
+                    "losses": 26289.0,
+                    "tax": 21729.0
+                  },
+                  "2025": {
+                    "disposals": 102,
+                    "gains": 32773.0,
+                    "losses": 23971.0,
+                    "tax": 5894.0
+                  },
+                  "2026": {
+                    "disposals": 46,
+                    "gains": 20780.0,
+                    "losses": 9756.0,
+                    "tax": 5152.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1521,
+                  "2020": 0.2202,
+                  "2021": 0.5701,
+                  "2022": -0.1183,
+                  "2023": 0.1943,
+                  "2024": 0.3028,
+                  "2025": -0.1967,
+                  "2026": 0.1023
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1239,
+                "cagr_sold_at_end": 0.1239,
+                "end_kept_dkk": 168112.29,
+                "end_sold_dkk": 168112.29,
+                "tax_total_dkk": 74961.89,
+                "disposals_after_netting": 789
+              },
+              "runs_minus_none_cagr_sold": 0.0001
+            }
+          }
+        }
+      },
+      {
+        "label": "band 0.75",
+        "rebalance_band": 0.75,
+        "counted_trial": true,
+        "harness": {
+          "label": "band 0.75",
+          "params": {
+            "trend_window": [
+              30,
+              50,
+              100,
+              150,
+              200
+            ],
+            "mom_window": [
+              20,
+              30,
+              60,
+              90,
+              120
+            ],
+            "regime_window": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "walk_forward": {
+            "cagr": 0.1681,
+            "volatility": 0.1146,
+            "sharpe": 1.4125,
+            "max_drawdown": 0.1192,
+            "longest_underwater_days": 452.0,
+            "start": "2020-03-04",
+            "end": "2026-12-03",
+            "years": {
+              "2020": 0.176,
+              "2021": 0.3755,
+              "2022": -0.0167,
+              "2023": 0.2416,
+              "2024": 0.2905,
+              "2025": 0.0404,
+              "2026": 0.0765
+            }
+          },
+          "full": {
+            "cagr": 0.1622,
+            "volatility": 0.1121,
+            "sharpe": 1.3965,
+            "max_drawdown": 0.1192,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1107,
+              "2020": 0.2739,
+              "2021": 0.5045,
+              "2022": -0.0167,
+              "2023": 0.2416,
+              "2024": 0.2905,
+              "2025": 0.0404,
+              "2026": 0.0765
+            },
+            "orders": 1215,
+            "turnover_per_year": 4.83,
+            "fees": 905.41,
+            "avg_invested": 0.1088
+          },
+          "full_2x_costs": {
+            "cagr": 0.1387,
+            "volatility": 0.1099,
+            "sharpe": 1.2357,
+            "max_drawdown": 0.1266,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.1066,
+              "2020": 0.2321,
+              "2021": 0.493,
+              "2022": -0.018,
+              "2023": 0.2274,
+              "2024": 0.1601,
+              "2025": 0.0313,
+              "2026": 0.0706
+            },
+            "orders": 1226,
+            "turnover_per_year": 4.87,
+            "fees": 1672.18
+          },
+          "full_delay_1d": {
+            "cagr": 0.1673,
+            "volatility": 0.1145,
+            "sharpe": 1.4071,
+            "max_drawdown": 0.1121,
+            "longest_underwater_days": 727.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.123,
+              "2020": 0.34,
+              "2021": 0.647,
+              "2022": -0.0385,
+              "2023": 0.2024,
+              "2024": 0.2562,
+              "2025": 0.0121,
+              "2026": 0.0705
+            },
+            "orders": 1553,
+            "turnover_per_year": 4.89,
+            "fees": 994.73
+          },
+          "seconds": 8.4
+        },
+        "fixed": {
+          "params": {
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "metrics": {
+            "cagr": 0.1622,
+            "volatility": 0.1121,
+            "sharpe": 1.3965,
+            "max_drawdown": 0.1192,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0085,
+              "2019": 0.1107,
+              "2020": 0.2739,
+              "2021": 0.5045,
+              "2022": -0.0167,
+              "2023": 0.2416,
+              "2024": 0.2905,
+              "2025": 0.0404,
+              "2026": 0.0765
+            },
+            "orders": 1215,
+            "turnover_per_year": 4.83,
+            "fees": 905.41,
+            "avg_invested": 0.1088
+          },
+          "final_equity": 37245.96,
+          "breaker_trips": 0,
+          "holding_periods": 527,
+          "exposure": {
+            "max_single_weight": 0.205,
+            "max_total_exposure": 0.5362,
+            "avg_invested": 0.1088
+          },
+          "orders_by_kind": {
+            "entries": 527,
+            "top_ups": 14,
+            "trims": 147,
+            "full_exits": 527,
+            "buys": 541,
+            "sells": 674
+          },
+          "tax_37": {
+            "usdt_as_crypto": {
+              "runs": {
+                "cagr_kept": 0.1072,
+                "cagr_sold_at_end": 0.1054,
+                "end_kept_dkk": 147503.06,
+                "end_sold_dkk": 145361.15,
+                "tax_total_dkk": 69557.03,
+                "disposals_after_netting": 1092,
+                "cagr_pre_tax_dkk": 0.1795,
+                "ledger_rows": 1215,
+                "coin_sales": 674,
+                "usdt_sales": 541,
+                "coin_sales_flagged_nettable": 643,
+                "rows_merged_by_runs": 123,
+                "gross_gains_dkk": {
+                  "coin": 298292.0,
+                  "usdt": 45696.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 111019.0,
+                  "usdt": 46727.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 9,
+                    "gains": 255.0,
+                    "losses": 557.0,
+                    "tax": -51.0
+                  },
+                  "2019": {
+                    "disposals": 90,
+                    "gains": 15932.0,
+                    "losses": 2675.0,
+                    "tax": 5200.0
+                  },
+                  "2020": {
+                    "disposals": 182,
+                    "gains": 21920.0,
+                    "losses": 16278.0,
+                    "tax": 3878.0
+                  },
+                  "2021": {
+                    "disposals": 171,
+                    "gains": 67790.0,
+                    "losses": 15105.0,
+                    "tax": 21155.0
+                  },
+                  "2022": {
+                    "disposals": 52,
+                    "gains": 6444.0,
+                    "losses": 2842.0,
+                    "tax": 1645.0
+                  },
+                  "2023": {
+                    "disposals": 171,
+                    "gains": 38673.0,
+                    "losses": 16706.0,
+                    "tax": 9965.0
+                  },
+                  "2024": {
+                    "disposals": 202,
+                    "gains": 67905.0,
+                    "losses": 25511.0,
+                    "tax": 18492.0
+                  },
+                  "2025": {
+                    "disposals": 141,
+                    "gains": 23788.0,
+                    "losses": 30438.0,
+                    "tax": 888.0
+                  },
+                  "2026": {
+                    "disposals": 74,
+                    "gains": 21788.0,
+                    "losses": 6994.0,
+                    "tax": 6243.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1335,
+                  "2020": 0.0781,
+                  "2021": 0.5742,
+                  "2022": -0.1205,
+                  "2023": 0.1829,
+                  "2024": 0.278,
+                  "2025": -0.1975,
+                  "2026": 0.1584
+                }
+              },
+              "none": {
+                "cagr_kept": 0.107,
+                "cagr_sold_at_end": 0.1052,
+                "end_kept_dkk": 147253.59,
+                "end_sold_dkk": 145114.87,
+                "tax_total_dkk": 69676.27,
+                "disposals_after_netting": 1215
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            },
+            "usdt_as_money": {
+              "runs": {
+                "cagr_kept": 0.1143,
+                "cagr_sold_at_end": 0.1143,
+                "end_kept_dkk": 156002.4,
+                "end_sold_dkk": 156002.4,
+                "tax_total_dkk": 65922.8,
+                "disposals_after_netting": 552,
+                "cagr_pre_tax_dkk": 0.1795,
+                "ledger_rows": 674,
+                "coin_sales": 674,
+                "usdt_sales": 0,
+                "coin_sales_flagged_nettable": 643,
+                "rows_merged_by_runs": 122,
+                "gross_gains_dkk": {
+                  "coin": 298292.0,
+                  "usdt": 0.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 111019.0,
+                  "usdt": -0.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 5,
+                    "gains": 0.0,
+                    "losses": 546.0,
+                    "tax": -142.0
+                  },
+                  "2019": {
+                    "disposals": 45,
+                    "gains": 10026.0,
+                    "losses": 2677.0,
+                    "tax": 3014.0
+                  },
+                  "2020": {
+                    "disposals": 89,
+                    "gains": 20624.0,
+                    "losses": 11813.0,
+                    "tax": 4559.0
+                  },
+                  "2021": {
+                    "disposals": 88,
+                    "gains": 64475.0,
+                    "losses": 14384.0,
+                    "tax": 20116.0
+                  },
+                  "2022": {
+                    "disposals": 26,
+                    "gains": 995.0,
+                    "losses": 2947.0,
+                    "tax": -398.0
+                  },
+                  "2023": {
+                    "disposals": 84,
+                    "gains": 33831.0,
+                    "losses": 12010.0,
+                    "tax": 9395.0
+                  },
+                  "2024": {
+                    "disposals": 103,
+                    "gains": 67183.0,
+                    "losses": 22270.0,
+                    "tax": 19067.0
+                  },
+                  "2025": {
+                    "disposals": 75,
+                    "gains": 22673.0,
+                    "losses": 14180.0,
+                    "tax": 4702.0
+                  },
+                  "2026": {
+                    "disposals": 37,
+                    "gains": 19937.0,
+                    "losses": 6797.0,
+                    "tax": 5609.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0686,
+                  "2019": 0.1349,
+                  "2020": 0.1132,
+                  "2021": 0.5666,
+                  "2022": -0.108,
+                  "2023": 0.2053,
+                  "2024": 0.2888,
+                  "2025": -0.1929,
+                  "2026": 0.1292
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1141,
+                "cagr_sold_at_end": 0.1141,
+                "end_kept_dkk": 155758.0,
+                "end_sold_dkk": 155758.0,
+                "tax_total_dkk": 66046.53,
+                "disposals_after_netting": 674
+              },
+              "runs_minus_none_cagr_sold": 0.0002
+            }
+          },
+          "full_2x_costs": {
+            "cagr": 0.1387,
+            "volatility": 0.1099,
+            "sharpe": 1.2357,
+            "max_drawdown": 0.1266,
+            "longest_underwater_days": 452.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0088,
+              "2019": 0.1066,
+              "2020": 0.2321,
+              "2021": 0.493,
+              "2022": -0.018,
+              "2023": 0.2274,
+              "2024": 0.1601,
+              "2025": 0.0313,
+              "2026": 0.0706
+            },
+            "orders": 1226,
+            "turnover_per_year": 4.87,
+            "fees": 1672.18
+          },
+          "full_delay_1d": {
+            "cagr": 0.1673,
+            "volatility": 0.1145,
+            "sharpe": 1.4071,
+            "max_drawdown": 0.1121,
+            "longest_underwater_days": 727.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.123,
+              "2020": 0.34,
+              "2021": 0.647,
+              "2022": -0.0385,
+              "2023": 0.2024,
+              "2024": 0.2562,
+              "2025": 0.0121,
+              "2026": 0.0705
+            },
+            "orders": 1553,
+            "turnover_per_year": 4.89,
+            "fees": 994.73
+          }
+        }
+      },
+      {
+        "label": "entry/exit only",
+        "rebalance_band": 1000000000.0,
+        "counted_trial": true,
+        "harness": {
+          "label": "entry/exit only",
+          "params": {
+            "trend_window": [
+              30,
+              50,
+              100,
+              150,
+              200
+            ],
+            "mom_window": [
+              20,
+              30,
+              60,
+              90,
+              120
+            ],
+            "regime_window": [
+              50,
+              100,
+              150,
+              200
+            ],
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "walk_forward": {
+            "cagr": 0.2073,
+            "volatility": 0.1561,
+            "sharpe": 1.2831,
+            "max_drawdown": 0.1526,
+            "longest_underwater_days": 726.0,
+            "start": "2020-03-04",
+            "end": "2026-12-03",
+            "years": {
+              "2020": 0.2007,
+              "2021": 0.5768,
+              "2022": -0.0172,
+              "2023": 0.2197,
+              "2024": 0.3611,
+              "2025": 0.0507,
+              "2026": 0.0985
+            }
+          },
+          "full": {
+            "cagr": 0.2099,
+            "volatility": 0.1626,
+            "sharpe": 1.2516,
+            "max_drawdown": 0.1526,
+            "longest_underwater_days": 722.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0095,
+              "2019": 0.1434,
+              "2020": 0.3151,
+              "2021": 0.855,
+              "2022": -0.0168,
+              "2023": 0.241,
+              "2024": 0.3611,
+              "2025": 0.0507,
+              "2026": 0.0985
+            },
+            "orders": 1056,
+            "turnover_per_year": 4.59,
+            "fees": 1108.78,
+            "avg_invested": 0.1284
+          },
+          "full_2x_costs": {
+            "cagr": 0.203,
+            "volatility": 0.1631,
+            "sharpe": 1.2127,
+            "max_drawdown": 0.1498,
+            "longest_underwater_days": 722.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0099,
+              "2019": 0.1392,
+              "2020": 0.3176,
+              "2021": 0.8392,
+              "2022": -0.0181,
+              "2023": 0.2271,
+              "2024": 0.36,
+              "2025": 0.0288,
+              "2026": 0.0929
+            },
+            "orders": 1054,
+            "turnover_per_year": 4.62,
+            "fees": 2180.68
+          },
+          "full_delay_1d": {
+            "cagr": 0.2135,
+            "volatility": 0.1561,
+            "sharpe": 1.3159,
+            "max_drawdown": 0.1596,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1503,
+              "2020": 0.4021,
+              "2021": 0.9797,
+              "2022": -0.0436,
+              "2023": 0.1587,
+              "2024": 0.3729,
+              "2025": 0.0413,
+              "2026": 0.0822
+            },
+            "orders": 1296,
+            "turnover_per_year": 4.53,
+            "fees": 1173.74
+          },
+          "seconds": 7.5
+        },
+        "fixed": {
+          "params": {
+            "top_k": 5,
+            "trail_stop": 0.2
+          },
+          "metrics": {
+            "cagr": 0.2099,
+            "volatility": 0.1626,
+            "sharpe": 1.2516,
+            "max_drawdown": 0.1526,
+            "longest_underwater_days": 722.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0095,
+              "2019": 0.1434,
+              "2020": 0.3151,
+              "2021": 0.855,
+              "2022": -0.0168,
+              "2023": 0.241,
+              "2024": 0.3611,
+              "2025": 0.0507,
+              "2026": 0.0985
+            },
+            "orders": 1056,
+            "turnover_per_year": 4.59,
+            "fees": 1108.78,
+            "avg_invested": 0.1284
+          },
+          "final_equity": 52962.76,
+          "breaker_trips": 3,
+          "holding_periods": 528,
+          "exposure": {
+            "max_single_weight": 0.3148,
+            "max_total_exposure": 0.5592,
+            "avg_invested": 0.1284
+          },
+          "orders_by_kind": {
+            "entries": 528,
+            "top_ups": 0,
+            "trims": 0,
+            "full_exits": 528,
+            "buys": 528,
+            "sells": 528
+          },
+          "tax_37": {
+            "usdt_as_crypto": {
+              "runs": {
+                "cagr_kept": 0.142,
+                "cagr_sold_at_end": 0.1403,
+                "end_kept_dkk": 193368.59,
+                "end_sold_dkk": 190833.36,
+                "tax_total_dkk": 101270.05,
+                "disposals_after_netting": 1055,
+                "cagr_pre_tax_dkk": 0.2279,
+                "ledger_rows": 1056,
+                "coin_sales": 528,
+                "usdt_sales": 528,
+                "coin_sales_flagged_nettable": 528,
+                "rows_merged_by_runs": 1,
+                "gross_gains_dkk": {
+                  "coin": 442458.0,
+                  "usdt": 57084.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 148539.0,
+                  "usdt": 59195.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 9,
+                    "gains": 255.0,
+                    "losses": 628.0,
+                    "tax": -69.0
+                  },
+                  "2019": {
+                    "disposals": 88,
+                    "gains": 18326.0,
+                    "losses": 3002.0,
+                    "tax": 6000.0
+                  },
+                  "2020": {
+                    "disposals": 177,
+                    "gains": 22246.0,
+                    "losses": 16853.0,
+                    "tax": 3849.0
+                  },
+                  "2021": {
+                    "disposals": 173,
+                    "gains": 112596.0,
+                    "losses": 22978.0,
+                    "tax": 35686.0
+                  },
+                  "2022": {
+                    "disposals": 50,
+                    "gains": 7581.0,
+                    "losses": 3248.0,
+                    "tax": 1960.0
+                  },
+                  "2023": {
+                    "disposals": 167,
+                    "gains": 41070.0,
+                    "losses": 21047.0,
+                    "tax": 9724.0
+                  },
+                  "2024": {
+                    "disposals": 190,
+                    "gains": 95563.0,
+                    "losses": 32568.0,
+                    "tax": 26891.0
+                  },
+                  "2025": {
+                    "disposals": 129,
+                    "gains": 40518.0,
+                    "losses": 39575.0,
+                    "tax": 4702.0
+                  },
+                  "2026": {
+                    "disposals": 72,
+                    "gains": 33694.0,
+                    "losses": 9520.0,
+                    "tax": 9991.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0675,
+                  "2019": 0.1671,
+                  "2020": 0.1031,
+                  "2021": 0.9573,
+                  "2022": -0.1676,
+                  "2023": 0.1827,
+                  "2024": 0.3671,
+                  "2025": -0.1989,
+                  "2026": 0.1588
+                }
+              },
+              "none": {
+                "cagr_kept": 0.142,
+                "cagr_sold_at_end": 0.1403,
+                "end_kept_dkk": 193368.59,
+                "end_sold_dkk": 190833.36,
+                "tax_total_dkk": 101270.05,
+                "disposals_after_netting": 1056
+              },
+              "runs_minus_none_cagr_sold": 0.0
+            },
+            "usdt_as_money": {
+              "runs": {
+                "cagr_kept": 0.1496,
+                "cagr_sold_at_end": 0.1496,
+                "end_kept_dkk": 204874.72,
+                "end_sold_dkk": 204874.72,
+                "tax_total_dkk": 98066.15,
+                "disposals_after_netting": 528,
+                "cagr_pre_tax_dkk": 0.2279,
+                "ledger_rows": 528,
+                "coin_sales": 528,
+                "usdt_sales": 0,
+                "coin_sales_flagged_nettable": 528,
+                "rows_merged_by_runs": 0,
+                "gross_gains_dkk": {
+                  "coin": 442458.0,
+                  "usdt": 0.0
+                },
+                "gross_losses_dkk": {
+                  "coin": 148539.0,
+                  "usdt": -0.0
+                },
+                "per_year": {
+                  "2018": {
+                    "disposals": 5,
+                    "gains": 0.0,
+                    "losses": 617.0,
+                    "tax": -160.0
+                  },
+                  "2019": {
+                    "disposals": 44,
+                    "gains": 12454.0,
+                    "losses": 3004.0,
+                    "tax": 3827.0
+                  },
+                  "2020": {
+                    "disposals": 86,
+                    "gains": 20820.0,
+                    "losses": 12353.0,
+                    "tax": 4492.0
+                  },
+                  "2021": {
+                    "disposals": 89,
+                    "gains": 108549.0,
+                    "losses": 22197.0,
+                    "tax": 34392.0
+                  },
+                  "2022": {
+                    "disposals": 25,
+                    "gains": 816.0,
+                    "losses": 3375.0,
+                    "tax": -575.0
+                  },
+                  "2023": {
+                    "disposals": 81,
+                    "gains": 34836.0,
+                    "losses": 15607.0,
+                    "tax": 8832.0
+                  },
+                  "2024": {
+                    "disposals": 95,
+                    "gains": 96026.0,
+                    "losses": 29098.0,
+                    "tax": 27964.0
+                  },
+                  "2025": {
+                    "disposals": 67,
+                    "gains": 40891.0,
+                    "losses": 18770.0,
+                    "tax": 10249.0
+                  },
+                  "2026": {
+                    "disposals": 36,
+                    "gains": 31078.0,
+                    "losses": 9434.0,
+                    "tax": 9046.0
+                  }
+                },
+                "after_tax_curve_years": {
+                  "2018": 0.0675,
+                  "2019": 0.1685,
+                  "2020": 0.1379,
+                  "2021": 0.9507,
+                  "2022": -0.1542,
+                  "2023": 0.2055,
+                  "2024": 0.3792,
+                  "2025": -0.1946,
+                  "2026": 0.1274
+                }
+              },
+              "none": {
+                "cagr_kept": 0.1496,
+                "cagr_sold_at_end": 0.1496,
+                "end_kept_dkk": 204874.72,
+                "end_sold_dkk": 204874.72,
+                "tax_total_dkk": 98066.15,
+                "disposals_after_netting": 528
+              },
+              "runs_minus_none_cagr_sold": 0.0
+            }
+          },
+          "full_2x_costs": {
+            "cagr": 0.203,
+            "volatility": 0.1631,
+            "sharpe": 1.2127,
+            "max_drawdown": 0.1498,
+            "longest_underwater_days": 722.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0099,
+              "2019": 0.1392,
+              "2020": 0.3176,
+              "2021": 0.8392,
+              "2022": -0.0181,
+              "2023": 0.2271,
+              "2024": 0.36,
+              "2025": 0.0288,
+              "2026": 0.0929
+            },
+            "orders": 1054,
+            "turnover_per_year": 4.62,
+            "fees": 2180.68
+          },
+          "full_delay_1d": {
+            "cagr": 0.2135,
+            "volatility": 0.1561,
+            "sharpe": 1.3159,
+            "max_drawdown": 0.1596,
+            "longest_underwater_days": 731.0,
+            "start": "2018-03-05",
+            "end": "2026-12-03",
+            "years": {
+              "2018": -0.0075,
+              "2019": 0.1503,
+              "2020": 0.4021,
+              "2021": 0.9797,
+              "2022": -0.0436,
+              "2023": 0.1587,
+              "2024": 0.3729,
+              "2025": 0.0413,
+              "2026": 0.0822
+            },
+            "orders": 1296,
+            "turnover_per_year": 4.53,
+            "fees": 1173.74
+          }
+        }
+      }
+    ],
+    "hours": {
+      "end_day_label": "2026-12-01",
+      "bar_cutoff": "2026-12-04 00:00:00",
+      "newest_bar_open": "2026-12-03 08:00:00",
+      "hours": {
+        "0": {
+          "baseline 0.25": {
+            "cagr": 0.1635,
+            "sharpe": 1.3196,
+            "max_drawdown": 0.123,
+            "orders": 2136,
+            "final_equity": 37574.29,
+            "orders_by_kind": {
+              "entries": 532,
+              "top_ups": 467,
+              "trims": 605,
+              "full_exits": 532,
+              "buys": 999,
+              "sells": 1137
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1008,
+              "usdt_as_money": 0.1111
+            }
+          },
+          "band 0.35": {
+            "cagr": 0.1595,
+            "sharpe": 1.2907,
+            "max_drawdown": 0.1209,
+            "orders": 1804,
+            "final_equity": 36449.68,
+            "orders_by_kind": {
+              "entries": 529,
+              "top_ups": 308,
+              "trims": 438,
+              "full_exits": 529,
+              "buys": 837,
+              "sells": 967
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.0991,
+              "usdt_as_money": 0.1092
+            }
+          },
+          "band 0.50": {
+            "cagr": 0.1612,
+            "sharpe": 1.3317,
+            "max_drawdown": 0.1236,
+            "orders": 1508,
+            "final_equity": 36927.38,
+            "orders_by_kind": {
+              "entries": 532,
+              "top_ups": 152,
+              "trims": 292,
+              "full_exits": 532,
+              "buys": 684,
+              "sells": 824
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1025,
+              "usdt_as_money": 0.1125
+            }
+          },
+          "band 0.75": {
+            "cagr": 0.1623,
+            "sharpe": 1.3969,
+            "max_drawdown": 0.1192,
+            "orders": 1215,
+            "final_equity": 37245.96,
+            "orders_by_kind": {
+              "entries": 527,
+              "top_ups": 14,
+              "trims": 147,
+              "full_exits": 527,
+              "buys": 541,
+              "sells": 674
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1051,
+              "usdt_as_money": 0.1138
+            }
+          },
+          "entry/exit only": {
+            "cagr": 0.2101,
+            "sharpe": 1.252,
+            "max_drawdown": 0.1526,
+            "orders": 1056,
+            "final_equity": 52962.76,
+            "orders_by_kind": {
+              "entries": 528,
+              "top_ups": 0,
+              "trims": 0,
+              "full_exits": 528,
+              "buys": 528,
+              "sells": 528
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.14,
+              "usdt_as_money": 0.1491
+            }
+          }
+        },
+        "4": {
+          "baseline 0.25": {
+            "cagr": 0.1678,
+            "sharpe": 1.3153,
+            "max_drawdown": 0.1235,
+            "orders": 2112,
+            "final_equity": 38816.49,
+            "orders_by_kind": {
+              "entries": 547,
+              "top_ups": 453,
+              "trims": 565,
+              "full_exits": 547,
+              "buys": 1000,
+              "sells": 1112
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1037,
+              "usdt_as_money": 0.1138
+            }
+          },
+          "band 0.35": {
+            "cagr": 0.1624,
+            "sharpe": 1.2985,
+            "max_drawdown": 0.12,
+            "orders": 1840,
+            "final_equity": 37268.07,
+            "orders_by_kind": {
+              "entries": 542,
+              "top_ups": 320,
+              "trims": 436,
+              "full_exits": 542,
+              "buys": 862,
+              "sells": 978
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1015,
+              "usdt_as_money": 0.1114
+            }
+          },
+          "band 0.50": {
+            "cagr": 0.1514,
+            "sharpe": 1.2367,
+            "max_drawdown": 0.123,
+            "orders": 1558,
+            "final_equity": 34283.12,
+            "orders_by_kind": {
+              "entries": 543,
+              "top_ups": 166,
+              "trims": 306,
+              "full_exits": 543,
+              "buys": 709,
+              "sells": 849
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.0955,
+              "usdt_as_money": 0.1054
+            }
+          },
+          "band 0.75": {
+            "cagr": 0.1435,
+            "sharpe": 1.2484,
+            "max_drawdown": 0.1282,
+            "orders": 1225,
+            "final_equity": 32295.88,
+            "orders_by_kind": {
+              "entries": 541,
+              "top_ups": 13,
+              "trims": 130,
+              "full_exits": 541,
+              "buys": 554,
+              "sells": 671
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.0929,
+              "usdt_as_money": 0.102
+            }
+          },
+          "entry/exit only": {
+            "cagr": 0.1789,
+            "sharpe": 1.154,
+            "max_drawdown": 0.128,
+            "orders": 1098,
+            "final_equity": 42160.43,
+            "orders_by_kind": {
+              "entries": 549,
+              "top_ups": 0,
+              "trims": 0,
+              "full_exits": 549,
+              "buys": 549,
+              "sells": 549
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1205,
+              "usdt_as_money": 0.1302
+            }
+          }
+        },
+        "8": {
+          "baseline 0.25": {
+            "cagr": 0.1856,
+            "sharpe": 1.4178,
+            "max_drawdown": 0.1395,
+            "orders": 2054,
+            "final_equity": 44279.91,
+            "orders_by_kind": {
+              "entries": 524,
+              "top_ups": 452,
+              "trims": 554,
+              "full_exits": 524,
+              "buys": 976,
+              "sells": 1078
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1173,
+              "usdt_as_money": 0.1272
+            }
+          },
+          "band 0.35": {
+            "cagr": 0.1822,
+            "sharpe": 1.3919,
+            "max_drawdown": 0.1445,
+            "orders": 1817,
+            "final_equity": 43189.78,
+            "orders_by_kind": {
+              "entries": 529,
+              "top_ups": 321,
+              "trims": 438,
+              "full_exits": 529,
+              "buys": 850,
+              "sells": 967
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1161,
+              "usdt_as_money": 0.1259
+            }
+          },
+          "band 0.50": {
+            "cagr": 0.1844,
+            "sharpe": 1.4316,
+            "max_drawdown": 0.1466,
+            "orders": 1504,
+            "final_equity": 43916.02,
+            "orders_by_kind": {
+              "entries": 527,
+              "top_ups": 151,
+              "trims": 299,
+              "full_exits": 527,
+              "buys": 678,
+              "sells": 826
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.119,
+              "usdt_as_money": 0.1287
+            }
+          },
+          "band 0.75": {
+            "cagr": 0.1651,
+            "sharpe": 1.3652,
+            "max_drawdown": 0.1528,
+            "orders": 1229,
+            "final_equity": 38025.39,
+            "orders_by_kind": {
+              "entries": 539,
+              "top_ups": 16,
+              "trims": 135,
+              "full_exits": 539,
+              "buys": 555,
+              "sells": 674
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1077,
+              "usdt_as_money": 0.1166
+            }
+          },
+          "entry/exit only": {
+            "cagr": 0.2105,
+            "sharpe": 1.2189,
+            "max_drawdown": 0.1782,
+            "orders": 1062,
+            "final_equity": 53137.78,
+            "orders_by_kind": {
+              "entries": 531,
+              "top_ups": 0,
+              "trims": 0,
+              "full_exits": 531,
+              "buys": 531,
+              "sells": 531
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1436,
+              "usdt_as_money": 0.1529
+            }
+          }
+        },
+        "12": {
+          "baseline 0.25": {
+            "cagr": 0.1654,
+            "sharpe": 1.3137,
+            "max_drawdown": 0.1346,
+            "orders": 2107,
+            "final_equity": 38106.31,
+            "orders_by_kind": {
+              "entries": 535,
+              "top_ups": 462,
+              "trims": 575,
+              "full_exits": 535,
+              "buys": 997,
+              "sells": 1110
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1026,
+              "usdt_as_money": 0.1124
+            }
+          },
+          "band 0.35": {
+            "cagr": 0.1628,
+            "sharpe": 1.3059,
+            "max_drawdown": 0.1402,
+            "orders": 1830,
+            "final_equity": 37380.21,
+            "orders_by_kind": {
+              "entries": 538,
+              "top_ups": 319,
+              "trims": 435,
+              "full_exits": 538,
+              "buys": 857,
+              "sells": 973
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1018,
+              "usdt_as_money": 0.1115
+            }
+          },
+          "band 0.50": {
+            "cagr": 0.1637,
+            "sharpe": 1.3342,
+            "max_drawdown": 0.1329,
+            "orders": 1524,
+            "final_equity": 37639.67,
+            "orders_by_kind": {
+              "entries": 540,
+              "top_ups": 160,
+              "trims": 284,
+              "full_exits": 540,
+              "buys": 700,
+              "sells": 824
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1042,
+              "usdt_as_money": 0.114
+            }
+          },
+          "band 0.75": {
+            "cagr": 0.1178,
+            "sharpe": 1.0851,
+            "max_drawdown": 0.143,
+            "orders": 1249,
+            "final_equity": 26473.89,
+            "orders_by_kind": {
+              "entries": 549,
+              "top_ups": 15,
+              "trims": 136,
+              "full_exits": 549,
+              "buys": 564,
+              "sells": 685
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.0758,
+              "usdt_as_money": 0.0853
+            }
+          },
+          "entry/exit only": {
+            "cagr": 0.171,
+            "sharpe": 1.1361,
+            "max_drawdown": 0.1425,
+            "orders": 1056,
+            "final_equity": 39752.95,
+            "orders_by_kind": {
+              "entries": 528,
+              "top_ups": 0,
+              "trims": 0,
+              "full_exits": 528,
+              "buys": 528,
+              "sells": 528
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1112,
+              "usdt_as_money": 0.1205
+            }
+          }
+        },
+        "16": {
+          "baseline 0.25": {
+            "cagr": 0.162,
+            "sharpe": 1.2971,
+            "max_drawdown": 0.1711,
+            "orders": 2091,
+            "final_equity": 37167.09,
+            "orders_by_kind": {
+              "entries": 529,
+              "top_ups": 471,
+              "trims": 562,
+              "full_exits": 529,
+              "buys": 1000,
+              "sells": 1091
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1007,
+              "usdt_as_money": 0.1117
+            }
+          },
+          "band 0.35": {
+            "cagr": 0.1568,
+            "sharpe": 1.2635,
+            "max_drawdown": 0.1682,
+            "orders": 1786,
+            "final_equity": 35722.03,
+            "orders_by_kind": {
+              "entries": 529,
+              "top_ups": 316,
+              "trims": 412,
+              "full_exits": 529,
+              "buys": 845,
+              "sells": 941
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.0976,
+              "usdt_as_money": 0.1084
+            }
+          },
+          "band 0.50": {
+            "cagr": 0.1608,
+            "sharpe": 1.3211,
+            "max_drawdown": 0.1401,
+            "orders": 1464,
+            "final_equity": 36809.8,
+            "orders_by_kind": {
+              "entries": 523,
+              "top_ups": 149,
+              "trims": 269,
+              "full_exits": 523,
+              "buys": 672,
+              "sells": 792
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1025,
+              "usdt_as_money": 0.113
+            }
+          },
+          "band 0.75": {
+            "cagr": 0.1327,
+            "sharpe": 1.2047,
+            "max_drawdown": 0.1353,
+            "orders": 1184,
+            "final_equity": 29727.35,
+            "orders_by_kind": {
+              "entries": 521,
+              "top_ups": 16,
+              "trims": 126,
+              "full_exits": 521,
+              "buys": 537,
+              "sells": 647
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.0855,
+              "usdt_as_money": 0.0951
+            }
+          },
+          "entry/exit only": {
+            "cagr": 0.1571,
+            "sharpe": 1.0742,
+            "max_drawdown": 0.1657,
+            "orders": 1064,
+            "final_equity": 35817.35,
+            "orders_by_kind": {
+              "entries": 532,
+              "top_ups": 0,
+              "trims": 0,
+              "full_exits": 532,
+              "buys": 532,
+              "sells": 532
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1014,
+              "usdt_as_money": 0.1109
+            }
+          }
+        },
+        "20": {
+          "baseline 0.25": {
+            "cagr": 0.1714,
+            "sharpe": 1.355,
+            "max_drawdown": 0.1574,
+            "orders": 2230,
+            "final_equity": 39854.52,
+            "orders_by_kind": {
+              "entries": 580,
+              "top_ups": 472,
+              "trims": 598,
+              "full_exits": 580,
+              "buys": 1052,
+              "sells": 1178
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1075,
+              "usdt_as_money": 0.1189
+            }
+          },
+          "band 0.35": {
+            "cagr": 0.1689,
+            "sharpe": 1.3488,
+            "max_drawdown": 0.1538,
+            "orders": 1931,
+            "final_equity": 39137.19,
+            "orders_by_kind": {
+              "entries": 581,
+              "top_ups": 317,
+              "trims": 452,
+              "full_exits": 581,
+              "buys": 898,
+              "sells": 1033
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1067,
+              "usdt_as_money": 0.118
+            }
+          },
+          "band 0.50": {
+            "cagr": 0.1649,
+            "sharpe": 1.3462,
+            "max_drawdown": 0.1443,
+            "orders": 1603,
+            "final_equity": 37966.77,
+            "orders_by_kind": {
+              "entries": 572,
+              "top_ups": 156,
+              "trims": 303,
+              "full_exits": 572,
+              "buys": 728,
+              "sells": 875
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1054,
+              "usdt_as_money": 0.1166
+            }
+          },
+          "band 0.75": {
+            "cagr": 0.1686,
+            "sharpe": 1.4733,
+            "max_drawdown": 0.1205,
+            "orders": 1323,
+            "final_equity": 39040.29,
+            "orders_by_kind": {
+              "entries": 576,
+              "top_ups": 15,
+              "trims": 156,
+              "full_exits": 576,
+              "buys": 591,
+              "sells": 732
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1099,
+              "usdt_as_money": 0.1197
+            }
+          },
+          "entry/exit only": {
+            "cagr": 0.2159,
+            "sharpe": 1.2701,
+            "max_drawdown": 0.1524,
+            "orders": 1156,
+            "final_equity": 55243.06,
+            "orders_by_kind": {
+              "entries": 578,
+              "top_ups": 0,
+              "trims": 0,
+              "full_exits": 578,
+              "buys": 578,
+              "sells": 578
+            },
+            "after_tax_37_sold": {
+              "usdt_as_crypto": 0.1478,
+              "usdt_as_money": 0.1585
+            }
+          }
+        }
+      },
+      "control_h0": {
+        "daily_1d_final": 37574.29,
+        "daily_1d_orders": 2136,
+        "shifted_h0_final": 37574.29,
+        "shifted_h0_orders": 2136
+      }
+    }
+  }
+]

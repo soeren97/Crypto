@@ -228,7 +228,7 @@ the breaker threshold.
 
 ## The audit (`analyze`)
 
-Produces a 0–100 score in six categories and a ranked list of issues, in the console and in
+Produces a 0–100 score in seven categories and a ranked list of issues, in the console and in
 `reports/report.html`. It checks, among other things:
 
 - walk-forward (out-of-sample) performance vs. fitted performance → overfitting
@@ -243,6 +243,8 @@ Produces a 0–100 score in six categories and a ranked list of issues, in the c
 - crashes injected on the days the strategy held the most → do the breaker and stops actually limit losses
 - the same walk-forward on a point-in-time coin universe that includes delisted coins → survivorship bias
 - how many method variants have been tried, and whether the result survives that (deflated Sharpe ratio)
+  → its own score, *overfitting*, kept apart from *independence from luck* so that the luck score does not
+  fall just because more ideas were tried
 - results since the design was frozen (`freeze`) → the only data not seen while designing
 - once the bot has run for two weeks: actual results vs. what the backtest says for the same days, and
   whether they fall inside what history predicts
@@ -257,7 +259,8 @@ Two files in `research/` keep track of that (keep them; they are not regenerated
 - `trials.jsonl` – each `analyze` run adds a line with a fingerprint of the method (the strategy code,
   ignoring comments, plus every setting that changes results) and its headline figures. The number of
   distinct fingerprints, plus `research.prior_trials` in the config for variants tried before the log
-  existed, is how many attempts the significance test corrects for.
+  existed, is how many attempts the significance test corrects for. Only the *overfitting* score uses this
+  count; *independence from luck* measures how concentrated the profit is and whether the edge is fading.
 - `freeze.json` – written by `python -m cryptobot freeze` once the design is final. Walk-forward results
   after that date are reported separately as the unseen test, and compared with what resampled history
   says to expect over the same number of days. Changing the method afterwards voids the holdout and the

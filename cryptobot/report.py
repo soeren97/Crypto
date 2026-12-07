@@ -12,14 +12,16 @@ from .config import REPORT_DIR
 SEV_ICON = {"critical": "&#10006;", "serious": "&#9650;", "warning": "&#9679;", "info": "&#8505;"}
 SCORE_LABEL = {
     "growth": "Growth", "steadiness": "Steadiness", "risk_control": "Risk control",
-    "robustness": "Robustness", "luck_independence": "Independence from luck", "predictive_power": "Predictive power",
+    "robustness": "Robustness", "luck_independence": "Independence from luck", "overfitting": "Overfitting",
+    "predictive_power": "Predictive power",
 }
 SCORE_HELP = {
     "growth": "Out-of-sample growth per year",
     "steadiness": "Winning months, straightness of the curve, time spent below a previous high",
     "risk_control": "Drawdown depth, worst month, chance of a losing year",
     "robustness": "Holds up out of sample, with other parameters, higher costs and late fills",
-    "luck_independence": "Not reliant on a few days, one coin, one year; statistically significant; not fading",
+    "luck_independence": "Not reliant on a few days, one coin, one year; not fading",
+    "overfitting": "Still beats the best result luck would give after counting every method variant tried (deflated Sharpe); falls as more are tried",
     "predictive_power": "Whether the score and buy filter actually forecast returns",
 }
 

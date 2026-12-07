@@ -28,7 +28,7 @@ carried by one year, and no explosion in orders (after Danish tax every sale is 
 | Threshold rebalancing BTC/ETH/cash | [rebalancing-sleeve.md](rebalancing-sleeve.md) | 4 | 1.40 | The brake it needs is the trend method's own BTC filter, so the sleeve holds coins on only 3% of the days the trend method is in cash. It adds BTC/ETH on the same signal (daily P&L correlation 0.78): more return for proportionally more risk, 2022/2025/2026 not improved, breaker trips 1 → 5. |
 | Funding rate as a warning signal | [funding-warning.md](funding-warning.md) | 4 | 1.36 | Weak premise: high funding barely precedes weak returns in this data. Funding was never high in 2022, 2025 or 2026, so it cannot help the flat years; it mostly cut 2021. Open interest (free archive from Sep 2020, BTC only) and stablecoin supply (free, but revised rather than point-in-time) could be tested but were not: they measure the same crowding. |
 | Strength relative to Bitcoin | [relative-strength-btc.md](relative-strength-btc.md) | 3 | 1.31 | Ranking against BTC barely reorders coins and has no more predictive power (rank correlation −0.037). The ETH/BTC rotation (1.22) and the equal-risk basket of all eligible coins (1.18) were clearly worse. |
-| Trading-time tranches | [tranches.md](tranches.md) | 3 | 1.46 (K=3), 1.44 (K=6) | Not adopted, a judgement call. It does what it promises: roughly the average hour's result with the "which hour" lottery removed (K=6 drawdown 14.5% against a mean single hour of 14.0%; 00:00 happened to have one of the smallest, 12.4%). It adds no return edge, needs 6x the orders (each 1/6 the size; fees +8%, tax not measured) and the live side is not built. |
+| Trading-time tranches | [tranches.md](tranches.md) | 3 | 1.46 (K=3), 1.44 (K=6) | Not adopted, a judgement call. It does what it promises: roughly the average hour's result with the "which hour" lottery removed (K=6 drawdown 14.5% against a mean single hour of 14.0%; 00:00 happened to have one of the smallest, 12.4%). It adds no return edge, needs 6x the orders (each 1/6 the size; fees +8%; after tax at 37% the split itself costs only 0.17-0.22 points a year, [tranches-tax.md](tranches-tax.md)) and the live side is not built. |
 | Donchian breakout as a second voice | [donchian-breakout.md](donchian-breakout.md) | 2 | 1.41 | The breakout share correlates 0.83 with the moving-average share, so it is not a second opinion; it mostly made the method more cautious (2.4–2.7 points less growth). Side effect worth testing on its own: 10–22% fewer orders. |
 | 4-hour candles for exits | [intraday-exits.md](intraday-exits.md) | 4 | 1.38 | No variant improves Sharpe. The best tail gain reverses with doubled costs or late fills, and about 45% of intraday stop-outs were whipsaws (re-bought higher within 30 days). |
 | Short futures in bear markets (simulation only) | [short_trend.md](short_trend.md), [short_trend_sim.py](short_trend_sim.py) | 3 | ≤1.37 combined | The short pool earned about zero with a 44–55% drawdown: it fills 2022 and 2026 but gives it back in the rebounds of 2021, 2023 and 2024. No better than holding the same money as cash, loses at 2x costs, and would give up "cannot go below zero". |
@@ -149,6 +149,46 @@ orders); only the 95 excluded names change. Since `universe.py` is a method file
 (9bef1ce88dc0 to 44935109dc9d) and the method was frozen again: the holdout now starts after 2026-12-03.
 No variant was tried, so `research.prior_trials` is unchanged; the next `analyze` logs the new fingerprint
 as one more attempt.
+
+## Follow-up: four levers measured after tax at 37% (7 December)
+
+Four agents, one worktree each, each with its variants declared and committed before running. All
+four reproduced the baseline to the cent: 37,574.29 final equity, 2,136 orders. The walk-forward figure
+is 18.15%, not 18.16%, because the harness panel now ends on 2026-12-03, adding one day in cash.
+
+The tax rules for these runs:
+- a private person
+- gains taxed at 37%, losses deducted at 26%
+- netting "runs"
+- both USDT readings, as crypto and as money
+
+**Nothing was adopted, and the method fingerprint is unchanged (44935109dc9d).**
+
+The baseline after tax: 10.3% with USDT as crypto and 11.2% with USDT as money (holdings kept at
+the end). Sold at the end, the figures are 10.1% and 11.2%.
+
+| Lever | Write-up | Counted | Result |
+|---|---|---|---|
+| Wider rebalance band | [rebalance-band.md](rebalance-band.md) | 4 | A wider band (0.35, 0.50, 0.75) cuts orders by 16-43% but the after-tax result changes by only -0.2 to +0.4 points and does not hold across hours. 0.50 has walk-forward Sharpe +0.06, but only because the refit picked a 0.3 stop; at the live parameters it gives +0.01. Entry/exit only (no resizing) lifts after tax by +3.9 points at 6 of 6 hours, but by concentrating: volatility 16.3% vs 12.0%, Sharpe lower at 6 of 6 hours, drawdown +2.8 points, and one coin reached 31% against the 25% cap. |
+| Tranches after tax | [tranches-tax.md](tranches-tax.md) | 0 (re-measurement) | The split costs 0.17-0.22 points a year after tax, mostly the 37/26 gain-loss asymmetry; six times as many sales cost nothing by themselves. K=3 and K=6 give 10.75% and 10.56% after tax, above 00:00 alone (10.21%). The six single hours range 10.21-11.90% and 00:00 is the lowest, so the hour lottery is about ten times the tranche cost. The other reasons not to adopt still stand (live side not built, 6x the sales to report). |
+| Live breaker vs backtest | [breaker-match.md](breaker-match.md) | 1 (C) | Four findings. (1) The live rule (B) costs 1.05 points a year at 00:00, almost all from one trip (19 Oct 2023). Across the six hours B minus A is -1.05, 0, -0.51, +0.04, 0 and +0.06 points: a cost of 0 to 1 point and never a real gain, coming from one or two events. (2) In exchange, a 35% fall spread over a day costs 13.2% instead of 22.5%. (3) C (halt and floor checked intraday, breaker on daily closes) equals A everywhere, because the halt was never touched in history: the worst intraday drawdown was 18.4%. (4) To make tested equal traded without voiding the holdout, change `trader.py` to A or C. Moving B into the backtest changes the fingerprint (walk-forward 16.7%, Sharpe 1.31). `breaker_match.py` only runs on branch `worktree-agent-accea5b024b01ed1a`. |
+| Higher `target_vol` | [target-vol.md](target-vol.md) | 4 | More return for proportionally more risk; at fixed parameters Sharpe is 1.29-1.39 against 1.32. After tax (USDT as crypto, holdings kept), the budgets give: 0.25: 12.9%; 0.30: 14.9%; 0.40: 17.9%, which comes from a run where the hard halt fired and trading stopped. Every variant fails the declared gap test: the worst loss over the three crash dates from a 35% one-day fall is 29.9%, 34.1% and 36.6%, past the 25% halt. The baseline itself loses 24.4% at worst in that test (22.5% on average, 73% invested). In history the halt fires at 0.30 only at the 16:00 close hour, and at 0.40 in most runs. Raising the breaker to 18% at 0.30 avoids extra trips but not the gap. |
+
+**Trial count:** 9 counted variants, so `research.prior_trials` goes from 105 to 114 (118 attempts with the
+4 logged fingerprints). The deflated Sharpe ratio falls from 85.7% to 85.1% (luck bar 0.99 to 1.00).
+
+**Noticed afterwards (post hoc, a hypothesis only):**
+- *Entry/exit only* and `target_vol` 0.25 end up at similar risk and pre-tax return: 21.0% vs 20.6% growth, 15.3% vs 14.5% drawdown.
+- After tax, entry/exit keeps about 1.3 points more: 14.0% vs 12.7%, both sold at the end.
+- So fewer resizing sales may be worth about a point after tax at matched risk.
+- It would need its own declared test, with the `max_weight` cap still enforced on winners.
+
+**Runners:** `rebalance_band.py`, `tranches_tax.py` and `target_vol.py` need `cryptobot/tranches.py` from
+`experiment/tranches` for their six-hour rows. The four worktree branches keep the code:
+- `worktree-agent-ad83bccd62b6aa304` (rebalance band)
+- `worktree-agent-a6dd4ae330cf13b16` (tranches after tax)
+- `worktree-agent-accea5b024b01ed1a` (breaker)
+- `worktree-agent-ab5fe78d25ad95eb4` (target volatility)
 
 ## Findings that matter beyond the seven ideas
 
