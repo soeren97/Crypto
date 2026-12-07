@@ -259,14 +259,25 @@ class TrancheReplay(unittest.TestCase):
         cls.first, cls.last = idx.get_loc(pd.Timestamp(START)), idx.get_loc(pd.Timestamp(END))
 
     def test_every_book_equals_its_backtest(self):
+        self._check(copy.deepcopy(self.cfg))
+
+    def test_with_a_tight_breaker(self):
+        """A 5% breaker trips in the books, so pauses, polls during a pause and resuming run too."""
+        cfg = copy.deepcopy(self.cfg)
+        cfg["risk"]["breaker_drawdown"] = 0.05
+        trips = self._check(cfg)
+        self.assertGreaterEqual(trips, 2, "the 5% breaker should trip in more than one book")
+
+    def _check(self, cfg):
         from cryptobot.tranches import run_tranches
-        live, history = replay_tranches(self.books, copy.deepcopy(self.cfg), self.params, self.first, self.last)
-        sub = dict(copy.deepcopy(self.cfg), initial_capital=float(self.cfg["initial_capital"]) / 3)
-        total_orders = 0
+        live, history = replay_tranches(self.books, copy.deepcopy(cfg), self.params, self.first, self.last)
+        sub = dict(copy.deepcopy(cfg), initial_capital=float(cfg["initial_capital"]) / 3)
+        total_orders = trips = 0
         for h, b in self.books.items():
             res, days = reference(b, sub, self.params, self.first, self.last)
             idx = b["close"].index
             total_orders += res.n_orders
+            trips += res.breaker_trips
             for t, (eq, n, fees) in live[h].items():
                 sim = float(res.equity.loc[idx[t]])
                 date = idx[t].date()
@@ -277,7 +288,7 @@ class TrancheReplay(unittest.TestCase):
         # one history entry per day: the books together, valued at 00:00 UTC as run_tranches marks them
         self.assertEqual(len(history), self.last - self.first)
         tr = run_tranches({h: {k: v.iloc[: self.last + 1] for k, v in b.items()} for h, b in self.books.items()},
-                          self.params, self.cfg, record=False, enforce_halt=True,
+                          self.params, cfg, record=False, enforce_halt=True,
                           start_date=self.books[0]["close"].index[self.first])
         # The backtest marks book 0 just before its fill at the 00:00 close, the trader writes the history
         # just after it: on a day book 0 trades, the history is lower by that trade's costs, else equal.
@@ -292,6 +303,7 @@ class TrancheReplay(unittest.TestCase):
             else:
                 self.assertAlmostEqual(gap, 0.0, delta=1e-9, msg=f"history on {d.date()}")
         self.assertGreater(traded, 5)
+        return trips
 
 
 if __name__ == "__main__":

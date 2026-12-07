@@ -137,6 +137,17 @@ def without_unconfirmed_days(panel: dict[str, pd.DataFrame], regime_coin: str) -
     return {k: v.loc[:last] for k, v in panel.items()}
 
 
+def not_yet_closed_dropped(panel: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """A tranche's panel shares the date index of the 00:00 candles, so until its own hour has
+    passed its newest row is empty (no coin has a close). That is a day still open, not a missing
+    BTC candle: drop it quietly."""
+    have = panel["close"].notna().any(axis=1).to_numpy()
+    if not len(have) or have[-1] or not have.any():
+        return panel
+    last = panel["close"].index[np.flatnonzero(have)[-1]]
+    return {k: v.loc[:last] for k, v in panel.items()}
+
+
 class Trader:
     def __init__(self, cfg: dict):
         setup_logging()
@@ -354,7 +365,7 @@ class Trader:
         else:
             # each tranche acts on its own newest closed day (no common end, unlike a backtest)
             raw = load_method_panels(cfg, update=True, common_end=False)
-            panels = {h: without_unconfirmed_days(p, regime) for h, p in raw.items()}
+            panels = {h: without_unconfirmed_days(p if h == 0 else not_yet_closed_dropped(p), regime) for h, p in raw.items()}
         self._sync_with_exchange()
         if hours == [0]:
             self._maybe_refit(panels[0])

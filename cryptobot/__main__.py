@@ -55,8 +55,8 @@ def cmd_tax(cfg, args):
 
     from .config import REPORT_DIR, STATE_DIR, active_params, write_json_atomic
     from .data import load_method_panels
-    from .tax import after_tax, backtest_with_fills
-    from .tranches import base_panel, book_fills, cagr, effective_rules, load_fx, read_trade_log
+    from .tax import after_tax, backtest_with_fills, book_fills, cagr, effective_rules, load_fx, read_trade_log
+    from .tranches import base_panel
     tax_cfg = copy.deepcopy(cfg["tax"])
     if args.gain_rate is not None:
         tax_cfg["gain_rate"] = args.gain_rate

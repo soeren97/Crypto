@@ -590,6 +590,26 @@ class Tranches(TraderHarness):
         self.assertEqual(bot.run_cycle()["action"], "wait")  # nothing new: no orders, no second history entry
         self.assertEqual(len(bot.state["history"]), 1)
 
+    def test_a_tranche_day_still_open_waits_quietly(self):
+        """Before 16:00 UTC the 16:00 book's newest row is empty: it keeps the day before, without the
+        missing-BTC warning that a real gap gets."""
+        cfg = self._cfg()
+        cut = {h: {k: v.iloc[: self.t + 1].copy() for k, v in self.panel.items()} for h in (0, 8, 16)}
+        for v in cut[16].values():
+            v.iloc[-1] = np.nan
+        p = mock.patch.object(trader_mod, "load_method_panels", lambda c, update=True, common_end=False: cut)
+        p.start()
+        self.addCleanup(p.stop)
+        broker = trader_mod.make_broker(cfg)
+        broker.prices = lambda names: {c: float(self.panel["close"][c].iloc[self.t]) for c in names}
+        bot = self.trader(cfg, broker)
+        with self.assertNoLogs("cryptobot", level="WARNING"):
+            bot.run_cycle()
+        books = bot.state["books"]
+        idx = self.panel["close"].index
+        self.assertEqual(books["0"]["last_candle"], str(idx[self.t].date()))
+        self.assertEqual(books["16"]["last_candle"], str(idx[self.t - 1].date()))
+
     def test_reconcile_lowers_every_book_in_proportion(self):
         cfg = self._cfg(live_cfg)
         ex = FakeExchange({c: float(self.panel["close"][c].iloc[self.t]) for c in self.panel["close"].columns})
