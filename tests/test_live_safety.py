@@ -349,6 +349,9 @@ class TraderCrashRecovery(TraderHarness):
         ex.step = 0.01  # coarse lot size from here on: a full sell leaves a remainder
         for c in ex.prices:
             ex.prices[c] *= 0.3
+        # only the halt acts between candles (live.intraday_limits = "halt"); the account is
+        # lightly invested, so put the halt within reach of this fall
+        bot.cfg["risk"]["halt_drawdown"] = 0.05
         self.assertEqual(bot.run_cycle()["action"], "emergency_exit")
         self.assertTrue(bot.state["units"], "test needs dust left over")
         placed = len(ex.created)
@@ -395,13 +398,53 @@ class IntradayLimits(TraderHarness):
         f = {"f": 1.0}
         bot = self._paper_bot(f)
         bot.run_cycle()
+        bot.cfg["risk"]["halt_drawdown"] = 0.05  # lightly invested account: put the halt within reach
         f["f"] = 0.3  # crash between candles
         out = bot.run_cycle()
         self.assertEqual(out["action"], "emergency_exit")
         self.assertEqual(bot.state["units"], {})
         titles = {a["title"] for a in self.alerts()}
         self.assertIn("Emergency exit", titles)
-        self.assertTrue(titles & {"Trading halted", "Circuit breaker tripped"})
+        self.assertIn("Trading halted", titles)
+        self.assertTrue(bot.state["engine"]["halted"])
+
+    def _equity_factor(self, bot, target_dd):
+        """Price factor that puts equity `target_dd` below its peak (prices of held coins only move)."""
+        st = bot.state
+        invested = st["equity"] - st["cash"]
+        self.assertGreater(invested, 0)
+        return 1.0 - target_dd * st["equity"] / invested
+
+    def test_breaker_sized_drop_between_candles_waits_for_the_close(self):
+        # rule C (default): the 12% breaker acts on daily closes only, as in the backtest
+        f = {"f": 1.0}
+        bot = self._paper_bot(f)
+        bot.run_cycle()
+        f["f"] = self._equity_factor(bot, 0.15)  # past the breaker, short of the 25% halt
+        out = bot.run_cycle()
+        self.assertEqual(out["action"], "wait")
+        self.assertTrue(bot.state["units"])
+        self.assertEqual(bot.state["engine"]["breaker_trips"], 0)
+        self.assertFalse(bot.state["engine"]["halted"])
+
+    def test_intraday_rule_all_sells_on_a_breaker_sized_drop(self):
+        f = {"f": 1.0}
+        bot = self._paper_bot(f)
+        bot.cfg["live"]["intraday_limits"] = "all"
+        bot.run_cycle()
+        f["f"] = self._equity_factor(bot, 0.15)
+        out = bot.run_cycle()
+        self.assertEqual(out["action"], "emergency_exit")
+        self.assertEqual(bot.state["engine"]["breaker_trips"], 1)
+
+    def test_intraday_rule_none_never_sells_between_candles(self):
+        f = {"f": 1.0}
+        bot = self._paper_bot(f)
+        bot.cfg["live"]["intraday_limits"] = "none"
+        bot.run_cycle()
+        f["f"] = 0.3
+        self.assertEqual(bot.run_cycle()["action"], "wait")
+        self.assertTrue(bot.state["units"])
 
 
 class GatedRecalibration(TraderHarness):

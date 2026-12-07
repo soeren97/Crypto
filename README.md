@@ -181,24 +181,31 @@ No trading system can guarantee it never loses money. What this one does guarant
   so repeated halts cannot wear it down. If equity is already at or below the floor, `resume` refuses;
   `resume --rebase` moves the floor down to 80% of current equity, and prints what that is as a share of
   the original capital (the original stays recorded in the state file and in `status`).
-- Loss limits are checked every cycle with live prices, not just once a day. Between daily candles the
-  check only *reads* the peaks: like the backtest, the high-water marks move only on daily candles, so an
-  intraday spike does not make the limits stricter than what was tested.
+- Between daily candles the hard halt and the capital floor are checked every cycle with live prices; the
+  circuit breaker acts on daily closes only, exactly as in the backtest (`live.intraday_limits = "halt"`).
+  Checking the breaker between candles too (`"all"`) cut a fall spread over one day from about 22% to 13%
+  in tests, but cost 0-1 point a year in history and made the bot trade differently from what is tested
+  ([breaker-match.md](research/experiments/breaker-match.md)). The between-candles check only *reads* the
+  peaks: the high-water marks move only on daily candles, so an intraday spike does not make the limits
+  stricter than what was tested.
 - At most `max_weight` per coin and `max_exposure` invested in total.
 
 The full-history backtest trips the circuit breaker once (May 2020; three times with doubled costs), so
 the audit injects crashes on the days the strategy held the most and measures the loss with each protection switched off in turn (see "Crash tests" in the
 report). Result so far: the trend and market filters sell before the breaker or stop fire, so the
 protections change the loss by under one percentage point (a 39% market-wide slide over six days cost
-about 9.5% with them and 10.0% without). They stay as cheap backup; live, loss limits are also checked
-every poll, which the daily backtest cannot show. A single-day gap of 35% would cost about 23% at the
+about 9.5% with them and 10.0% without). They stay as cheap backup; live, the hard halt and capital floor are also
+checked every poll, which the daily backtest cannot show. A single-day gap of 35% would cost about 23% at the
 strategy's highest historical exposure – no rule acts within a day.
 
-That intraday check makes the live bot differ a little from what is tested. Estimated on 4-hour candles
+Until December 2026 the live bot also checked the breaker between candles, which made it differ a little
+from what is tested. Estimated on 4-hour candles
 with the trader's rule (December 2026; live polls every 30 minutes, so this is an approximation), checking the breaker between daily closes costs about 1.1 points a year over the full
 history (15.2% instead of 16.3%), almost all from one extra trip on 19 October 2023. In exchange, a 35% fall
 spread across one day costs about 13% instead of 22%; a gap that happens all at once is not helped. See
-[research/experiments/intraday-exits.md](research/experiments/intraday-exits.md).
+[research/experiments/intraday-exits.md](research/experiments/intraday-exits.md). Re-measured at six close
+hours, that cost was 0 to 1 point and never a gain, so the trader now leaves the breaker to the daily close
+and keeps only the halt and floor between candles ([breaker-match.md](research/experiments/breaker-match.md)).
 
 Limits are in [config.json](config.json). A sudden gap can still carry a loss past a limit before the bot
 can sell.

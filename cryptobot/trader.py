@@ -228,6 +228,43 @@ class Trader:
             live = {}
         return np.array([live.get(c, fallback[i]) for i, c in enumerate(coins)], dtype=float)
 
+    def _intraday_limits(self, engine, equity: float) -> str:
+        """Loss limits between daily candles ("ok", "breaker" or "halt"); peaks are left alone.
+
+        live.intraday_limits:
+          "halt" (default) - only the hard halt and the capital floor are checked between
+                   candles; the circuit breaker acts on daily closes, exactly as in the backtest
+                   (research/experiments/breaker-match.md: identical results on all history, with
+                   a last-resort brake for an extreme day);
+          "all"  - the breaker is checked between candles too (stricter than what is tested:
+                   about 1 point a year at 00:00 in history, but a fall spread over a day is
+                   cut sooner);
+          "none" - nothing between candles: exactly the backtest.
+        Written here rather than in strategy.py so that the choice does not change the
+        tested method (research.METHOD_FILES)."""
+        rule = self.cfg["live"].get("intraday_limits", "halt")
+        if rule == "none":
+            return "halt" if engine.halted else "ok"
+        if rule == "all":
+            peaks = (engine.hwm, engine.breaker_peak)
+            status = engine.check_limits(equity, enforce_halt=True)
+            engine.hwm, engine.breaker_peak = peaks
+            return status
+        if rule != "halt":
+            raise ValueError(f"live.intraday_limits must be 'halt', 'all' or 'none', not {rule!r}")
+        if not engine.halted:
+            dd = 1.0 - equity / max(engine.hwm, equity) if equity > 0 else 1.0
+            if equity <= engine.floor or dd >= engine.risk["halt_drawdown"]:
+                engine.halted = True
+                engine.halt_reason = (f"equity {equity:.2f} at or below capital floor {engine.floor:.2f}"
+                                      if equity <= engine.floor
+                                      else f"drawdown {dd:.1%} from all-time high exceeded {engine.risk['halt_drawdown']:.0%} (between candles)")
+        if engine.halted:
+            return "halt"
+        # in a breaker pause everything was sold at the daily close; anything left (a partial
+        # fill) is sold now, as before
+        return "breaker" if engine.cooldown > 0 else "ok"
+
     # -- one cycle ---------------------------------------------------------------
     def run_cycle(self) -> dict | None:
         """run_once, but a failure is counted in the state file (so it also works under
@@ -311,9 +348,7 @@ class Trader:
             # not raise the reference the drawdown limits are measured from.
             px = self._now_prices(coins, last_close)
             equity = cash + float(np.nansum(np.where(units > 0, units * px, 0.0)))
-            peaks = (engine.hwm, engine.breaker_peak)
-            status = engine.check_limits(equity, enforce_halt=True)
-            engine.hwm, engine.breaker_peak = peaks
+            status = self._intraday_limits(engine, equity)
             # Leftover dust below the minimum order size cannot be sold; ignore it here or
             # every poll during a pause or halt would be an "emergency exit" that sells nothing.
             sellable = (units > 0) & (np.nan_to_num(units * px) >= max(float(cfg["live"]["min_order_value"]), 1e-9))

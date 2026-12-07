@@ -144,6 +144,10 @@ DEFAULTS: dict = {
         "max_slippage": 0.01,
         "emergency_max_slippage": 0.05,
         "alert_after_failures": 3,     # alert after this many failed cycles in a row (0 = never)
+        # Loss limits between daily candles: "halt" = only the hard halt and the capital floor
+        # (the circuit breaker acts on daily closes, as in the backtest); "all" = the breaker
+        # too (stricter than tested); "none" = nothing between candles.
+        "intraday_limits": "halt",
     },
 }
 
