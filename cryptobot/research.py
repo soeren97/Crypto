@@ -28,10 +28,11 @@ RESEARCH_DIR = ROOT / "research"
 TRIALS_PATH = RESEARCH_DIR / "trials.jsonl"
 FREEZE_PATH = RESEARCH_DIR / "freeze.json"
 # Source files whose logic decides what the backtest earns.
-METHOD_FILES = ("strategy.py", "backtest.py", "optimize.py", "universe.py")
+METHOD_FILES = ("strategy.py", "backtest.py", "optimize.py", "universe.py", "tranches.py")
 # Settings that change results (not paths, display or live-execution details).
 METHOD_KEYS = ("grid", "risk", "costs", "universe", "universe_mode", "universe_size", "universe_volume_days",
                "candidate_rank", "regime_coin", "warmup_days", "walk_forward", "cash_yield", "data_quote", "start_date",
+               "tranches",
                # with size-dependent slippage the account size changes results
                "initial_capital")
 

@@ -126,6 +126,13 @@ DEFAULTS: dict = {
             "payout_years": 1,             # profit paid out evenly over this many years at the end
         },
     },
+    # --- tranches -------------------------------------------------------------
+    # count K > 1 runs K copies of the strategy, each with 1/K of the capital, deciding on
+    # daily candles that close at different hours (K = 3: 00, 08 and 16 UTC), so the result
+    # does not hang on one arbitrary decision hour. Needs 4-hour candles (`fetch` downloads
+    # them). 1 = the single daily decision at 00:00 UTC. See research/experiments/tranches.md
+    # and tranches-tax.md.
+    "tranches": {"count": 1, "bar_hours": 4},
     "warmup_days": 200,
     "walk_forward": {"min_train_days": 730, "test_days": 180, "anchored": True, "train_days": 1095},
     # --- unattended trader ---------------------------------------------------

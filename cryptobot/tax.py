@@ -346,8 +346,10 @@ def backtest_with_fills(panel, params, cfg):
         rows.extend((day, coins[i], qty, px, paid) for i, qty, px, paid in out[2])
         return out
 
+    from .tranches import run_method  # tranches: one run_backtest per copy, all captured here
+
     with mock.patch.object(bt, "rebalance", spy):
-        res = bt.run_backtest(panel, params, cfg)
+        res = run_method(panel, params, cfg)
     if len(rows) != res.n_orders:
         raise RuntimeError(f"captured {len(rows)} orders, backtest counted {res.n_orders}; backtest.py changed?")
     return res, pd.DataFrame(rows, columns=["date", "coin", "qty", "price", "fee"])

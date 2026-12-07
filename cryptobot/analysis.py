@@ -15,13 +15,14 @@ import numpy as np
 import pandas as pd
 
 from . import research
-from .backtest import buy_and_hold, run_backtest
+from .backtest import buy_and_hold
 from .config import REPORT_DIR, STATE_DIR, active_params, write_json_atomic
-from .data import DataError, data_quality, load_panel
+from .data import DataError, data_quality, load_method_panels
 from .metrics import (bootstrap_band, compute_metrics, deflated_sharpe, drawdown, monthly_returns, objective,
                       trade_stats, yearly_returns)
 from .optimize import _hashable, _neighbours, fit
 from .strategy import compute_signals
+from .tranches import base_panel, is_books, map_books, run_method
 from .universe import load_candidates
 
 SEVERITY_ORDER = {"critical": 0, "serious": 1, "warning": 2, "info": 3}
@@ -110,7 +111,7 @@ def live_drift(panel: dict, params: dict, cfg: dict, expected_returns: np.ndarra
     sim_cfg = dict(cfg, initial_capital=float(live.iloc[0]))
     if state.get("mode") == "live":
         sim_cfg["cash_yield"] = 0.0  # live cash earns nothing unless you arrange it yourself
-    sim = run_backtest(panel, params, sim_cfg, record=False, start_date=live.index[0]).equity
+    sim = run_method(panel, params, sim_cfg, record=False, start_date=live.index[0]).equity
     sim = sim.reindex(live.index).ffill()
     out = {
         "days": len(hist), "enough": True, "mode": state.get("mode", "paper"),
@@ -195,11 +196,13 @@ def crash_scenarios(panel: dict, params: dict, cfg: dict, weights: pd.DataFrame,
     for shape, (factors, one_coin) in shapes.items():
         for day in picks:
             coins = [str(weights.loc[day].idxmax())] if one_coin else None
-            shocked = _shock(panel, day + pd.Timedelta(days=1), factors, coins)
-            sig = compute_signals(shocked, params, cfg["risk"], cfg["regime_coin"])
+            # with tranches, every copy gets the crash in its next daily candle after `day`
+            shocked = map_books(panel, lambda p: _shock(p, day + pd.Timedelta(days=1), factors,
+                                                       None if coins is None else [c for c in coins if c in p["close"]]))
+            sig = _signals(shocked, params, cfg)
             for label, p, override, halt in (variants if shape != "gap" else variants[:1] + variants[-1:]):
-                eq = run_backtest(shocked, p, cfg, signals=sig, record=False, risk_override=override,
-                                  enforce_halt=halt).equity
+                eq = run_method(shocked, p, cfg, signals=sig, record=False, risk_override=override,
+                                enforce_halt=halt).equity
                 window = eq.loc[day: day + pd.Timedelta(days=60)]
                 losses.setdefault((shape, label), []).append(float(1.0 - window.min() / window.iloc[0]))
     rows = [{"shape": shape, "label": label, "avg_loss": float(np.mean(v)), "worst_loss": float(np.max(v))}
@@ -215,16 +218,27 @@ def universe_comparison(cfg: dict, oos_start: pd.Timestamp) -> dict | None:
         return None
     alt_cfg = dict(cfg, universe_mode=alt)
     try:
-        alt_panel = load_panel(alt_cfg, update=False)
+        alt_panel = load_method_panels(alt_cfg, update=False)
     except DataError:
         return None
     eq = fit(alt_panel, alt_cfg, verbose=False, save=False, use_cache=False)["wf"]["oos_equity"].loc[oos_start:]
     m = compute_metrics(eq)
-    return {"mode": alt, "coins": int(alt_panel["close"].shape[1]), "cagr": m["cagr"],
+    return {"mode": alt, "coins": int(base_panel(alt_panel)["close"].shape[1]), "cagr": m["cagr"],
             "max_drawdown": m["max_drawdown"], "sharpe": m["sharpe"], "equity": eq}
 
 
+def _signals(panel: dict, params: dict, cfg: dict):
+    """Signals for one panel, or {hour: signals} for tranche panels."""
+    one = lambda p: compute_signals(p, params, cfg["risk"], cfg["regime_coin"])  # noqa: E731
+    return map_books(panel, one)
+
+
 def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
+    """The audit. `panel` is what data.load_method_panels returns: one panel, or {hour: panel}
+    with tranches. Figures for the method (walk-forward, full history, stress tests, crashes,
+    the holdout and the running bot) use every tranche; the coin-level diagnostics (signal
+    power, data quality, benchmarks) use the 00:00 UTC panel."""
+    p0 = base_panel(panel)
     params, model = active_params(cfg)
     risk = cfg["risk"]
     warmup = int(cfg["warmup_days"])
@@ -243,22 +257,22 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
 
     if verbose:
         print("Backtesting current parameters and running stress tests...")
-    signals = compute_signals(panel, params, risk, cfg["regime_coin"])
-    full_res = run_backtest(panel, params, cfg, signals=signals)
+    signals = _signals(panel, params, cfg)
+    full_res = run_method(panel, params, cfg, signals=signals)
     full = compute_metrics(full_res.equity)
     trades = full_res.trades
     tstats = trade_stats(trades)
     exposure = full_res.weights.sum(axis=1)
 
-    btc_eq = buy_and_hold(panel, cfg, [cfg["regime_coin"]])
-    ew_eq = buy_and_hold(panel, cfg)
+    btc_eq = buy_and_hold(p0, cfg, [cfg["regime_coin"]])
+    ew_eq = buy_and_hold(p0, cfg)
     btc_oos = btc_eq.loc[oos_eq.index[0]:]
     bench = {"btc_full": compute_metrics(btc_eq), "btc_oos": compute_metrics(btc_oos),
              "equal_weight_oos": compute_metrics(ew_eq.loc[oos_eq.index[0]:])}
 
     # ---- stress tests on the current parameters ----------------------------
     def variant(label, run_cfg=None, **kw):
-        m = compute_metrics(run_backtest(panel, params, run_cfg or cfg, signals=signals, record=False, **kw).equity)
+        m = compute_metrics(run_method(panel, params, run_cfg or cfg, signals=signals, record=False, **kw).equity)
         return {"label": label, "cagr": m["cagr"], "max_drawdown": m["max_drawdown"], "sharpe": m["sharpe"]}
 
     stress = [
@@ -277,10 +291,10 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
     else:
         stress.append(variant("What-if: idle cash earns 3% a year (not arranged by the bot)", cash_yield=0.03))
     no_stop = dict(params, trail_stop=0.0)
-    m_ns = compute_metrics(run_backtest(panel, no_stop, cfg, signals=signals, record=False).equity)
+    m_ns = compute_metrics(run_method(panel, no_stop, cfg, signals=signals, record=False).equity)
     stress.append({"label": "Trailing stops switched off", "cagr": m_ns["cagr"], "max_drawdown": m_ns["max_drawdown"], "sharpe": m_ns["sharpe"]})
     by_label = {s["label"]: s for s in stress}
-    halted_run = run_backtest(panel, params, cfg, signals=signals, record=False, enforce_halt=True)
+    halted_run = run_method(panel, params, cfg, signals=signals, record=False, enforce_halt=True)
 
     # ---- overfitting / parameter stability ----------------------------------
     names, combos = grid["names"], grid["combos"]
@@ -336,8 +350,8 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
     }
 
     mc = monte_carlo(oos_r, risk["halt_drawdown"])
-    power = signal_power(panel, signals, warmup)
-    quality = data_quality(panel)
+    power = signal_power(p0, signals[0] if is_books(panel) else signals, warmup)
+    quality = data_quality(p0)
     fingerprint = research.method_fingerprint(cfg)
     trials = research.trial_count(cfg, fingerprint)
     deflated = deflated_sharpe(oos_r[1:], trials["total"])
@@ -467,7 +481,7 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
         issue("info", "Circuit breaker costs more than it saves", f"Without it: {pct(b_off['cagr'])}/yr and {pct(b_off['max_drawdown'])} max drawdown, versus {pct(full['cagr'])}/yr and {pct(full['max_drawdown'])} with it.", "It is cheap insurance against conditions not seen in history; loosen risk.breaker_drawdown rather than removing it.")
     if float(exposure.mean()) < 0.25:
         issue("info", "Capital is mostly idle", f"On average only {pct(float(exposure.mean()))} of equity is invested (in the market {pct(float((exposure > 0.01).mean()))} of days). Returns are low relative to capital committed, by design.", "Idle cash could earn interest elsewhere; raise risk.target_vol only if you accept proportionally deeper drawdowns.")
-    listed = panel["close"].notna().idxmax()
+    listed = p0["close"].notna().idxmax()
     if mode == "fixed" and alt_universe is None:
         issue("warning", "Survivorship bias not measured", f"The universe is {len(listed)} coins that are large today; coins that were large and later collapsed are not in the test, so results are flattered by an unknown amount.", "Run `python -m cryptobot universe` once; the audit then measures the bias.")
     elif mode == "fixed":
@@ -504,7 +518,7 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
             kinds = {"daily move": "daily moves over 60%", "missing day": "missing days", "zero volume": "zero-volume days"}
             parts = [f"{len({q['coin'] for q in quality if key in q['problem']})} coins with {label}" for key, label in kinds.items()
                      if any(key in q["problem"] for q in quality)]
-            detail = f"{len(coins_hit)} of {panel['close'].shape[1]} coins: " + ", ".join(parts) + ". The full list is in analysis.json under data_quality."
+            detail = f"{len(coins_hit)} of {p0['close'].shape[1]} coins: " + ", ".join(parts) + ". The full list is in analysis.json under data_quality."
         issue("info", "Unusual candles in the price history", detail, "Extreme days are usually real in crypto, but a bad tick would distort the backtest - worth a glance.")
     if drift and drift.get("enough"):
         gap = drift["live_return"] - drift["backtest_return"]
@@ -515,7 +529,8 @@ def analyze(panel: dict, cfg: dict, verbose: bool = True) -> dict:
     issues.sort(key=lambda i: SEVERITY_ORDER[i["severity"]])
 
     result = {
-        "generated_for_data_through": str(panel["close"].index[-1].date()),
+        "generated_for_data_through": str(p0["close"].index[-1].date()),
+        "tranches": sorted(panel) if is_books(panel) else [0],
         "params": params,
         "cash_yield": cash_yield,
         "model_fitted_at": model.get("fitted_at") if model else None,

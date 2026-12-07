@@ -59,6 +59,10 @@ class H:
         self.universe = importlib.import_module("cryptobot.universe")
         self.backtest = importlib.import_module("cryptobot.backtest")
         self.metrics = importlib.import_module("cryptobot.metrics")
+        try:  # tranches (Dec 2026); older worktrees have no such module
+            self.tranches = importlib.import_module("cryptobot.tranches")
+        except ImportError:
+            self.tranches = None
         # read market data from the main checkout (data/ is gitignored, so worktrees have none)
         for mod in (self.config, self.data, self.optimize, self.universe):
             if hasattr(mod, "DATA_DIR"):
@@ -73,17 +77,29 @@ class H:
 
     @staticmethod
     def cut(panel: dict, holdout: bool = False) -> dict:
-        """The panel without the unseen period (days after the freeze's holdout_start)."""
+        """The panel without the unseen period (days after the freeze's holdout_start).
+        Works on one panel or on tranche panels ({hour: panel})."""
         end = None if holdout else holdout_start()
+        if panel and all(isinstance(k, int) for k in panel):
+            return {h: H.cut(p, holdout) for h, p in panel.items()}
         if end is None or panel["close"].index[-1] <= end:
             return panel
         return {k: v.loc[:end] for k, v in panel.items()}
 
     def panel(self, cfg: dict, holdout: bool = False) -> dict:
-        key = (cfg.get("universe_mode", "fixed"), holdout)
+        """What the configured method trades on: one panel, or {hour: panel} with tranches."""
+        key = (cfg.get("universe_mode", "fixed"), json.dumps(cfg.get("tranches")), holdout)
         if key not in self._panels:
-            self._panels[key] = self.cut(self.data.load_panel(cfg, update=False), holdout)
+            load = getattr(self.data, "load_method_panels", None)
+            raw = load(cfg, update=False) if load else self.data.load_panel(cfg, update=False)
+            self._panels[key] = self.cut(raw, holdout)
         return self._panels[key]
+
+    def run(self, panel: dict, params: dict, cfg: dict, **kw):
+        """run_backtest, or the tranche portfolio when `panel` is {hour: panel}."""
+        if self.tranches is not None:
+            return self.tranches.run_method(panel, params, cfg, **kw)
+        return self.backtest.run_backtest(panel, params, cfg, **kw)
 
     def evaluate(self, cfg: dict, label: str, panel: dict | None = None, stress: bool = True,
                  holdout: bool = False) -> dict:
@@ -101,11 +117,11 @@ class H:
             "params": params,
             "walk_forward": self._summ(wf_eq),
         }
-        full = self.backtest.run_backtest(panel, params, cfg, record=True)
+        full = self.run(panel, params, cfg, record=True)
         out["full"] = self._summ(full.equity, full)
         if stress:
-            c2 = self.backtest.run_backtest(panel, params, cfg, record=False, cost_mult=2.0)
-            d1 = self.backtest.run_backtest(panel, params, cfg, record=False, exec_delay=1)
+            c2 = self.run(panel, params, cfg, record=False, cost_mult=2.0)
+            d1 = self.run(panel, params, cfg, record=False, exec_delay=1)
             out["full_2x_costs"] = self._summ(c2.equity, c2)
             out["full_delay_1d"] = self._summ(d1.equity, d1)
         out["seconds"] = round(time.time() - t0, 1)

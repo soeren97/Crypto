@@ -21,10 +21,10 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from .backtest import run_backtest
 from .config import DATA_DIR, MODEL_PATH, write_json_atomic
 from .metrics import compute_metrics, objective
 from .strategy import compute_signals
+from .tranches import as_books, is_books, run_method
 
 SIGNAL_KEYS = ("trend_window", "mom_window", "regime_window")
 
@@ -46,12 +46,14 @@ def _hashable(v):
 
 
 def _grid_fingerprint(panel: dict, cfg: dict) -> str:
-    close = panel["close"]
     blob = json.dumps(
         {k: cfg.get(k) for k in ("grid", "risk", "costs", "universe", "universe_mode", "universe_size", "universe_volume_days",
-                                  "warmup_days", "initial_capital", "data_quote", "cash_yield")},
+                                  "warmup_days", "initial_capital", "data_quote", "cash_yield", "tranches")},
         sort_keys=True,
-    ) + f"|{close.index[-1]}|{close.shape}|{float(np.nansum(close.iloc[-1])):.6f}"
+    )
+    for h, p in sorted(as_books(panel).items()):
+        close = p["close"]
+        blob += f"|{h}|{close.index[-1]}|{close.shape}|{float(np.nansum(close.iloc[-1])):.6f}"
     return hashlib.sha1(blob.encode()).hexdigest()[:16]
 
 
@@ -67,6 +69,7 @@ def run_grid(panel: dict, cfg: dict, verbose: bool = True, use_cache: bool = Tru
         except Exception:
             pass
     names, combos = grid_combos(cfg["grid"])
+    books = as_books(panel)
     sig_cache: dict = {}
     rows = []
     index = None
@@ -74,8 +77,9 @@ def run_grid(panel: dict, cfg: dict, verbose: bool = True, use_cache: bool = Tru
         params = dict(zip(names, combo))
         sig_key = tuple(params[k] for k in SIGNAL_KEYS)
         if sig_key not in sig_cache:
-            sig_cache[sig_key] = compute_signals(panel, params, cfg["risk"], cfg["regime_coin"])
-        res = run_backtest(panel, params, cfg, signals=sig_cache[sig_key], record=False)
+            sig_cache[sig_key] = {h: compute_signals(p, params, cfg["risk"], cfg["regime_coin"]) for h, p in books.items()}
+        sig = sig_cache[sig_key]
+        res = run_method(panel, params, cfg, signals=sig if is_books(panel) else sig[0], record=False)
         index = res.equity.index
         rows.append(res.returns.to_numpy())
         if verbose and (n + 1) % 20 == 0:

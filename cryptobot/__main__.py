@@ -8,15 +8,15 @@ from .config import MODEL_PATH, active_params, load_config
 
 
 def cmd_fetch(cfg, args):
-    from .data import load_panel
+    from .data import load_method_panels
     print("Updating price history...")
-    load_panel(cfg, update=True, verbose=True)
+    load_method_panels(cfg, update=True, verbose=True, workers=8)
 
 
 def cmd_fit(cfg, args):
-    from .data import load_panel
+    from .data import load_method_panels
     from .optimize import fit
-    panel = load_panel(cfg, update=not args.offline)
+    panel = load_method_panels(cfg, update=not args.offline)
     print("Calibrating on history (first run takes about a minute)...")
     out = fit(panel, cfg)
     m, o = out["model"], out["model"]["walk_forward"]["oos_metrics"]
@@ -27,14 +27,15 @@ def cmd_fit(cfg, args):
 
 
 def cmd_backtest(cfg, args):
-    from .backtest import buy_and_hold, run_backtest
-    from .data import load_panel
+    from .backtest import buy_and_hold
+    from .data import load_method_panels
     from .metrics import compute_metrics, trade_stats
-    panel = load_panel(cfg, update=not args.offline)
+    from .tranches import base_panel, run_method
+    panel = load_method_panels(cfg, update=not args.offline)
     params, model = active_params(cfg)
-    res = run_backtest(panel, params, cfg, enforce_halt=args.enforce_halt)
+    res = run_method(panel, params, cfg, enforce_halt=args.enforce_halt)
     m, t = compute_metrics(res.equity), trade_stats(res.trades)
-    b = compute_metrics(buy_and_hold(panel, cfg, [cfg["regime_coin"]]))
+    b = compute_metrics(buy_and_hold(base_panel(panel), cfg, [cfg["regime_coin"]]))
     print(f"Parameters ({'fitted model' if model else 'defaults'}): {params}")
     print(f"Period {m['start']} -> {m['end']}  ({m['years']:.1f} years)   NOTE: in-sample for fitted parameters; see `analyze` for the honest view")
     print(f"  final equity      {res.equity.iloc[-1]:,.0f} from {cfg['initial_capital']:,.0f}")
@@ -53,8 +54,9 @@ def cmd_tax(cfg, args):
     import pandas as pd
 
     from .config import REPORT_DIR, STATE_DIR, active_params, write_json_atomic
-    from .data import load_panel
-    from .tax import after_tax, backtest_with_fills, book_fills, cagr, effective_rules, load_fx, read_trade_log
+    from .data import load_method_panels
+    from .tax import after_tax, backtest_with_fills
+    from .tranches import base_panel, book_fills, cagr, effective_rules, load_fx, read_trade_log
     tax_cfg = copy.deepcopy(cfg["tax"])
     if args.gain_rate is not None:
         tax_cfg["gain_rate"] = args.gain_rate
@@ -105,12 +107,12 @@ def cmd_tax(cfg, args):
         print(f"Every sale: {out}")
         return 0
 
-    panel = load_panel(cfg, update=not args.offline)
+    panel = load_method_panels(cfg, update=not args.offline)
     params, _ = active_params(cfg)
     res, fills = backtest_with_fills(panel, params, cfg)
     eq = res.equity
     fx = load_fx(cur, start=str((eq.index[0] - pd.Timedelta(days=10)).date()), end=eq.index[-1], update=not args.offline)
-    last = panel["close"].ffill().iloc[-1].to_dict()
+    last = base_panel(panel)["close"].ffill().iloc[-1].to_dict()
     years = (eq.index[-1] - eq.index[0]).days / 365.25
     base = after_tax(eq, fills, fx, rules, quote=quote, final_prices=last)
     t = base["table"]
@@ -183,9 +185,9 @@ def cmd_tax(cfg, args):
 
 def cmd_analyze(cfg, args):
     from .analysis import analyze, print_summary
-    from .data import load_panel
+    from .data import load_method_panels
     from .report import build_report
-    panel = load_panel(cfg, update=not args.offline)
+    panel = load_method_panels(cfg, update=not args.offline)
     out = analyze(panel, cfg)
     print_summary(out["result"])
     path = build_report(out)
@@ -228,10 +230,12 @@ def cmd_universe(cfg, args):
 
 
 def cmd_freeze(cfg, args):
-    from .data import load_panel
+    from .data import load_method_panels
     from .research import freeze, load_freeze
+    from .tranches import base_panel
     old = load_freeze()
-    panel = load_panel(cfg, update=False)
+    # with tranches: the last day label that has closed for every tranche (common_end)
+    panel = base_panel(load_method_panels(cfg, update=False))
     rec = freeze(cfg, str(panel["close"].index[-1].date()))
     if old:
         print(f"Replaced the freeze of {old['frozen_at'][:10]} (holdout from {old['holdout_start']}).")

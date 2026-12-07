@@ -160,6 +160,127 @@ def _load_dynamic(cfg: dict, update: bool, verbose: bool, now_ms: int | None = N
     return panel
 
 
+# --- intraday bars (for tranches: daily candles that close at other hours) ----------
+
+BAR_COLS = ["time", "open", "high", "low", "close", "volume", "quote_volume"]
+
+
+def bar_path(base: str, quote: str, bar_hours: int = 4) -> Path:
+    return DATA_DIR / f"intraday_{bar_hours}h" / f"{base}{quote}_{bar_hours}h.csv"
+
+
+def _fetch_bars(symbol: str, start_ms: int, now_ms: int, bar_hours: int) -> pd.DataFrame:
+    step = bar_hours * 3_600_000
+    rows: list = []
+    while start_ms + step <= now_ms:
+        batch = _get("/api/v3/klines", {"symbol": symbol, "interval": f"{bar_hours}h", "startTime": start_ms,
+                                        "endTime": now_ms - 1, "limit": 1000})
+        if not batch:
+            break
+        rows.extend(batch)
+        start_ms = int(batch[-1][0]) + step
+        if len(batch) < 1000:
+            break
+    rows = [r for r in rows if int(r[0]) + step <= now_ms]  # closed by the cutoff only
+    df = pd.DataFrame([[r[0], r[1], r[2], r[3], r[4], r[5], r[7]] for r in rows], columns=BAR_COLS)
+    df["time"] = pd.to_datetime(df["time"], unit="ms")
+    for c in BAR_COLS[1:]:
+        df[c] = df[c].astype(float)
+    return df.set_index("time")
+
+
+def load_bars(base: str, quote: str, start, update: bool = True, now_ms: int | None = None,
+              bar_hours: int = 4) -> pd.DataFrame | None:
+    """Cached intraday bars of one coin (index = bar open time, UTC), updated with every bar
+    that has closed by `now_ms`. Same conventions as load_symbol: one cutoff for all coins,
+    atomic writes, cached data kept if an update fails."""
+    now_ms = int(time.time() * 1000) if now_ms is None else int(now_ms)
+    path = bar_path(base, quote, bar_hours)
+    cached = None
+    if path.exists():
+        cached = pd.read_csv(path, parse_dates=["time"]).set_index("time")
+        cached = cached[~cached.index.duplicated(keep="last")].sort_index()
+    if not update:
+        return cached
+    step = bar_hours * 3_600_000
+    if cached is not None and len(cached):
+        start_ms = int(cached.index[-1].timestamp() * 1000) + step
+    else:
+        start_ms = int(pd.Timestamp(start).timestamp() * 1000)
+    if start_ms + step > now_ms:
+        return cached
+    try:
+        fresh = _fetch_bars(f"{base}{quote}", start_ms, now_ms, bar_hours)
+    except DataError as e:
+        if cached is not None:
+            print(f"  warning: {base}{quote} {bar_hours}h: update failed ({e}); using cached bars")
+            return cached
+        print(f"  warning: {base}{quote} {bar_hours}h: no bars ({e}); skipping")
+        return None
+    df = fresh if cached is None else pd.concat([cached, fresh])
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".csv.tmp")
+    df.to_csv(tmp)
+    tmp.replace(path)
+    return df
+
+
+def load_method_panels(cfg: dict, update: bool = True, verbose: bool = False, workers: int = 1,
+                       common_end: bool = True):
+    """The data the configured method trades on.
+
+    With `tranches.count` = 1 (the single daily decision at 00:00 UTC) this is load_panel's
+    panel. With K > 1 it is {hour: panel}, one panel per tranche, each on daily candles that
+    close at that hour UTC, built from 4-hour bars (cryptobot/tranches.py); hour 0 is the
+    exchange's daily panel itself. Daily candles and bars share one cutoff time.
+
+    `common_end` (backtests, calibration, the audit) ends every tranche on the last day label
+    that has closed for all of them, so all copies cover the same days. The live trader passes
+    False: each tranche then acts on its own newest closed day."""
+    from .tranches import tranche_hours, shifted_panel  # tranches imports backtest; keep data light
+
+    hours = tranche_hours(cfg)
+    now_ms = int(time.time() * 1000)
+    if cfg.get("universe_mode", "fixed") == "dynamic":
+        daily = _load_dynamic(cfg, update, verbose, now_ms)
+    else:
+        daily = load_panel(cfg, update, verbose)
+    if hours == [0]:
+        return daily
+    bar_hours = int(cfg.get("tranches", {}).get("bar_hours", 4))
+    quote = cfg["data_quote"]
+    from .universe import load_candidates
+    ended = set((load_candidates() or {}).get("ended", {})) if cfg.get("universe_mode") == "dynamic" else set()
+    bases = sorted({c.split("~")[0] for c in daily["close"].columns})
+
+    def one(base: str):
+        first = daily["close"][[c for c in daily["close"].columns if c.split("~")[0] == base]].first_valid_index()
+        return base, load_bars(base, quote, first, update=update and base not in ended, now_ms=now_ms, bar_hours=bar_hours)
+
+    if workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            got = list(pool.map(one, bases))
+    else:
+        got = [one(b) for b in bases]
+    bars = {b: df for b, df in got if df is not None and len(df)}
+    missing = [b for b in bases if b not in bars]
+    if missing and verbose:
+        print(f"  no {bar_hours}h bars for {len(missing)} coin(s): {', '.join(missing[:10])}{' ...' if len(missing) > 10 else ''}")
+    if cfg["regime_coin"] not in bars:
+        raise DataError(f"no {bar_hours}h bars for regime coin {cfg['regime_coin']}; run `fetch` with a network connection")
+    out = {0: daily}
+    for h in hours:
+        if h:
+            out[h] = shifted_panel(daily, bars, h, cfg, bar_hours=bar_hours, ended=ended)
+    if common_end:
+        regime = cfg["regime_coin"]
+        end = min(p["close"][regime].last_valid_index() for p in out.values())
+        out = {h: {k: v.loc[:end] for k, v in p.items()} for h, p in out.items()}
+    return out
+
+
 def latest_prices(coins: list[str], quote: str) -> dict[str, float]:
     """Current market prices (public ticker)."""
     symbols = json.dumps([f"{c}{quote}" for c in coins], separators=(",", ":"))
