@@ -22,7 +22,9 @@ switch to a point-in-time coin universe, and what is still open.
   tried; the Sharpe ratio cleared the luck threshold with 92% probability (95% wanted). *Update:* after the
   seven ideas below (23 more variants, 67 attempts) it is 89%, and 88.9% after the strategy-selector
   check (71 attempts).
-- **Seven candidate methods were tested; none was adopted** (see "Trading methods tested" below). The most
+- **Seven candidate methods were tested; none was adopted** (see "Trading methods tested" below).
+  *Update 7 December 2026: tranches (K = 3) was adopted later, after the after-tax check, and the design
+  was frozen again (see the README).* The most
   useful by-product: trading at a different hour of the day moves the walk-forward Sharpe between 1.19 and
   1.52, partly because calibration picks a different stop at each hour.
 - **Ranking coins adds nothing.** On the honest universe, momentum rank does not predict next-week returns.

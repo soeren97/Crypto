@@ -4,6 +4,7 @@
   "universe_mode": "dynamic",
   "costs": { "fee": 0.001, "slippage": 0.0005 },
   "cash_yield": 0.0,
+  "tranches": { "count": 3 },
   "risk": {
     "target_vol": 0.20,
     "max_weight": 0.25,

@@ -536,6 +536,114 @@ class Resume(TraderHarness):
         self.assertEqual(len(st["rebases"]), 1)
 
 
+class Tranches(TraderHarness):
+    """Three books (tranches at 00, 08 and 16 UTC) in one state file and one exchange account."""
+
+    def _cfg(self, base=make_cfg):
+        cfg = base()
+        cfg["tranches"] = {"count": 3, "bar_hours": 4}
+        cfg["live"]["min_order_value"] = 0.0
+        return cfg
+
+    def _books_bot(self, cfg, broker=None):
+        p = mock.patch.object(trader_mod, "load_method_panels", lambda c, update=True, common_end=False:
+                              {h: {k: v.iloc[: self.t + 1] for k, v in self.panel.items()} for h in (0, 8, 16)})
+        p.start()
+        self.addCleanup(p.stop)
+        return self.trader(cfg, broker or trader_mod.make_broker(cfg))
+
+    def test_new_state_has_one_book_per_tranche_at_a_third_of_the_capital(self):
+        st = trader_mod.load_state(self._cfg())
+        self.assertEqual(sorted(st["books"]), ["0", "16", "8"])
+        for _, b in trader_mod.state_books(st):
+            self.assertAlmostEqual(b["initial_capital"], 10000.0 / 3)
+            self.assertEqual(b["cash"], b["initial_capital"])
+            self.assertEqual(b["pending_orders"], [])
+        self.assertEqual(st["original_capital"], 10000.0)
+
+    def test_live_start_needs_the_whole_capital_on_the_exchange(self):
+        cfg = self._cfg(live_cfg)
+        ex = FakeExchange({c: float(self.panel["close"][c].iloc[self.t]) for c in self.panel["close"].columns}, cash=400.0)
+        with self.assertRaises(SystemExit) as ctx:
+            self._books_bot(cfg, LiveBroker(cfg, exchange=ex))
+        self.assertIn("initial_capital is 10000.00", str(ctx.exception))
+
+    def test_state_for_other_hours_is_refused(self):
+        st = trader_mod.load_state(make_cfg())  # a single-copy state file
+        (self.dir / "paper.json").write_text(json.dumps(st), encoding="utf-8")
+        with self.assertRaises(SystemExit) as ctx:
+            trader_mod.load_state(self._cfg())
+        self.assertIn("paper-old.json", str(ctx.exception))
+
+    def test_every_book_trades_and_a_halted_one_stays_in_cash(self):
+        cfg = self._cfg()
+        bot = self._books_bot(cfg)
+        bot.state["books"]["8"]["engine"] = {"halted": True, "halt_reason": "x"}
+        out = bot.run_cycle()
+        self.assertEqual(out["books"], {0: "rebalanced", 8: "halted", 16: "rebalanced"})
+        books = bot.state["books"]
+        self.assertTrue(books["0"]["units"])
+        self.assertEqual(books["0"]["units"], books["16"]["units"])  # same candles here, same decision
+        self.assertEqual(books["8"]["units"], {})
+        self.assertAlmostEqual(out["equity"], sum(b["equity"] for b in books.values()))
+        self.assertEqual(len(bot.state["history"]), 1)
+        self.assertEqual(bot.run_cycle()["action"], "wait")  # nothing new: no orders, no second history entry
+        self.assertEqual(len(bot.state["history"]), 1)
+
+    def test_reconcile_lowers_every_book_in_proportion(self):
+        cfg = self._cfg(live_cfg)
+        ex = FakeExchange({c: float(self.panel["close"][c].iloc[self.t]) for c in self.panel["close"].columns})
+        bot = self._books_bot(cfg, LiveBroker(cfg, exchange=ex))
+        ex.balance.update({"USDT": 400.0, "BTC": 2.0})
+        books = bot.state["books"]
+        books["0"].update(cash=300.0, units={"BTC": 1.0})
+        books["8"].update(cash=500.0, units={"BTC": 3.0, "AAA": 1.0})
+        books["16"].update(cash=0.0, units={})
+        bot._sync_with_exchange()
+        self.assertAlmostEqual(books["0"]["units"]["BTC"], 0.5)
+        self.assertAlmostEqual(books["8"]["units"]["BTC"], 1.5)
+        self.assertNotIn("AAA", books["8"]["units"])  # the account holds none
+        self.assertAlmostEqual(books["0"]["cash"], 150.0)
+        self.assertAlmostEqual(books["8"]["cash"], 250.0)
+        self.assertEqual(sum(a["title"] == "Ledger was above the exchange balance" for a in self.alerts()), 3)
+
+    def test_status_shows_every_book(self):
+        import contextlib
+        import io
+        cfg = self._cfg()
+        bot = self._books_bot(cfg)
+        bot.run_cycle()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            trader_mod.status(cfg)
+        text = buf.getvalue()
+        for h in ("00:00 UTC", "08:00 UTC", "16:00 UTC"):
+            self.assertIn(h, text)
+
+    def _halt(self, equities):
+        cfg = self._cfg()
+        st = trader_mod.load_state(cfg)
+        for h, eq in equities.items():
+            st["books"][h].update(equity=eq, engine={"halted": True, "halt_reason": "x", "hwm": 5000.0, "breaker_peak": 5000.0})
+        (self.dir / "paper.json").write_text(json.dumps(st), encoding="utf-8")
+        return cfg
+
+    def test_resume_clears_only_the_halted_books(self):
+        cfg = self._halt({"8": 3000.0})  # floor is 80% of 3333 = 2667
+        self.assertEqual(trader_mod.resume(cfg), 0)
+        st = json.loads((self.dir / "paper.json").read_text(encoding="utf-8"))
+        self.assertFalse(st["books"]["8"]["engine"]["halted"])
+        self.assertEqual(st["books"]["8"]["engine"]["hwm"], 3000.0)
+        self.assertEqual(st["books"]["0"]["engine"], {})  # untouched
+
+    def test_resume_is_all_or_nothing(self):
+        cfg = self._halt({"8": 3000.0, "16": 2500.0})  # 16 is below its floor
+        self.assertEqual(trader_mod.resume(cfg), 1)
+        st = json.loads((self.dir / "paper.json").read_text(encoding="utf-8"))
+        self.assertTrue(st["books"]["8"]["engine"]["halted"])
+        self.assertTrue(st["books"]["16"]["engine"]["halted"])
+
+
 class SingleInstance(TraderHarness):
     def test_second_lock_is_refused_until_released(self):
         first = RunLock(self.dir / "run.lock").acquire()

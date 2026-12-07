@@ -3,6 +3,12 @@
 State (cash, holdings, risk state, equity history, journal of orders in flight)
 lives in state/<mode>.json and is rewritten atomically after every order and at
 the end of every cycle, so the bot can be stopped and restarted at any time.
+
+With tranches (`tranches.count` K > 1) the state holds one *book* per tranche under
+"books" ({"0": ..., "8": ..., "16": ...}): each is exactly the single-copy state
+(cash, holdings, risk state, journal) at 1/K of the capital, deciding on its own daily
+candle (closing at 00, 08 or 16 UTC), with its own loss limits, as in the backtest
+(tranches.run_tranches). The equity history is the sum of the books.
 """
 from __future__ import annotations
 
@@ -22,10 +28,11 @@ from .config import MODEL_PATH, STATE_DIR, active_params, write_json_atomic
 # fee_value: all fees valued in the quote currency; fee_detail: "COIN:amount;..." as charged
 TRADE_LOG_COLUMNS = ["time_utc", "mode", "coin", "side", "quantity", "price", "quote", "quote_amount",
                      "fee_value", "fee_detail", "order_id", "client_order_id"]
-from .data import load_panel
+from .data import load_method_panels, load_panel
 from .optimize import fit
 from .runlock import AlreadyRunning, RunLock
 from .strategy import Engine, compute_signals, impact_factors, return_window
+from .tranches import tranche_hours
 
 log = logging.getLogger("cryptobot")
 
@@ -50,26 +57,52 @@ def state_path(mode: str):
     return STATE_DIR / f"{mode}.json"
 
 
+def _new_book(capital: float) -> dict:
+    return {"initial_capital": capital, "original_capital": capital, "cash": capital, "units": {},
+            "engine": {}, "last_candle": None, "pending_orders": []}
+
+
 def load_state(cfg: dict) -> dict:
     path = state_path(cfg["live"]["mode"])
+    hours = tranche_hours(cfg)
     if path.exists():
         st = json.loads(path.read_text(encoding="utf-8"))
+        have = sorted(int(h) for h in st["books"]) if "books" in st else [0]
+        if have != hours:
+            raise SystemExit(
+                f"{path} was written for decision hour(s) {have} UTC but the config trades {hours} "
+                f"(tranches.count). Close the positions of the old setup, rename the file "
+                f"(e.g. {path.stem}-old.json) and start again.")
     else:
+        capital = float(cfg["initial_capital"])
         st = {
             "mode": cfg["live"]["mode"],
             "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "initial_capital": float(cfg["initial_capital"]),
-            "cash": float(cfg["initial_capital"]),
-            "units": {},
-            "engine": {},
-            "last_candle": None,
+            "initial_capital": capital,
             "history": [],
         }
+        if hours == [0]:
+            st.update({"cash": capital, "units": {}, "engine": {}, "last_candle": None})
+        else:
+            st["books"] = {str(h): _new_book(capital / len(hours)) for h in hours}
     # initial_capital is what the capital floor is measured from; original_capital never changes.
     st.setdefault("original_capital", st["initial_capital"])
-    st.setdefault("pending_orders", [])
     st.setdefault("failed_cycles", 0)
+    for _, book in state_books(st):
+        book.setdefault("original_capital", book["initial_capital"])
+        book.setdefault("pending_orders", [])
     return st
+
+
+def state_books(st: dict) -> list[tuple[int, dict]]:
+    """(hour, book) pairs: the state itself for a single copy, else each tranche's book."""
+    if "books" in st:
+        return [(int(h), st["books"][h]) for h in sorted(st["books"], key=int)]
+    return [(0, st)]
+
+
+def book_equity(book: dict) -> float:
+    return float(book.get("equity", book["cash"]))
 
 
 def refit_gate(model: dict, cfg: dict) -> tuple[bool, str]:
@@ -115,8 +148,8 @@ class Trader:
         self.trading: set = set()
         if not state_path(self.mode).exists() and self.mode == "live":
             have = self.broker.available_cash()
-            if have is not None and have < self.state["cash"]:
-                raise SystemExit(f"Exchange has {have:.2f} {cfg['live']['trade_quote']} free but initial_capital is {self.state['cash']:.2f}. Lower initial_capital in config.json.")
+            if have is not None and have < sum(b["cash"] for _, b in state_books(self.state)):
+                raise SystemExit(f"Exchange has {have:.2f} {cfg['live']['trade_quote']} free but initial_capital is {self.state['initial_capital']:.2f}. Lower initial_capital in config.json.")
 
     # -- helpers ---------------------------------------------------------------
     def _save(self) -> None:
@@ -125,11 +158,11 @@ class Trader:
     def _alert(self, level: str, title: str, detail: str = "") -> None:
         alerts.send(level, title, detail, mode=self.mode, directory=STATE_DIR)
 
-    def _checkpoint(self, coins):
+    def _checkpoint(self, book, coins):
         """Saves cash and holdings after every order (used by the live broker)."""
         def save(cash, units):
-            self.state["cash"] = float(cash)
-            self.state["units"] = {c: float(u) for c, u in zip(coins, units) if u > 0}
+            book["cash"] = float(cash)
+            book["units"] = {c: float(u) for c, u in zip(coins, units) if u > 0}
             self._save()
         return save
 
@@ -168,18 +201,40 @@ class Trader:
             self._alert("warning", "Order problem", p)
 
     def _sync_with_exchange(self) -> None:
-        """Live only: books orders an interrupted cycle left behind, then caps the ledger at real balances."""
-        st = self.state
-        if st["pending_orders"]:
-            notes, fills = self.broker.resolve_pending(st)
-            self._save()
-            self._log_trades(fills)
-            self._report_broker_problems()
-            for n in notes:
-                self._alert("warning", "Order from an interrupted cycle", n)
-            if st["pending_orders"]:
-                raise RuntimeError(f"{len(st['pending_orders'])} order(s) from an earlier cycle could not be checked; not trading until they can")
-        notes = self.broker.reconcile(st)
+        """Live only: books orders an interrupted cycle left behind, then caps the ledger at real balances.
+        With tranches the books share one exchange account: their sum is what is checked."""
+        books = [b for _, b in state_books(self.state)]
+        for book in books:
+            if book["pending_orders"]:
+                notes, fills = self.broker.resolve_pending(book)
+                self._save()
+                self._log_trades(fills)
+                self._report_broker_problems()
+                for n in notes:
+                    self._alert("warning", "Order from an interrupted cycle", n)
+        left = sum(len(b["pending_orders"]) for b in books)
+        if left:
+            raise RuntimeError(f"{left} order(s) from an earlier cycle could not be checked; not trading until they can")
+        if len(books) == 1:
+            notes = self.broker.reconcile(books[0])
+        else:
+            merged = {"cash": sum(float(b["cash"]) for b in books), "units": {}}
+            for b in books:
+                for c, u in b["units"].items():
+                    merged["units"][c] = merged["units"].get(c, 0.0) + float(u)
+            before = {"cash": merged["cash"], "units": dict(merged["units"])}
+            notes = self.broker.reconcile(merged)
+            if notes:  # lower every book in proportion to its share
+                for b in books:
+                    if before["cash"] > 0:
+                        b["cash"] = float(b["cash"]) * merged["cash"] / before["cash"]
+                    for c in list(b["units"]):
+                        f = merged["units"].get(c, 0.0) / before["units"][c] if before["units"][c] > 0 else 0.0
+                        if f < 1.0:
+                            if f > 0:
+                                b["units"][c] = float(b["units"][c]) * f
+                            else:
+                                del b["units"][c]
         if notes:
             self._save()
             for n in notes:
@@ -292,29 +347,76 @@ class Trader:
 
     def run_once(self) -> dict:
         cfg, st = self.cfg, self.state
-        panel = without_unconfirmed_days(load_panel(cfg, update=True), cfg["regime_coin"])
+        hours = tranche_hours(cfg)
+        regime = cfg["regime_coin"]
+        if hours == [0]:
+            panels = {0: without_unconfirmed_days(load_panel(cfg, update=True), regime)}
+        else:
+            # each tranche acts on its own newest closed day (no common end, unlike a backtest)
+            raw = load_method_panels(cfg, update=True, common_end=False)
+            panels = {h: without_unconfirmed_days(p, regime) for h, p in raw.items()}
         self._sync_with_exchange()
-        self._maybe_refit(panel)
+        if hours == [0]:
+            self._maybe_refit(panels[0])
+        else:  # calibration sees every tranche over the same days, as `fit` does
+            end = min(p["close"].index[-1] for p in panels.values())
+            self._maybe_refit({h: {k: v.loc[:end] for k, v in p.items()} for h, p in panels.items()})
         params, _ = active_params(cfg)
+        books = state_books(st)
+        many = len(books) > 1
+        outs = {h: self._run_book(h, book, panels[h], params, many) for h, book in books}
+
+        equity = sum(o["equity"] for o in outs.values())
+        st["params"] = params
+        st["equity"] = equity
+        st["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if st.get("failed_cycles"):
+            log.info("cycle succeeded after %d failed one(s)", st["failed_cycles"])
+        st["failed_cycles"] = 0
+        st.pop("last_error", None)
+        # The history is one value per day, taken when the 00:00 UTC copy processes its day
+        # (with tranches: the sum of all books at that moment, as the backtest marks them).
+        first = outs[min(outs)]
+        if first["action"] in ("rebalanced", "paused", "halted"):
+            day = books[0][1]["last_candle"]
+            if not st["history"] or st["history"][-1]["date"] != day or not many:
+                st["history"].append({"date": day, "equity": equity})
+        self._save()
+        for h, o in outs.items():
+            self._after_book(h, o, many)
+        actions = [o["action"] for o in outs.values()]
+        action = next((a for a in ("emergency_exit", "halted", "paused", "rebalanced") if a in actions), "wait")
+        out = {"action": action, "equity": equity, "cash": sum(o["cash"] for o in outs.values()),
+               "fills": sum(o["fills"] for o in outs.values()), "halted": any(o["halted"] for o in outs.values()),
+               "stale": any(o["stale"] for o in outs.values())}
+        if many:
+            out["books"] = {h: o["action"] for h, o in outs.items()}
+        return out
+
+    def _run_book(self, hour: int, book: dict, panel: dict, params: dict, many: bool) -> dict:
+        """One book (the whole account without tranches): trades a newly closed day of its own
+        candles, or between candles watches its loss limits. Mutates `book`."""
+        cfg = self.cfg
+        tag = f"[{hour:02d}:00] " if many else ""
         close = panel["close"]
         coins, dates = list(close.columns), close.index
-        engine = Engine(coins, params, cfg["risk"], st["initial_capital"])
-        engine.load_dict(st.get("engine", {}))
+        engine = Engine(coins, params, cfg["risk"], book["initial_capital"])
+        engine.load_dict(book.get("engine", {}))
         was_halted, trips_before = engine.halted, engine.breaker_trips
-        units = np.array([float(st["units"].get(c, 0.0)) for c in coins])
-        cash = float(st["cash"])
+        units = np.array([float(book["units"].get(c, 0.0)) for c in coins])
+        cash = float(book["cash"])
         last_close = close.ffill().iloc[-1].to_numpy()
         latest = dates[-1]
         self.trading = set(close.columns[close.iloc[-3:].notna().any().to_numpy()])
         stale = (self.clock() - latest).days > 2
         if stale:
-            log.warning("newest candle is %s - market data looks stale; not opening new positions", latest.date())
+            log.warning("%snewest candle is %s - market data looks stale; not opening new positions", tag, latest.date())
 
-        seen = pd.Timestamp(st["last_candle"]) if st["last_candle"] else None
+        seen = pd.Timestamp(book["last_candle"]) if book["last_candle"] else None
         todo = [latest] if seen is None else list(dates[dates > seen])
         fills = []
         action = "wait"
-        save_each_order = dict(pending=st["pending_orders"], checkpoint=self._checkpoint(coins))
+        save_each_order = dict(pending=book["pending_orders"], checkpoint=self._checkpoint(book, coins))
         impact_coef = float(cfg["costs"].get("impact", 0.0))
         # same inputs as the backtest: a coin whose data stopped keeps its last known volatility and turnover
         impact_on = lambda sig, d: impact_factors(sig["vol"].ffill().loc[d].to_numpy(), sig["adv"].ffill().loc[d].to_numpy(), impact_coef)  # noqa: E731
@@ -340,7 +442,7 @@ class Trader:
                 if is_last:  # only the newest decision is traded; older ones just update risk state
                     cash, units, fills = self.broker.execute(cash, units, px, tw, mask, coins, impact=impact_on(signals, d), **save_each_order)
                     self._report_broker_problems()
-            st["last_candle"] = str(latest.date())
+            book["last_candle"] = str(latest.date())
             action = "halted" if engine.halted else "paused" if engine.cooldown > 0 else "rebalanced"
         else:
             # Between candles: watch the loss limits with live prices and get out if one is hit.
@@ -353,7 +455,7 @@ class Trader:
             # every poll during a pause or halt would be an "emergency exit" that sells nothing.
             sellable = (units > 0) & (np.nan_to_num(units * px) >= max(float(cfg["live"]["min_order_value"]), 1e-9))
             if status != "ok" and sellable.any():
-                log.warning("loss limit reached intraday (%s) - selling all positions", status)
+                log.warning("%sloss limit reached intraday (%s) - selling all positions", tag, status)
                 impact = impact_on(compute_signals(panel, params, cfg["risk"], cfg["regime_coin"]), latest)
                 cash, units, fills = self.broker.execute(cash, units, px, np.zeros(len(coins)), np.ones(len(coins), dtype=bool),
                                                          coins, emergency=True, impact=impact, **save_each_order)
@@ -363,31 +465,28 @@ class Trader:
         px = self._now_prices(coins, last_close)
         equity = cash + float(np.nansum(np.where(units > 0, units * px, 0.0)))
         self._log_fills(fills, coins)
-        st["cash"] = cash
-        st["units"] = {c: float(u) for c, u in zip(coins, units) if u > 0}
-        st["engine"] = engine.to_dict()
-        st["params"] = params
-        st["equity"] = equity
-        st["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        if st.get("failed_cycles"):
-            log.info("cycle succeeded after %d failed one(s)", st["failed_cycles"])
-        st["failed_cycles"] = 0
-        st.pop("last_error", None)
-        if action in ("rebalanced", "paused", "halted"):
-            st["history"].append({"date": st["last_candle"], "equity": equity})
-        self._save()
+        book["cash"] = cash
+        book["units"] = {c: float(u) for c, u in zip(coins, units) if u > 0}
+        book["engine"] = engine.to_dict()
+        book["equity"] = equity
         if action != "wait":
-            log.info("%s | equity %.2f | cash %.2f | positions %s", action, equity, cash,
+            log.info("%s%s | equity %.2f | cash %.2f | positions %s", tag, action, equity, cash,
                      {c: round(u * p / equity, 3) for c, u, p in zip(coins, units, px) if u > 0} or "none")
-        if engine.halted and not was_halted:
-            self._alert("critical", "Trading halted", f"{engine.halt_reason}. Everything sold; review, then run `python -m cryptobot resume`.")
-        elif engine.breaker_trips > trips_before:
-            self._alert("warning", "Circuit breaker tripped", f"equity {equity:,.2f}; in cash for {engine.cooldown} days")
-        if action == "emergency_exit":
-            self._alert("critical", "Emergency exit", f"loss limit hit intraday; equity {equity:,.2f}, positions left {st['units'] or 'none'}")
-        if engine.halted:
-            log.error("TRADING HALTED: %s. Review, then run `python -m cryptobot resume` to continue.", engine.halt_reason)
-        return {"action": action, "equity": equity, "cash": cash, "fills": len(fills), "halted": engine.halted, "stale": stale}
+        return {"action": action, "equity": equity, "cash": cash, "fills": len(fills), "halted": engine.halted,
+                "stale": stale, "was_halted": was_halted, "new_trips": engine.breaker_trips > trips_before,
+                "halt_reason": engine.halt_reason, "cooldown": engine.cooldown, "units": dict(book["units"])}
+
+    def _after_book(self, hour: int, o: dict, many: bool) -> None:
+        """Alerts and log lines for one book, after the state is saved."""
+        where = f" (tranche {hour:02d}:00 UTC)" if many else ""
+        if o["halted"] and not o["was_halted"]:
+            self._alert("critical", "Trading halted", f"{o['halt_reason']}{where}. Everything sold; review, then run `python -m cryptobot resume`.")
+        elif o["new_trips"]:
+            self._alert("warning", "Circuit breaker tripped", f"equity {o['equity']:,.2f}{where}; in cash for {o['cooldown']} days")
+        if o["action"] == "emergency_exit":
+            self._alert("critical", "Emergency exit", f"loss limit hit intraday{where}; equity {o['equity']:,.2f}, positions left {o['units'] or 'none'}")
+        if o["halted"]:
+            log.error("TRADING HALTED%s: %s. Review, then run `python -m cryptobot resume` to continue.", where, o["halt_reason"])
 
     def run_forever(self) -> None:
         minutes = float(self.cfg["live"]["poll_minutes"])
@@ -407,6 +506,8 @@ def status(cfg: dict) -> None:
         print(f"No {cfg['live']['mode']} trading state yet. Start with: python -m cryptobot run")
         return
     st = load_state(cfg)
+    if "books" in st:
+        return _status_books(cfg, st)
     eq, start, orig = st.get("equity", st["cash"]), st["initial_capital"], st["original_capital"]
     eng = st.get("engine", {})
     print(f"Mode            {st['mode']}")
@@ -429,6 +530,37 @@ def status(cfg: dict) -> None:
         print(f"HALTED          {eng.get('halt_reason')}  -> `python -m cryptobot resume` to continue")
 
 
+def _status_books(cfg: dict, st: dict) -> None:
+    books = state_books(st)
+    eq, orig = float(st.get("equity", sum(book_equity(b) for _, b in books))), float(st["original_capital"])
+    print(f"Mode            {st['mode']}   tranches: {', '.join(f'{h:02d}:00' for h, _ in books)} UTC")
+    print(f"Started         {st['started']}   updated: {st.get('updated')}")
+    print(f"Equity          {eq:,.2f}  ({eq / orig - 1:+.2%} since start at {orig:,.2f})")
+    print(f"Parameters      {st.get('params')}")
+    for h, b in books:
+        e, eng = book_equity(b), b.get("engine", {})
+        floor = cfg["risk"]["capital_floor"] * float(b["initial_capital"])
+        flags = []
+        if eng.get("halted"):
+            flags.append(f"HALTED: {eng.get('halt_reason')}")
+        if eng.get("cooldown"):
+            flags.append(f"breaker pause, {eng['cooldown']} days left")
+        if b["pending_orders"]:
+            flags.append(f"{len(b['pending_orders'])} UNCHECKED order(s)")
+        print(f"  {h:02d}:00 UTC     equity {e:,.2f}  cash {b['cash']:,.2f}  last candle {b['last_candle']}  "
+              f"floor {floor:,.2f}  all-time high {eng.get('hwm', b['initial_capital']):,.2f}  "
+              f"breaker pauses {eng.get('breaker_trips', 0)}" + (f"  [{'; '.join(flags)}]" if flags else ""))
+        print(f"               holdings {b['units'] or 'none'}")
+    if st.get("updated"):
+        age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(st["updated"])).total_seconds() / 3600
+        if age_h > max(3 * float(cfg["live"]["poll_minutes"]) / 60, 3):
+            print(f"NOT RUNNING?    last successful cycle {age_h:.1f} hours ago")
+    if st["failed_cycles"]:
+        print(f"FAILING         {st['failed_cycles']} cycle(s) in a row; last error: {st.get('last_error')}")
+    if any(b.get("engine", {}).get("halted") for _, b in books):
+        print("A halted tranche stays in cash until `python -m cryptobot resume`; the others keep trading.")
+
+
 def resume(cfg: dict, rebase: bool = False) -> int:
     """Clears a hard halt. Drawdown limits restart from current equity; the capital floor
     stays where it is unless `rebase` is given, which moves it and says what that costs.
@@ -443,30 +575,44 @@ def resume(cfg: dict, rebase: bool = False) -> int:
 
 
 def _resume(cfg: dict, rebase: bool) -> int:
+    """With tranches, only the halted books are resumed; each is checked against its own floor
+    first, and nothing changes unless every one of them can be resumed."""
     path = state_path(cfg["live"]["mode"])
     if not path.exists():
         print("Nothing to resume.")
         return 0
     st = load_state(cfg)
+    books = state_books(st)
+    many = len(books) > 1
+    if many:
+        books = [(h, b) for h, b in books if b.get("engine", {}).get("halted")]
+        if not books:
+            print("No tranche is halted; nothing to resume.")
+            return 0
     frac = float(cfg["risk"]["capital_floor"])
-    eq = float(st.get("equity", st["cash"]))
-    base, orig = float(st["initial_capital"]), float(st["original_capital"])
-    floor = frac * base
-    if not rebase and eq <= floor:
-        print(f"Equity {eq:,.2f} is at or below the capital floor {floor:,.2f} ({frac:.0%} of {base:,.2f}); "
-              "resuming would halt again on the next check.")
-        print(f"To continue with a lower floor run `python -m cryptobot resume --rebase`. The floor would become "
-              f"{frac * eq:,.2f}, which is {frac * eq / orig:.0%} of the original {orig:,.2f} "
-              f"(loss so far {eq / orig - 1:+.1%}).")
-        return 1
-    st["engine"].update({"halted": False, "halt_reason": "", "cooldown": 0, "hwm": eq, "breaker_peak": eq})
-    if rebase:
-        st["initial_capital"] = eq
-        st.setdefault("rebases", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "from": base, "to": eq})
-        print(f"Halt cleared and capital floor RE-BASED to {frac * eq:,.2f} ({frac:.0%} of {eq:,.2f}). "
-              f"That is {frac * eq / orig:.0%} of the original {orig:,.2f}; loss so far {eq / orig - 1:+.1%}.")
-    else:
-        print(f"Halt cleared. Drawdown limits now measured from current equity {eq:,.2f}; "
-              f"capital floor unchanged at {floor:,.2f} ({floor / orig:.0%} of the original {orig:,.2f}).")
+    plans = []
+    for h, book in books:
+        tag = f"Tranche {h:02d}:00 UTC: " if many else ""
+        eq = book_equity(book)
+        base, orig = float(book["initial_capital"]), float(book["original_capital"])
+        floor = frac * base
+        if not rebase and eq <= floor:
+            print(f"{tag}Equity {eq:,.2f} is at or below the capital floor {floor:,.2f} ({frac:.0%} of {base:,.2f}); "
+                  "resuming would halt again on the next check.")
+            print(f"To continue with a lower floor run `python -m cryptobot resume --rebase`. The floor would become "
+                  f"{frac * eq:,.2f}, which is {frac * eq / orig:.0%} of the original {orig:,.2f} "
+                  f"(loss so far {eq / orig - 1:+.1%}).")
+            return 1
+        plans.append((tag, book, eq, base, orig, floor))
+    for tag, book, eq, base, orig, floor in plans:
+        book["engine"].update({"halted": False, "halt_reason": "", "cooldown": 0, "hwm": eq, "breaker_peak": eq})
+        if rebase:
+            book["initial_capital"] = eq
+            book.setdefault("rebases", []).append({"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "from": base, "to": eq})
+            print(f"{tag}Halt cleared and capital floor RE-BASED to {frac * eq:,.2f} ({frac:.0%} of {eq:,.2f}). "
+                  f"That is {frac * eq / orig:.0%} of the original {orig:,.2f}; loss so far {eq / orig - 1:+.1%}.")
+        else:
+            print(f"{tag}Halt cleared. Drawdown limits now measured from current equity {eq:,.2f}; "
+                  f"capital floor unchanged at {floor:,.2f} ({floor / orig:.0%} of the original {orig:,.2f}).")
     write_json_atomic(path, st)
     return 0

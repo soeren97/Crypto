@@ -11,7 +11,7 @@ deliberately switch it on.
 
 ```powershell
 python -m cryptobot universe   # one-off: every coin Binance ever listed -> point-in-time candidate list (a few minutes)
-python -m cryptobot fetch      # download daily price history (public Binance data, no account needed)
+python -m cryptobot fetch      # download daily candles and 4-hour bars (public Binance data, no account needed)
 python -m cryptobot fit        # calibrate on history + walk-forward validation -> model.json
 python -m cryptobot analyze    # score the method, list its problems -> reports/report.html
 python -m cryptobot run        # start the trader (paper mode); Ctrl+C to stop
@@ -27,7 +27,8 @@ the tests and the audit last ran with, so upgrade on purpose).
 
 ## How it decides what to buy
 
-Once per day, after the daily candle closes:
+Once per day, after the daily candle closes (with tranches, three times a day for a third of the money
+each; see "Adopted: three trading-time tranches" below):
 
 1. **Market filter** – is Bitcoin above its long moving average? If not, hold cash only.
 2. **Coin filter** – a coin is buyable if it is above its own moving average, has positive momentum,
@@ -55,6 +56,30 @@ windows instead, list alternatives in `grid` in `config.json` (e.g. `"trend_wind
 
 The December 2026 review – findings, changes, current figures and what is still open – is in
 [docs/strategy-review-2026-12.md](docs/strategy-review-2026-12.md).
+
+### Adopted: three trading-time tranches (December 2026)
+
+The method used to decide once a day on the exchange's daily candle, which closes at 00:00 UTC. That hour
+is arbitrary, and it matters: run on daily candles closing at six different hours, the same method made
+15-21% a year walk-forward, with worst drawdowns from 12.3% to 17.1%
+([tranches.md](research/experiments/tranches.md)). Now the money is split into three *tranches* of a third
+each (`"tranches": {"count": 3}` in config.json). Each runs the same strategy on daily candles that close at
+its own hour (00:00, 08:00 and 16:00 UTC, built from 4-hour bars), with its own loss limits, and the three
+are added up. Walk-forward, on the same data:
+
+| | Growth per year | Sharpe | Worst drawdown | Orders (full history) |
+|---|---|---|---|---|
+| One copy at 00:00 (before) | 18.1% | 1.39 | 12.4% | 2,136 |
+| Three tranches (now) | 19.6% | 1.46 | 14.3% | 6,280 |
+
+This is not a better strategy. It takes about the average hour's result instead of one hour's draw.
+00:00 had one of the smallest drawdowns of the six hours (the average was 14.0%), so the drawdown is
+larger than before. After tax at 37% it ends about half a point a year above 00:00 alone (10.75% against
+10.21%; [tranches-tax.md](research/experiments/tranches-tax.md)). The cost is three times as many orders,
+each a third of the size: the median order is about 176 USDT at 10,000 starting capital, and none in the
+backtest is below the 10 USDT minimum. The trader replays real history book by book and matches the
+backtest of each tranche to within 1e-6 (`tests/test_real_replay.py`). `"count": 1` gives the old single
+copy.
 
 ### Adopted: sizing that accounts for correlation (December 2026)
 
@@ -91,8 +116,8 @@ they left its Sharpe ratio unchanged or lower. It was therefore **not** added.
 
 The candidates listed in the strategy review were each built behind a switch and measured against the
 same baseline (walk-forward Sharpe 1.39) with one shared harness. To be adopted, a variant needed about
-+0.05 Sharpe without deeper drawdown, holding up with doubled costs and late fills. **Six did not; tranches is
-a judgement call and was not adopted either.** The code was not merged (it stays on local branches
++0.05 Sharpe without deeper drawdown, holding up with doubled costs and late fills. **Six did not; tranches was
+a judgement call, not adopted then, and adopted later after the after-tax check (see above).** The code was not merged (it stays on local branches
 `experiment/<name>`); details and figures are in [research/experiments/](research/experiments/README.md).
 
 | Idea | Variants | Best walk-forward Sharpe | Main reason |
@@ -100,7 +125,7 @@ a judgement call and was not adopted either.** The code was not merged (it stays
 | Rebalancing BTC/ETH/cash | 4 | 1.40 | Braked by the same BTC filter, so it is only invested when the trend method already is |
 | Funding rate as a warning | 4 | 1.36 | High funding barely precedes weak returns here, and it was never high in the flat years |
 | Strength relative to BTC | 3 | 1.31 | No better at predicting returns; ETH/BTC rotation and an all-coin basket were worse |
-| Trading-time tranches | 3 | 1.44–1.46 | About the average hour's result with the hour lottery removed; no return edge, 6x the (smaller) orders, live side not built |
+| Trading-time tranches | 3 | 1.44–1.46 | About the average hour's result with the hour lottery removed; no return edge, 6x the (smaller) orders. **Adopted later as K = 3** (see above) |
 | Donchian breakouts | 2 | 1.41 | Correlates 0.83 with the moving averages; mostly just holds less |
 | 4-hour candles for exits | 4 | 1.38 | Whipsaws; the tail gain reverses with higher costs |
 | Short futures in bear markets | 3 | ≤1.37 | Fills 2022, gives it back in bull-market rebounds; breaks "cannot go below zero" |
@@ -189,6 +214,10 @@ No trading system can guarantee it never loses money. What this one does guarant
   peaks: the high-water marks move only on daily candles, so an intraday spike does not make the limits
   stricter than what was tested.
 - At most `max_weight` per coin and `max_exposure` invested in total.
+- **With tranches, every limit applies to each tranche on its own**, measured on that tranche's third of
+  the money, exactly as in the backtest. A tranche that trips its breaker or halts sits in cash while the
+  other two keep trading; `resume` clears only the halted ones, and only if all of them are above their
+  floors.
 
 The full-history backtest trips the circuit breaker once (May 2020; three times with doubled costs), so
 the audit injects crashes on the days the strategy held the most and measures the loss with each protection switched off in turn (see "Crash tests" in the
@@ -420,7 +449,14 @@ authoritative record. From 2026, providers also collect transaction data for rep
 ## Running by itself
 
 `python -m cryptobot run` loops forever: every `poll_minutes` it checks loss limits, and when a new daily
-candle has closed it rebalances. A day counts as closed only once Bitcoin's candle for it is in: if
+candle has closed it rebalances. With tranches that happens three times a day, at 00:00, 08:00 and 16:00
+UTC, each time for the tranche whose day just closed. Their candles are built from 4-hour bars that `run`
+downloads along with the daily ones. The state file keeps one *book* per tranche (cash, holdings, risk
+state), and the account is their sum; `status` shows each book.
+
+**Changing the number of tranches.** A state file written for another number of tranches is refused,
+because its holdings belong to a different set of books. Close the old positions (paper: nothing to do),
+rename the file (e.g. `state/paper.json` to `state/paper-old.json`) and start again. A day counts as closed only once Bitcoin's candle for it is in: if
 Bitcoin's update fails or arrives late, the bot waits (loss limits are still checked) instead of reading
 the market filter as "off" and selling. All coins are fetched against one cutoff time, so a cycle that
 runs across 00:00 UTC cannot give some coins a day that others lack. A held coin whose own update fails
@@ -503,6 +539,7 @@ How live orders are protected (tested only against a simulated exchange in `test
 | `model.json` | Parameters chosen by `fit`, with the walk-forward evidence |
 | `cryptobot/strategy.py` | Signals, position sizing, risk limits – shared by backtest and trader |
 | `cryptobot/backtest.py` | Historical simulation with fees and slippage |
+| `cryptobot/tranches.py` | Daily candles at other hours; running the tranches together (`run_method`) |
 | `cryptobot/optimize.py` | Calibration and walk-forward validation |
 | `cryptobot/analysis.py`, `report.py` | Audit, scoring, HTML report |
 | `cryptobot/universe.py` | Point-in-time coin universe (survivorship check) |
@@ -511,4 +548,4 @@ How live orders are protected (tested only against a simulated exchange in `test
 | `research/` | `trials.jsonl` and `freeze.json` – keep these |
 | `research/experiments/` | Write-ups of tested and rejected ideas, and the harness that scored them |
 | `cryptobot/trader.py`, `broker.py`, `alerts.py` | Unattended loop; paper and live execution; alerts |
-| `data/`, `state/`, `reports/` | Price cache, bot state and logs, audit output |
+| `data/`, `state/`, `reports/` | Price cache (daily candles, `data/intraday_4h/` bars), bot state and logs, audit output |

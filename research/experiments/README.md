@@ -3,6 +3,8 @@
 Seven trading ideas from the [strategy review](../../docs/strategy-review-2026-12.md), each built and
 measured on its own branch against the same baseline with the same harness ([harness.py](harness.py)).
 **None was adopted.** Six failed the bar; the seventh (tranches) is a judgement call, described below.
+*Update (7 December 2026): tranches (K = 3) was adopted after the after-tax re-measurement below, together
+with breaker rule C. Both are now in `cryptobot/`; the method fingerprint and the freeze changed with them.*
 The code stays on local branches `experiment/<name>`, not in `cryptobot/`, so the method fingerprint is
 unchanged. Each write-up lists its variants, which were declared and committed before any result was seen.
 Most runner scripts were not kept (only `short_trend_sim.py`, which reruns from here and reproduces its
@@ -162,7 +164,9 @@ The tax rules for these runs:
 - netting "runs"
 - both USDT readings, as crypto and as money
 
-**Nothing was adopted, and the method fingerprint is unchanged (44935109dc9d).**
+**Nothing was adopted, and the method fingerprint is unchanged (44935109dc9d).** *Later (7 December 2026)
+two were adopted: breaker rule C in the trader (no change to the method) and tranches K = 3 in the method
+(new fingerprint, new freeze). See the main [README](../../README.md).*
 
 The baseline after tax: 10.3% with USDT as crypto and 11.2% with USDT as money (holdings kept at
 the end). Sold at the end, the figures are 10.1% and 11.2%.
