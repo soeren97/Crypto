@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from .config import DATA_DIR
@@ -114,6 +115,17 @@ def _write_cache(df: pd.DataFrame, path: Path) -> None:
         tmp.replace(csv)
 
 
+def _deduped(df: pd.DataFrame) -> pd.DataFrame:
+    """`df` without repeated times (the last one kept), sorted by time.
+
+    Returned as it is when the index is already strictly increasing, which is the usual case. The
+    check is done with numpy because pandas' own (`duplicated`, `is_unique`) builds a lookup table
+    that stays alive with the index: about 58 MB over the 184 coins' 4-hour bars (8 Dec 2026)."""
+    if (np.diff(df.index.asi8) > 0).all():
+        return df
+    return df[~df.index.duplicated(keep="last")].sort_index()
+
+
 def convert_cache(cfg: dict, verbose: bool = False) -> int:
     """Writes a pickle for every cached CSV (daily candles, and the bars the tranches use) that
     has none yet. The CSVs stay. Returns how many were converted."""
@@ -169,8 +181,7 @@ def load_symbol(symbol: str, start_date: str, update: bool = True, now_ms: int |
         print(f"  warning: {symbol}: no data ({e}); skipping")
         return None
     fresh = fresh[fresh.index + pd.Timedelta(days=1) <= pd.Timestamp(now_ms, unit="ms")]  # closed by the cutoff
-    df = fresh if cached is None else pd.concat([cached, fresh])
-    df = df[~df.index.duplicated(keep="last")].sort_index()
+    df = _deduped(fresh if cached is None else pd.concat([cached, fresh]))
     _write_cache(df, path)
     return df
 
@@ -221,6 +232,7 @@ def _load_dynamic(cfg: dict, update: bool, verbose: bool, now_ms: int | None = N
         raise DataError(f"no data for regime coin {cfg['regime_coin']}")
     index = pd.DatetimeIndex(sorted(set().union(*[f.index for f in frames.values()])))
     panel = {f: pd.DataFrame({c: d[f] for c, d in frames.items()}).reindex(index) for f in FIELDS}
+    del frames  # the per-coin copies are in the panel now; free them before the ranking's own peak
     panel["member"] = membership(panel["quote_volume"], int(cfg["universe_size"]), int(cfg["universe_volume_days"]))
     return panel
 
@@ -263,7 +275,7 @@ def load_bars(base: str, quote: str, start, update: bool = True, now_ms: int | N
     path = bar_path(base, quote, bar_hours)
     cached = _read_cache(path, "time")
     if cached is not None:
-        cached = cached[~cached.index.duplicated(keep="last")].sort_index()
+        cached = _deduped(cached)
     if not update:
         return cached
     step = bar_hours * 3_600_000
@@ -281,8 +293,7 @@ def load_bars(base: str, quote: str, start, update: bool = True, now_ms: int | N
             return cached
         print(f"  warning: {base}{quote} {bar_hours}h: no bars ({e}); skipping")
         return None
-    df = fresh if cached is None else pd.concat([cached, fresh])
-    df = df[~df.index.duplicated(keep="last")].sort_index()
+    df = _deduped(fresh if cached is None else pd.concat([cached, fresh]))
     _write_cache(df, path)
     return df
 

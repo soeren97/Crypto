@@ -487,11 +487,60 @@ universe, was compared).
 A cycle that recalibrates (every `refit_days`, or while there is no fitted model) loads the whole history,
 and so does one where a held coin has no candle in the window (a warning is logged each time). Measured on
 8 December 2026 on this PC (186 candidate coins, three tranches, no download): an ordinary cycle peaks at
-163 MB (400 MB before this change), and loading takes 3.4 s from pickles (7.1 s from CSV). A recalibrating
-cycle peaks at 400 MB and takes about 22 s. So a server still needs room for 400 MB once every 90 days,
-unless `refit_days` is 0 there and `fit` is run elsewhere, with `model.json` copied across. A
-`history_days` below what the signals need is not refused: the cycle loads everything and logs a warning,
-so the loss limits keep being checked. Set it to 0 to always load everything.
+163 MB (400 MB before this change; 149 MB on a stand-in after the trims below), and loading takes 3.4 s
+from pickles (7.1 s from CSV). A recalibrating cycle peaked at 400 MB and took about 22 s; after the trims
+below, calibration peaks at 341 MB offline, with no new bars to download. So a server still needs room for
+about 350 MB once every 90 days, unless `refit_days` is 0 there and `fit` is run elsewhere, with
+`model.json` copied across. A `history_days` below what the signals need is not refused: the cycle loads
+everything and logs a warning, so the loss limits keep being checked. Set it to 0 to always load everything.
+
+**Memory trims, 8 December 2026.** Three changes, none in the method files (fingerprint unchanged,
+1567ee9e8e74). Panels, backtest equity and weights, and the calibration grid's returns are bit-identical
+before and after, compared by hash on the full history and on a 500-day load. Measured on this PC (12
+threads, Python 3.13.5, numpy 2.3.1, pandas 2.3.0, 186 candidate coins, three tranches, offline). Each
+figure is one fresh process. "After" is three runs each, within 2 MB of each other. "Before" peaks are one
+run before any change plus three runs with only the BLAS change, which leaves peaks alone; "before"
+committed figures are the one run. "Peak" is the peak working set (physical RAM); "committed" is private
+bytes (what Task Manager calls commit size).
+
+| Workload | Peak before | Peak after | Committed at end, before → after |
+|---|---|---|---|
+| imports only, `status` | 84-86 MB | 84-85 MB | 411 → 58 MB |
+| 500-day load (stand-in for an ordinary cycle) | 165-166 MB | 149 MB | 432 → 78 MB |
+| whole-history load | 399-401 MB | 341-342 MB | 510 → 155 MB |
+| `backtest --offline` | 400-402 MB | 342 MB | 454 → 98 MB |
+| calibration (`fit`, as in a recalibrating cycle; not saved) | 399-401 MB | 341 MB | 541 → 186 MB |
+
+- **One BLAS thread** (`cryptobot/__init__.py` sets `OPENBLAS_NUM_THREADS=1` unless already set).
+  NumPy's OpenBLAS commits a work buffer per thread when it loads, about 350 MB on 12 threads. The method
+  only uses it for the correlation of a few coins. Peak RAM does not change; committed memory, which counts
+  against RAM plus page file, drops by about 350 MB in every command. Bit-identical results were checked
+  for the panels, the backtest and the calibration grid, not for `analyze` or `tax`. It has no effect where
+  numpy is imported before `cryptobot`: the tests and most research scripts.
+- **No lookup table kept on the 4-hour bars** (`data._deduped`). Dropping repeated times and sorting used
+  pandas' `duplicated`, which builds a hash table on the index that then stays alive with it: about 58 MB
+  over the 184 coins' bars, which are 106 MB themselves. The check is now done with numpy, and the copy is
+  only made when the times are not already strictly increasing. Whole-history peak 400 → 341 MB. The same
+  applies after new bars are downloaded (checked offline by appending each coin's last bar to the rest:
+  165 MB held before, 107 MB after), and to the daily candles.
+- **Per-coin daily frames freed before the universe ranking** (`_load_dynamic`). 500-day load 165 → 149 MB.
+  It does not move the whole-history peak, which comes later, while the tranche panels are built.
+
+Where the rest goes, whole-history load: about 83 MB is Python, numpy and pandas; the 4-hour bars are
+106 MB; each tranche panel adds about 30 MB to keep and about 65 MB while `shifted_panel` builds it. Making
+that smaller means changing `tranches.py`, a method file, so a new fingerprint and a re-freeze; not done.
+Tried and dropped: building the daily panel directly on the shared dates (2 MB). Not measured: a real
+`run --once` cycle (the 500-day load stands in for it, without downloads or `history_start`), a real
+download, and the research scripts that read the 15-minute and 1-hour bars (1.2 GB on disk), which
+are probably the largest memory users in the repo.
+
+To measure again: `python tools/memory/measure.py` (the table above, three fresh processes per workload),
+`tools/memory/stages.py` (step by step through a load), `tools/memory/dedupe_check.py` (the bars after an
+update) and `tools/memory/result_hashes.py --save` / `--compare` (results unchanged). All Windows, cached
+candles only, nothing written in the repo. The hashes on 8 December 2026, before and after the trims:
+panel_full f3141dc2d8718f65, panel_since 724e4ff147b460ff, equity d468902ce7e62152, weights
+5c67ebe7072d864f, grid_returns e61089ff4bf0b8ac. They change whenever new candles arrive, so compare
+before and after a change on the same cache, not against these.
 
 **The price cache** is one pickle file per coin in `data/` (`<COIN>USDT_1d.pkl`, and
 `data/intraday_4h/<COIN>USDT_4h.pkl` for the tranches), which loads faster than CSV. Older checkouts cached
