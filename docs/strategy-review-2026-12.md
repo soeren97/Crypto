@@ -1,7 +1,7 @@
 # Strategy review: findings and changes
 
 **Date:** 3 December 2026
-**Status:** changes made; design **not yet frozen**
+**Status:** changes made; design frozen 8 December 2026 with three tranches (fingerprint 1567ee9e8e74, holdout after 2026-12-05)
 **Covers:** a review of the whole repository, the fixes made to strategy, risk and research practice, the
 switch to a point-in-time coin universe, and what is still open.
 

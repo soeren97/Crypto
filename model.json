@@ -23,11 +23,11 @@
     "top_k": 5,
     "trail_stop": 0.2
   },
-  "fitted_at": "2026-12-03T12:16:44+00:00",
-  "data_through": "2026-12-02",
+  "fitted_at": "2026-12-07T12:05:09+00:00",
+  "data_through": "2026-12-05",
   "train_start": "2018-03-05",
-  "train_objective": 2.8135684558342655,
-  "plateau_objective": 2.651960323680864,
+  "train_objective": 2.802059007761483,
+  "plateau_objective": 2.6711130452005154,
   "combinations_tested": 9,
   "walk_forward": {
     "folds": [
@@ -60,10 +60,10 @@
           "top_k": 8,
           "trail_stop": 0.2
         },
-        "train_objective": 2.0756097189866605,
-        "test_objective": 12.644805687178994,
-        "test_return": 0.11760125284985912,
-        "test_percentile": 0.6666666666666666
+        "train_objective": 1.86449662123652,
+        "test_objective": 12.172791982915276,
+        "test_return": 0.1134405404073402,
+        "test_percentile": 0.2222222222222222
       },
       {
         "train_start": "2018-03-05",
@@ -91,13 +91,13 @@
             150,
             200
           ],
-          "top_k": 8,
-          "trail_stop": 0.2
+          "top_k": 5,
+          "trail_stop": 0.3
         },
-        "train_objective": 2.2797115027133983,
-        "test_objective": 18.069453269037133,
-        "test_return": 0.3094236479284822,
-        "test_percentile": 0.4444444444444444
+        "train_objective": 2.5989865405892143,
+        "test_objective": 28.346380184408165,
+        "test_return": 0.4397712352568708,
+        "test_percentile": 1.0
       },
       {
         "train_start": "2018-03-05",
@@ -128,9 +128,9 @@
           "top_k": 5,
           "trail_stop": 0.3
         },
-        "train_objective": 4.5035280528430555,
-        "test_objective": 28.350726160930407,
-        "test_return": 0.2646817939674959,
+        "train_objective": 5.042450130145897,
+        "test_objective": 26.78735832352115,
+        "test_return": 0.25470214808428415,
         "test_percentile": 1.0
       },
       {
@@ -162,10 +162,10 @@
           "top_k": 5,
           "trail_stop": 0.3
         },
-        "train_objective": 5.717920288015819,
-        "test_objective": 1.606481892780668,
-        "test_return": 0.03599252195996194,
-        "test_percentile": 0.8888888888888888
+        "train_objective": 6.230956541669622,
+        "test_objective": 1.6451456407844083,
+        "test_return": 0.03735214827446476,
+        "test_percentile": 0.7777777777777778
       },
       {
         "train_start": "2018-03-05",
@@ -196,10 +196,10 @@
           "top_k": 5,
           "trail_stop": 0.3
         },
-        "train_objective": 5.198919279844676,
-        "test_objective": -0.025189213419533174,
-        "test_return": -0.012502394427143959,
-        "test_percentile": 0.2222222222222222
+        "train_objective": 5.623059980135607,
+        "test_objective": -0.022150372515661987,
+        "test_return": -0.010985481577552858,
+        "test_percentile": 0.1111111111111111
       },
       {
         "train_start": "2018-03-05",
@@ -230,9 +230,9 @@
           "top_k": 5,
           "trail_stop": 0.3
         },
-        "train_objective": 4.3009467995120305,
-        "test_objective": 6.188266641378137,
-        "test_return": 0.05923109574187646,
+        "train_objective": 4.592729322829222,
+        "test_objective": 5.599645609735393,
+        "test_return": 0.0537443093812755,
         "test_percentile": 1.0
       },
       {
@@ -262,11 +262,11 @@
             200
           ],
           "top_k": 5,
-          "trail_stop": 0.3
+          "trail_stop": 0.2
         },
-        "train_objective": 3.9540770458946146,
-        "test_objective": -0.17885733988752806,
-        "test_return": -0.09260688117776428,
+        "train_objective": 3.984959248657124,
+        "test_objective": -0.1825876411902847,
+        "test_return": -0.09464205384225999,
         "test_percentile": 0.1111111111111111
       },
       {
@@ -298,9 +298,9 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 2.861262744123921,
-        "test_objective": 20.540938993808698,
-        "test_return": 0.20170609467644263,
+        "train_objective": 3.0527663380190972,
+        "test_objective": 21.26922967530981,
+        "test_return": 0.2217398356417264,
         "test_percentile": 0.7777777777777778
       },
       {
@@ -332,10 +332,10 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 3.1733754907652836,
-        "test_objective": 4.076643276630311,
-        "test_return": 0.10282994399130874,
-        "test_percentile": 0.4444444444444444
+        "train_objective": 3.380118244635321,
+        "test_objective": 3.0046016855171094,
+        "test_return": 0.09326121899621498,
+        "test_percentile": 0.8888888888888888
       },
       {
         "train_start": "2018-03-05",
@@ -366,10 +366,10 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 3.238186791015743,
-        "test_objective": 8.192044358845056,
-        "test_return": 0.10786083556858528,
-        "test_percentile": 0.7777777777777778
+        "train_objective": 3.344358746307451,
+        "test_objective": 9.146274803555732,
+        "test_return": 0.1103922374486479,
+        "test_percentile": 1.0
       },
       {
         "train_start": "2018-03-05",
@@ -400,10 +400,10 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 3.241050571272524,
-        "test_objective": 8.400143618617161,
-        "test_return": 0.07959287780953117,
-        "test_percentile": 0.8888888888888888
+        "train_objective": 3.2520250544615115,
+        "test_objective": 8.54428684030113,
+        "test_return": 0.0809061312885333,
+        "test_percentile": 0.7777777777777778
       },
       {
         "train_start": "2018-03-05",
@@ -434,9 +434,9 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 3.116307493335275,
-        "test_objective": 0.2728962232274091,
-        "test_return": 0.0069641098942598845,
+        "train_objective": 3.171583860824655,
+        "test_objective": -0.016992253621211928,
+        "test_return": -0.00841613812918618,
         "test_percentile": 1.0
       },
       {
@@ -468,16 +468,16 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 2.9449987742674626,
-        "test_objective": 0.6707273691242577,
-        "test_return": 0.006593053960746387,
-        "test_percentile": 0.5555555555555556
+        "train_objective": 2.9483613928077848,
+        "test_objective": 0.8367642175760248,
+        "test_return": 0.008218305964887263,
+        "test_percentile": 0.7777777777777778
       },
       {
         "train_start": "2018-03-05",
         "train_end": "2026-07-30",
         "test_start": "2026-07-31",
-        "test_end": "2026-12-02",
+        "test_end": "2026-12-05",
         "params": {
           "trend_window": [
             30,
@@ -502,35 +502,35 @@
           "top_k": 5,
           "trail_stop": 0.2
         },
-        "train_objective": 2.780559186304471,
-        "test_objective": 4.5558836105316205,
-        "test_return": 0.05811625261810516,
-        "test_percentile": 0.5555555555555556
+        "train_objective": 2.772847399578471,
+        "test_objective": 4.421117022403351,
+        "test_return": 0.060177521073764506,
+        "test_percentile": 0.4444444444444444
       }
     ],
     "oos_metrics": {
       "start": "2020-03-04",
-      "end": "2026-12-02",
-      "years": 6.746064339493498,
-      "total_return": 2.0954427753575224,
-      "cagr": 0.18233918758767786,
-      "volatility": 0.12522397495988427,
-      "sharpe": 1.3994309226869066,
-      "sortino": 2.1560983205117044,
-      "max_drawdown": 0.12349066261815422,
-      "ulcer_index": 0.05815633682241457,
-      "upi": 3.135327937598037,
-      "calmar": 1.476542304671968,
-      "longest_underwater_days": 731,
+      "end": "2026-12-05",
+      "years": 6.754277891854894,
+      "total_return": 2.3464958604954385,
+      "cagr": 0.19582563007736664,
+      "volatility": 0.12805392975223698,
+      "sharpe": 1.4598352349541979,
+      "sortino": 2.273356849072259,
+      "max_drawdown": 0.14295309038416615,
+      "ulcer_index": 0.06298780892649683,
+      "upi": 3.108944943709408,
+      "calmar": 1.3698593682103202,
+      "longest_underwater_days": 730,
       "months": 82,
-      "positive_months": 0.4268292682926829,
-      "positive_active_months": 0.5072463768115942,
-      "flat_months": 0.1585365853658537,
-      "best_month": 0.1987262974759716,
-      "worst_month": -0.049256236732274084,
-      "worst_day": -0.03820887745832402,
-      "trend_r2": 0.8696962281230358,
-      "t_stat": 3.636012651154737
+      "positive_months": 0.3780487804878049,
+      "positive_active_months": 0.43661971830985913,
+      "flat_months": 0.13414634146341464,
+      "best_month": 0.19339315463447737,
+      "worst_month": -0.049875427727679056,
+      "worst_day": -0.038719764228922315,
+      "trend_r2": 0.8421964202361105,
+      "t_stat": 3.7952639408272435
     }
   }
 }

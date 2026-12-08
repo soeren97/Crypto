@@ -81,6 +81,10 @@ backtest is below the 10 USDT minimum. The trader replays real history book by b
 backtest of each tranche to within 1e-6 (`tests/test_real_replay.py`). `"count": 1` gives the old single
 copy.
 
+The audit with tranches (8 December 2026, 118 attempts counted): score 76 (grade B), deflated Sharpe
+88.8%. The design was then frozen again (fingerprint `1567ee9e8e74`): only results after 2026-12-05 are
+unseen. Breaker rule C (above, "Protection against losses") changed the trader only, not the method.
+
 ### Adopted: sizing that accounts for correlation (December 2026)
 
 The old sizing gave each slot `target_vol / top_k` as if the coins always moved in lockstep. They don't

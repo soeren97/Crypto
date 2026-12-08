@@ -1,6 +1,6 @@
 {
-  "frozen_at": "2026-12-05T23:49:18+00:00",
-  "holdout_start": "2026-12-03",
-  "fingerprint": "44935109dc9d",
+  "frozen_at": "2026-12-08T08:10:52+00:00",
+  "holdout_start": "2026-12-05",
+  "fingerprint": "1567ee9e8e74",
   "universe_mode": "dynamic"
 }
