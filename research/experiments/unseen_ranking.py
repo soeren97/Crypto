@@ -44,8 +44,7 @@ def build_coins(h, cfg: dict) -> dict:
     data_dir = harness.MAIN_DATA
     uni = json.loads((data_dir / "universe.json").read_text(encoding="utf-8"))
     quote = cfg["data_quote"]
-    suffix = f"{quote}_1d.csv"
-    bases = sorted(f.name[: -len(suffix)] for f in data_dir.glob(f"*{suffix}"))
+    bases = sorted(harness.candle_files(data_dir, f"{quote}_1d"))  # pickles (Dec 2026) or the old CSVs
     known = set(bases) | set(uni.get("excluded", {}))
     cands = set(uni["candidates"])
     excluded, unseen, first, days = {}, [], {}, {}

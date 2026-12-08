@@ -43,7 +43,7 @@ def build_unseen(h, cfg: dict) -> dict:
     quote = cfg["data_quote"]
     real = json.loads((harness.MAIN_DATA / "universe.json").read_text(encoding="utf-8"))
     cands = set(real["candidates"])
-    syms = sorted(p.name[: -len("_1d.csv")] for p in harness.MAIN_DATA.glob(f"*{quote}_1d.csv"))
+    syms = sorted(f"{b}{quote}" for b in harness.candle_files(harness.MAIN_DATA, f"{quote}_1d"))  # pickle or CSV
     # all_bases for the leveraged-token test: every archived pair, i.e. the scanned files plus the
     # ones build_candidates excluded without downloading (leveraged / pegged)
     bases = {s[: -len(quote)] for s in syms} | set(real["excluded"])

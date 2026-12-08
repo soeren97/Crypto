@@ -1,6 +1,6 @@
 """Download intraday Binance spot candles for the coins in data/intraday_4h (research only).
 
-    python research/experiments/fetch_bars.py 1h        # -> <main checkout>/data/intraday_1h/<BASE>USDT_1h.csv
+    python research/experiments/fetch_bars.py 1h        # -> <main checkout>/data/intraday_1h/<BASE>USDT_1h.csv (CSV)
 
 Same public endpoint and HTTP helper as the bot (cryptobot.data._get). Starts at each coin's first 4-hour
 bar, stops before the holdout (2026-12-02). Files are written atomically; finished files are skipped,
@@ -44,14 +44,14 @@ def fetch(base: str, interval: str, start: pd.Timestamp) -> pd.DataFrame:
 def main(interval: str) -> None:
     out_dir = st.MAIN_DATA / f"intraday_{interval}"
     out_dir.mkdir(exist_ok=True)
-    src = sorted((st.MAIN_DATA / "intraday_4h").glob("*USDT_4h.csv"))
+    src = list(st.harness.candle_files(st.MAIN_DATA / "intraday_4h", "USDT_4h").items())  # pickle or CSV
 
-    def one(i: int, p: Path) -> None:
-        base = p.name[: -len("USDT_4h.csv")]
+    def one(i: int, item: tuple[str, Path]) -> None:
+        base, p = item
         dest = out_dir / f"{base}USDT_{interval}.csv"
         if dest.exists():
             return
-        first = pd.read_csv(p, usecols=["time"], nrows=1, parse_dates=["time"])["time"].iloc[0]
+        first = st.harness.read_candles(p).index[0]
         df = fetch(base, interval, first)
         tmp = dest.with_suffix(".tmp")
         df.to_csv(tmp, index=False)
@@ -60,7 +60,7 @@ def main(interval: str) -> None:
               + (f" {df['time'].iloc[0]} -> {df['time'].iloc[-1]}" if len(df) else " (none)"), flush=True)
 
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for f in [pool.submit(one, i, p) for i, p in enumerate(src, 1)]:
+        for f in [pool.submit(one, i, item) for i, item in enumerate(src, 1)]:
             f.result()
 
 

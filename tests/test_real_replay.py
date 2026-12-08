@@ -41,6 +41,11 @@ START, END = "2021-08-15", "2021-11-20"   # a rally with stop-outs, then the Nov
 LOOKBACK = 500                            # days of history before START given to both sides
 
 
+def since_on(panel, since):
+    """What the loader returns with live.history_days: only the rows from `since` on."""
+    return panel if since is None else {k: v.loc[v.index >= since] for k, v in panel.items()}
+
+
 def replay(panel, cfg, params, first, last):
     """Trader.run_once for each day in [first, last); returns {fill day index: (equity, orders, fees)} and alerts."""
     coins = list(panel["close"].columns)
@@ -64,9 +69,9 @@ def replay(panel, cfg, params, first, last):
     with tempfile.TemporaryDirectory() as tmp, \
             mock.patch.dict(os.environ, env, clear=True), \
             mock.patch.object(trader_mod, "STATE_DIR", Path(tmp)), \
-            mock.patch.object(trader_mod, "load_panel", lambda c, update=True: {k: v.iloc[: today["t"] + 1] for k, v in panel.items()}), \
+            mock.patch.object(trader_mod, "load_panel", lambda c, update=True, since=None: since_on({k: v.iloc[: today["t"] + 1] for k, v in panel.items()}, since)), \
             mock.patch.object(trader_mod, "active_params", lambda c: (dict(params), {"fitted_at": "x"})), \
-            mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p: None), \
+            mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p, *a: None), mock.patch.object(trader_mod.Trader, "_refit_reason", lambda self: None), \
             mock.patch.object(trader_mod, "make_broker", lambda c: ReplayBroker(c)), \
             mock.patch.object(trader_mod.alerts, "send", lambda level, title, *a, **k: alerts.append((today["t"], title))):
         bot = trader_mod.Trader(cfg)
@@ -189,9 +194,9 @@ def replay_tranches(books, cfg, params, first, last):
             fills[now["h"]][now["t"] + 1] = out[2]
             return out
 
-    def view(c, update=True, common_end=False):
+    def view(c, update=True, common_end=False, since=None):
         t, h = now["t"], now["h"]
-        return {k: {f: v.iloc[: (t + 1 if k <= h else t)] for f, v in b.items()} for k, b in books.items()}
+        return {k: since_on({f: v.iloc[: (t + 1 if k <= h else t)] for f, v in b.items()}, since) for k, b in books.items()}
 
     logging.getLogger("cryptobot").addHandler(logging.NullHandler())
     r = float(cfg.get("cash_yield", 0.0)) / 365
@@ -202,7 +207,7 @@ def replay_tranches(books, cfg, params, first, last):
             mock.patch.object(trader_mod, "STATE_DIR", Path(tmp)), \
             mock.patch.object(trader_mod, "load_method_panels", view), \
             mock.patch.object(trader_mod, "active_params", lambda c: (dict(params), {"fitted_at": "x"})), \
-            mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p: None), \
+            mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p, *a: None), mock.patch.object(trader_mod.Trader, "_refit_reason", lambda self: None), \
             mock.patch.object(trader_mod, "make_broker", lambda c: ReplayBroker(c)), \
             mock.patch.object(trader_mod.alerts, "send", lambda *a, **k: None):
         bot = trader_mod.Trader(cfg)

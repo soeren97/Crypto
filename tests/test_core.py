@@ -182,7 +182,7 @@ class LiveLoopMatchesBacktest(unittest.TestCase):
                 return {c: float(panel["open"][c].iloc[t]) for c in names}
 
         logging.getLogger("cryptobot").addHandler(logging.NullHandler())
-        with tempfile.TemporaryDirectory() as tmp,                 mock.patch.object(trader_mod, "STATE_DIR", Path(tmp)),                 mock.patch.object(trader_mod, "load_panel", lambda c, update=True: {k: v.iloc[: today["t"] + 1] for k, v in panel.items()}),                 mock.patch.object(trader_mod, "active_params", lambda c: (dict(cfg["params"]), {"fitted_at": "x"})),                 mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p: None),                 mock.patch.object(trader_mod, "make_broker", lambda c: ReplayBroker(c)):
+        with tempfile.TemporaryDirectory() as tmp,                 mock.patch.object(trader_mod, "STATE_DIR", Path(tmp)),                 mock.patch.object(trader_mod, "load_panel", lambda c, update=True, **kw: {k: v.iloc[: today["t"] + 1] for k, v in panel.items()}),                 mock.patch.object(trader_mod, "active_params", lambda c: (dict(cfg["params"]), {"fitted_at": "x"})),                 mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p, *a: None), mock.patch.object(trader_mod.Trader, "_refit_reason", lambda self: None),                 mock.patch.object(trader_mod, "make_broker", lambda c: ReplayBroker(c)):
             bot = trader_mod.Trader(cfg)
             bot.clock = lambda: panel["close"].index[today["t"]]
             live_equity = {}

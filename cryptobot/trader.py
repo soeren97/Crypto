@@ -31,7 +31,7 @@ TRADE_LOG_COLUMNS = ["time_utc", "mode", "coin", "side", "quantity", "price", "q
 from .data import load_method_panels, load_panel
 from .optimize import fit
 from .runlock import AlreadyRunning, RunLock
-from .strategy import Engine, compute_signals, impact_factors, return_window
+from .strategy import Engine, _windows, compute_signals, impact_factors, return_window
 from .tranches import tranche_hours
 
 log = logging.getLogger("cryptobot")
@@ -117,6 +117,45 @@ def refit_gate(model: dict, cfg: dict) -> tuple[bool, str]:
     if m["cagr"] < float(gate.get("min_oos_cagr", float("-inf"))):
         problems.append(f"walk-forward growth {m['cagr']:.1%}/yr below {gate['min_oos_cagr']:.0%}")
     return not problems, "; ".join(problems) or "passed"
+
+
+def history_needed(cfg: dict, params: dict) -> int:
+    """Days of candles the newest decision depends on: the longest window of the signals, the
+    risk rules and the universe ranking. Older candles cannot change it."""
+    risk = cfg["risk"]
+    vol = int(risk["vol_window"])
+    return max(max(_windows(params["trend_window"])), max(_windows(params["regime_window"])),
+               max(_windows(params["mom_window"])) + vol,  # momentum is scaled by the volatility of its start day
+               vol + 1, int(risk["min_history_days"]), int(risk.get("corr_window", 90)) + 1,
+               int(cfg.get("universe_volume_days", 90)), 30)  # 30: the turnover median in compute_signals
+
+
+def history_start(cfg: dict, params: dict, books, now: pd.Timestamp) -> pd.Timestamp | None:
+    """First day of candles the trader loads (live.history_days before the oldest day a book
+    still has to process), or None for the whole history (history_days 0)."""
+    days = int(cfg["live"].get("history_days", 0))
+    if days <= 0:
+        return None
+    need = history_needed(cfg, params)
+    if days < need + 30:  # a setting error must not stop the loss limits: load everything instead
+        log.warning("live.history_days is %d, but the signals need %d days of candles plus some slack for "
+                    "missing days; loading the whole history (use at least %d, or 0)", days, need, need + 30)
+        return None
+    # a book that missed days replays them all, and each needs its own full window before it
+    seen = [pd.Timestamp(b["last_candle"]) for _, b in books if b.get("last_candle")]
+    anchor = min(seen + [now.normalize()])
+    return anchor - pd.Timedelta(days=days)
+
+
+def missing_holdings(panels: dict, books) -> list[str]:
+    """Coins a book holds (or has orders in flight for) that have no candle in its panel."""
+    out = []
+    for h, book in books:
+        close = panels[h]["close"]
+        held = set(book["units"]) | {o.get("coin") for o in book.get("pending_orders", []) if isinstance(o, dict)}
+        out += [f"{c} ({int(h):02d}:00)" for c in sorted(c for c in held if c)
+                if c not in close.columns or not close[c].notna().any()]
+    return out
 
 
 def without_unconfirmed_days(panel: dict[str, pd.DataFrame], regime_coin: str) -> dict[str, pd.DataFrame]:
@@ -251,24 +290,33 @@ class Trader:
             for n in notes:
                 self._alert("critical", "Ledger was above the exchange balance", n)
 
-    def _maybe_refit(self, panel) -> None:
-        params, model = active_params(self.cfg)
+    def _refit_reason(self) -> str | None:
+        """Why the model should be recalibrated this cycle, or None. Asked before the candles are
+        loaded, because a recalibration needs the whole history."""
+        _, model = active_params(self.cfg)
         every = int(self.cfg["live"]["refit_days"])
         now = datetime.now(timezone.utc)
         # A rejected attempt counts as an attempt, or the bot would refit every cycle.
         tried = datetime.fromisoformat(self.state["refit_attempted"]) if self.state.get("refit_attempted") else None
         if model is None:
             if tried and (now - tried).days < 1:  # running on default parameters: retry daily
-                return
-            reason = "no fitted model yet"
-        elif every > 0:
+                return None
+            return "no fitted model yet"
+        if every > 0:
             last = max(datetime.fromisoformat(model["fitted_at"]), tried) if tried else datetime.fromisoformat(model["fitted_at"])
             age = (now - last).days
-            if age < every:
-                return
-            reason = f"model is {age} days old"
-        else:
+            return f"model is {age} days old" if age >= every else None
+        return None
+
+    def _maybe_refit(self, panel, reason: str | None = "ask") -> None:
+        """`panel` must hold the whole history whenever a recalibration is due (`reason`, by
+        default asked here)."""
+        if reason == "ask":
+            reason = self._refit_reason()
+        if reason is None:
             return
+        _, model = active_params(self.cfg)
+        now = datetime.now(timezone.utc)
         log.info("%s - recalibrating", reason)
         new = fit(panel, self.cfg, verbose=False, save=False)["model"]
         self.state["refit_attempted"] = now.isoformat(timespec="seconds")  # only once fit finished: a crash retries next cycle
@@ -356,22 +404,35 @@ class Trader:
                 self._alert("critical", f"{n} cycles in a row failed", self.state["last_error"])
             return None
 
+    def _load_panels(self, since) -> dict:
+        """{hour: panel} of candles from `since` on (None: the whole history), updated first."""
+        cfg, regime = self.cfg, self.cfg["regime_coin"]
+        if tranche_hours(cfg) == [0]:
+            return {0: without_unconfirmed_days(load_panel(cfg, update=True, since=since), regime)}
+        # each tranche acts on its own newest closed day (no common end, unlike a backtest)
+        raw = load_method_panels(cfg, update=True, common_end=False, since=since)
+        return {h: without_unconfirmed_days(p if h == 0 else not_yet_closed_dropped(p), regime) for h, p in raw.items()}
+
     def run_once(self) -> dict:
         cfg, st = self.cfg, self.state
         hours = tranche_hours(cfg)
-        regime = cfg["regime_coin"]
-        if hours == [0]:
-            panels = {0: without_unconfirmed_days(load_panel(cfg, update=True), regime)}
-        else:
-            # each tranche acts on its own newest closed day (no common end, unlike a backtest)
-            raw = load_method_panels(cfg, update=True, common_end=False)
-            panels = {h: without_unconfirmed_days(p if h == 0 else not_yet_closed_dropped(p), regime) for h, p in raw.items()}
+        # Only recent candles are loaded (live.history_days), which keeps memory low; the newest
+        # decisions are the same as on the whole history (tests/test_recent_history.py). A
+        # recalibration needs the whole history, so on that cycle everything is loaded.
+        refit = self._refit_reason()
+        since = None if refit else history_start(cfg, active_params(cfg)[0], state_books(st), self.clock())
+        panels = self._load_panels(since)
         self._sync_with_exchange()
+        if since is not None:
+            missing = missing_holdings(panels, state_books(st))
+            if missing:  # cannot happen while the bot runs daily: a held coin always has recent candles
+                log.warning("no recent candles for held coin(s) %s; loading the whole history", ", ".join(missing))
+                panels = self._load_panels(None)
         if hours == [0]:
-            self._maybe_refit(panels[0])
+            self._maybe_refit(panels[0], refit)
         else:  # calibration sees every tranche over the same days, as `fit` does
             end = min(p["close"].index[-1] for p in panels.values())
-            self._maybe_refit({h: {k: v.loc[:end] for k, v in p.items()} for h, p in panels.items()})
+            self._maybe_refit({h: {k: v.loc[:end] for k, v in p.items()} for h, p in panels.items()}, refit)
         params, _ = active_params(cfg)
         books = state_books(st)
         many = len(books) > 1

@@ -473,6 +473,51 @@ Otherwise the old parameters stay, the candidate is saved to `state/model_reject
 raised. The gate uses the walk-forward figures that `fit` already produces; it does not run the full
 `analyze` audit (which writes reports and counts as a research trial).
 
+**Memory.** Each cycle loads only the last `live.history_days` (500) days of candles, counted back from the
+oldest day a book still has to process, instead of the whole history since 2017. The newest decision only
+depends on the last 200 days (the longest moving average, and the history a coin needs before it can be
+bought). Checked on real candles on 8 December 2026: at 65 dates from December 2018 to November 2026 (all
+before the holdout), for each of the three tranches and each of the last five days, 975 decisions in all,
+the target weights from 500 days and from the whole history differed by at most 2.7e-14 (rounding in the
+rolling averages, not bit-identical), and no coin's eligibility changed. `tests/test_recent_history.py`
+repeats this at 6 dates. Not checked: a whole `run` cycle with downloads on real data, and equal decisions
+in the single-tranche and fixed-universe modes (only the configured setup, three tranches and the dynamic
+universe, was compared).
+
+A cycle that recalibrates (every `refit_days`, or while there is no fitted model) loads the whole history,
+and so does one where a held coin has no candle in the window (a warning is logged each time). Measured on
+8 December 2026 on this PC (186 candidate coins, three tranches, no download): an ordinary cycle peaks at
+163 MB (400 MB before this change), and loading takes 3.4 s from pickles (7.1 s from CSV). A recalibrating
+cycle peaks at 400 MB and takes about 22 s. So a server still needs room for 400 MB once every 90 days,
+unless `refit_days` is 0 there and `fit` is run elsewhere, with `model.json` copied across. A
+`history_days` below what the signals need is not refused: the cycle loads everything and logs a warning,
+so the loss limits keep being checked. Set it to 0 to always load everything.
+
+**The price cache** is one pickle file per coin in `data/` (`<COIN>USDT_1d.pkl`, and
+`data/intraday_4h/<COIN>USDT_4h.pkl` for the tranches), which loads faster than CSV. Older checkouts cached
+CSV files: `fetch` writes a pickle next to each one (identical values, checked for all 903 files in December
+2026). While a CSV is there it is kept up to date with its pickle, so the cache takes more room, not less
+(155 MB of pickles next to 192 MB of CSV, December 2026), until the CSVs are deleted.
+
+The research scripts read the pickles too. Those that read candle files themselves (`fetch_bars`,
+`random_universes`, `short_term_sim`, `unseen_coins`, `unseen_ranking`) use `harness.candle_files` and
+`harness.read_candles`, which take either format. Experiment branches and worktrees whose `cryptobot`
+predates the pickles look for the CSVs; the main checkout's `harness.setup` lets their data and tranches
+modules read the pickle when a CSV is missing (`breaker_match`, `rebalance_band`, `target_vol` and
+`tranches_tax` go through it). Checked in December 2026 against a folder holding only the pickles: the old
+loaders of `experiment/tranches`, `experiment/intraday-exits` and `method/tranches-breaker-c`, main's own
+loader, and the scripts' readers returned the same candles as from the CSVs. Not checked: running the
+experiment scripts end to end. So the candle CSVs (`data/*_1d.csv`, `data/intraday_4h/*.csv`) can be
+deleted; keep the 1-hour and 15-minute research bars, the funding and futures files and `fx_USDDKK.csv`,
+which have no pickles. An experiment that updates the cache with CSV-era code would write a CSV and leave
+the pickle stale; experiments load with `update=False`.
+
+A server only needs the pickles: copy those, not the CSVs, and none will be created. A pickle written by one
+pandas version may not load in another, so install the versions pinned in `requirements.txt`. A pickle
+that cannot be read falls back to its CSV. Without one (as on a server) the run stops with an error instead
+of quietly dropping the coin. Copy the pickles again from a machine that can read them, or delete them to
+download the history again (coins that no longer trade are not downloaded again).
+
 **Alerts.** Halts, breaker trips, emergency exits, order problems, ledger corrections, rejected
 recalibrations and `alert_after_failures` failed cycles in a row are appended to `state/alerts.log`.
 To also get them pushed somewhere, set environment variable `CRYPTOBOT_ALERT_URL` to a webhook URL;
@@ -552,4 +597,4 @@ How live orders are protected (tested only against a simulated exchange in `test
 | `research/` | `trials.jsonl` and `freeze.json` – keep these |
 | `research/experiments/` | Write-ups of tested and rejected ideas, and the harness that scored them |
 | `cryptobot/trader.py`, `broker.py`, `alerts.py` | Unattended loop; paper and live execution; alerts |
-| `data/`, `state/`, `reports/` | Price cache (daily candles, `data/intraday_4h/` bars), bot state and logs, audit output |
+| `data/`, `state/`, `reports/` | Price cache (daily candles, `data/intraday_4h/` bars, as pickles), bot state and logs, audit output |

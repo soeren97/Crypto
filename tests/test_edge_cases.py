@@ -307,9 +307,9 @@ class Replay:
             mock.patch.dict(os.environ, env, clear=True),
             mock.patch.object(trader_mod, "STATE_DIR", self.dir),
             mock.patch.object(trader_mod, "MODEL_PATH", self.dir / "model.json"),
-            mock.patch.object(trader_mod, "load_panel", lambda c, update=True: replay._view()),
+            mock.patch.object(trader_mod, "load_panel", lambda c, update=True, **kw: replay._view()),
             mock.patch.object(trader_mod, "active_params", lambda c: (dict(c["params"]), {"fitted_at": "x", "params": c["params"]})),
-            mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p: None),
+            mock.patch.object(trader_mod.Trader, "_maybe_refit", lambda self, p, *a: None), mock.patch.object(trader_mod.Trader, "_refit_reason", lambda self: None),
             mock.patch.object(trader_mod, "make_broker", lambda c: ReplayBroker(c)),
         ]
         for p in self.patches:

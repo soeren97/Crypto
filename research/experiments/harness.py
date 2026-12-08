@@ -21,18 +21,101 @@ Holdout: panels end at the freeze's `holdout_start` (research/freeze.json), so a
 never sees the unseen period, even when data/ already holds later candles. `h.panel()` and
 `h.evaluate()` cut automatically; a panel built another way should go through `h.cut(panel)`.
 Pass `holdout=True` only to measure the frozen method on the unseen period itself.
+
+Candle files: data/ caches candles as pickles (<COIN>USDT_1d.pkl, intraday_4h/<COIN>USDT_4h.pkl) since
+December 2026, and the CSVs they replaced may be gone. A script that reads candle files itself uses
+`candle_files` and `read_candles` (either format). A worktree whose cryptobot predates the pickles still
+looks for the CSVs: `setup` then lets its data and tranches modules treat a missing CSV that has a pickle
+as present and read the pickle instead (`_pickle_compat`). Experiments never update the cache; old code
+that did would write a CSV only, leaving the pickle behind.
 """
 from __future__ import annotations
 
 import copy
 import importlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
+
+class CachePath(Path):
+    """A path in the market-data folder: a missing .csv whose pickle exists counts as present. Given
+    only to modules written for the CSV cache (new code would recreate CSVs it believes exist)."""
+
+    def exists(self, *args, **kwargs) -> bool:
+        return super().exists(*args, **kwargs) or (self.suffix == ".csv" and self.with_suffix(".pkl").exists())
+
+
 # Market data of the main checkout (data/ is gitignored, so a git worktree has none).
 MAIN_DATA = Path(__file__).resolve().parents[2] / "data"
+
+
+def candle_files(directory: str | Path, suffix: str) -> dict[str, Path]:
+    """{name: file} for every "<name><suffix>.pkl" or "<name><suffix>.csv" in `directory`, the pickle
+    when both exist. E.g. candle_files(MAIN_DATA, "USDT_1d") -> {"BTC": .../BTCUSDT_1d.pkl, ...}."""
+    out: dict[str, Path] = {}
+    for ext in (".csv", ".pkl"):  # the pickle wins
+        for f in Path(directory).glob(f"*{suffix}{ext}"):
+            out[f.name[: -len(suffix + ext)]] = f
+    return dict(sorted(out.items()))
+
+
+def read_candles(path: str | Path):
+    """A cached candle file, pickle or CSV (either name works), indexed by its time column ("date" for
+    daily candles, "time" for bars), exactly as cryptobot.data loads it."""
+    import pandas as pd
+    p = Path(path)
+    pkl, csv = p.with_suffix(".pkl"), p.with_suffix(".csv")
+    if pkl.exists():
+        return pd.read_pickle(pkl)
+    col = pd.read_csv(csv, nrows=0).columns[0]
+    return pd.read_csv(csv, parse_dates=[col]).set_index(col)
+
+
+def _read_csv_or_pickle(path, *args, **kwargs):
+    """pandas.read_csv for code written before the pickles: a missing candle CSV is read from its
+    pickle, in the shape read_csv would give (time column first, default index)."""
+    import pandas as pd
+    p = Path(path) if isinstance(path, (str, os.PathLike)) else None
+    if p is None or p.suffix != ".csv" or os.path.exists(p) or not os.path.exists(p.with_suffix(".pkl")):
+        return pd.read_csv(path, *args, **kwargs)
+    unknown = set(kwargs) - {"parse_dates", "usecols", "nrows", "index_col"}
+    if args or unknown:
+        raise TypeError(f"{p.name} exists only as a pickle; read_csv arguments {sorted(unknown) or args} have no stand-in")
+    df = pd.read_pickle(p.with_suffix(".pkl")).reset_index()  # dates are stored parsed: parse_dates is moot
+    if kwargs.get("usecols") is not None:
+        df = df[list(kwargs["usecols"])]
+    if kwargs.get("nrows") is not None:
+        df = df.iloc[: int(kwargs["nrows"])].copy()
+    col = kwargs.get("index_col")
+    if col is not None and col is not False:
+        df = df.set_index(df.columns[col] if isinstance(col, int) else col)
+    return df
+
+
+class _PandasReadingPickles:
+    """Stands in for `pd` in an old module: everything is pandas, except read_csv."""
+    read_csv = staticmethod(_read_csv_or_pickle)
+
+    def __getattr__(self, name):
+        import pandas
+        return getattr(pandas, name)
+
+
+def _pickle_compat(*modules) -> None:
+    """Lets modules written for the CSV cache read the pickle cache (see the module docstring)."""
+    import pandas
+    for mod in modules:
+        if mod is None:
+            continue
+        if getattr(mod, "pd", None) is pandas:
+            mod.pd = _PandasReadingPickles()
+        if getattr(mod, "Path", None) is Path:
+            mod.Path = CachePath  # Path(dir) / name then keeps the CSV-or-pickle exists()
+        if isinstance(getattr(mod, "DATA_DIR", None), Path):
+            mod.DATA_DIR = CachePath(mod.DATA_DIR)
 FREEZE = Path(__file__).resolve().parents[2] / "research" / "freeze.json"
 
 
@@ -69,7 +152,11 @@ class H:
                 mod.DATA_DIR = MAIN_DATA
         if hasattr(self.universe, "UNIVERSE_PATH"):
             self.universe.UNIVERSE_PATH = MAIN_DATA / "universe.json"
-        print(f"[harness] cryptobot from {pkg}; data from {MAIN_DATA}", flush=True)
+        old = not hasattr(self.data, "_read_cache")  # cryptobot from before the pickle cache
+        if old:
+            _pickle_compat(self.data, self.tranches)
+        print(f"[harness] cryptobot from {pkg}; data from {MAIN_DATA}"
+              + ("; CSV-era code: reads the pickles in place of missing CSVs" if old else ""), flush=True)
         self._panels: dict = {}
 
     def cfg(self) -> dict:

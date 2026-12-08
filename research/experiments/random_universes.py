@@ -66,13 +66,13 @@ def _setup():
 
 def _pool_b_panel(h, cfg, index):
     """Every usable coin in data/: the exclusions and gap splits of universe.build_candidates."""
+    import harness  # on sys.path since _setup
     quote = cfg["data_quote"]
-    files = sorted(h.data.DATA_DIR.glob(f"*{quote}_1d.csv"))
-    bases = {f.name[: -len(f"{quote}_1d.csv")] for f in files}
+    files = harness.candle_files(h.data.DATA_DIR, f"{quote}_1d")  # pickles (Dec 2026) or the old CSVs
+    bases = set(files)
     frames = {}
-    for f in files:
-        base = f.name[: -len(f"{quote}_1d.csv")]
-        df = pd.read_csv(f, parse_dates=["date"]).set_index("date")
+    for base, f in files.items():
+        df = harness.read_candles(f)
         if h.universe.exclusion_reason(base, bases, df):
             continue
         frames.update(h.universe.split_at_gaps(df, base))

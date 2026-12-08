@@ -297,7 +297,7 @@ class TraderHarness(unittest.TestCase):
             mock.patch.dict(os.environ, env, clear=True),
             mock.patch.object(trader_mod, "STATE_DIR", self.dir),
             mock.patch.object(trader_mod, "MODEL_PATH", self.dir / "model.json"),
-            mock.patch.object(trader_mod, "load_panel", lambda c, update=True: {k: v.iloc[: self.t + 1] for k, v in self.panel.items()}),
+            mock.patch.object(trader_mod, "load_panel", lambda c, update=True, **kw: {k: v.iloc[: self.t + 1] for k, v in self.panel.items()}),
             mock.patch.object(trader_mod, "active_params", lambda c: (dict(c["params"]), {"fitted_at": "2999-01-01T00:00:00+00:00", "params": c["params"]})),
         ]
         for p in self.patches:
@@ -546,7 +546,7 @@ class Tranches(TraderHarness):
         return cfg
 
     def _books_bot(self, cfg, broker=None):
-        p = mock.patch.object(trader_mod, "load_method_panels", lambda c, update=True, common_end=False:
+        p = mock.patch.object(trader_mod, "load_method_panels", lambda c, update=True, common_end=False, **kw:
                               {h: {k: v.iloc[: self.t + 1] for k, v in self.panel.items()} for h in (0, 8, 16)})
         p.start()
         self.addCleanup(p.stop)
@@ -597,7 +597,7 @@ class Tranches(TraderHarness):
         cut = {h: {k: v.iloc[: self.t + 1].copy() for k, v in self.panel.items()} for h in (0, 8, 16)}
         for v in cut[16].values():
             v.iloc[-1] = np.nan
-        p = mock.patch.object(trader_mod, "load_method_panels", lambda c, update=True, common_end=False: cut)
+        p = mock.patch.object(trader_mod, "load_method_panels", lambda c, update=True, common_end=False, **kw: cut)
         p.start()
         self.addCleanup(p.stop)
         broker = trader_mod.make_broker(cfg)

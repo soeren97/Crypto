@@ -67,10 +67,9 @@ def configure(bar: str) -> None:
 
 def load_bars() -> dict[str, pd.DataFrame]:
     frames = {}
-    suffix = f"USDT_{BAR}.csv"
-    for p in sorted(BAR_DIR.glob("*" + suffix)):
-        base = p.name[: -len(suffix)]
-        df = pd.read_csv(p, parse_dates=["time"]).set_index("time")
+    # 4-hour bars are pickles since Dec 2026; the 1-hour and 15-minute research bars stay CSV
+    for base, p in harness.candle_files(BAR_DIR, f"USDT_{BAR}").items():
+        df = harness.read_candles(p)
         df = df[~df.index.duplicated()]
         frames[base] = df[df.index < CUTOFF]
     idx = pd.date_range(min(f.index[0] for f in frames.values()), CUTOFF - pd.Timedelta(FREQ), freq=FREQ)

@@ -8,7 +8,8 @@ from .config import MODEL_PATH, active_params, load_config
 
 
 def cmd_fetch(cfg, args):
-    from .data import load_method_panels
+    from .data import convert_cache, load_method_panels
+    convert_cache(cfg, verbose=True)  # old CSV caches get a pickle (the CSVs stay)
     print("Updating price history...")
     load_method_panels(cfg, update=True, verbose=True, workers=8)
 

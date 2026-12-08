@@ -142,6 +142,10 @@ DEFAULTS: dict = {
         "trade_quote": "USDT",         # quote currency orders are placed in (e.g. USDC or EUR)
         "poll_minutes": 30,
         "refit_days": 90,              # recalibrate the model this often (0 = never)
+        # Days of candles each cycle loads (0 = the whole history). The newest decisions only
+        # depend on the last ~200 days, so this saves memory without changing them; a cycle
+        # that recalibrates loads everything. tests/test_recent_history.py checks the equality.
+        "history_days": 500,
         # A recalibrated model replaces model.json only if its walk-forward check
         # clears these bars; otherwise the old parameters stay and an alert is raised.
         "refit_gate": {"min_oos_sharpe": 0.8, "max_oos_drawdown": 0.25, "min_oos_cagr": 0.0},
