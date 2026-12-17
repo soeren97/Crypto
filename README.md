@@ -1,11 +1,31 @@
 # cryptobot
 
-A rule-based crypto trader that runs unattended, plus tools that audit its own method.
-No AI or machine learning: every decision is plain arithmetic on past prices that you can read in
-[cryptobot/strategy.py](cryptobot/strategy.py).
+A rule-based crypto trader that runs unattended — and, more to the point, a harness for testing
+whether a trading rule is real or just fitted to the past.
 
-**It starts in paper mode** (simulated money, real prices). Nothing touches a real account until you
-deliberately switch it on.
+The interesting part isn't the returns. It's the audit: every idea is declared in writing before
+any number is seen, tested against a frozen holdout with a fixed baseline, and counted as one of
+the trials. Ideas that fail are written up as carefully as the one that passed. 118 attempts are
+counted; the deflated Sharpe ratio, which corrects for how many things were tried, is the number
+that matters.
+
+The method itself is plain arithmetic on past prices — no machine learning — and readable in
+[cryptobot/strategy.py](cryptobot/strategy.py). It starts in paper mode (simulated money, real
+prices); nothing touches a real account until you switch it on.
+
+The audit also runs on a Claude Code workflow: project skills (`experiment`, `freeze`,
+`count-trials`) and rules in [CLAUDE.md](CLAUDE.md) that enforce declare-first, branch-per-experiment
+and trial counting on the agent doing the work.
+
+- **Headline:** walk-forward Sharpe 1.72, worst drawdown 12.9%, 118 trials counted
+- **Method:** trend filter, momentum ranking, vol-targeted sizing, trailing stop
+- **Tests:** `python -m unittest discover -s tests`
+- **Data:** public Binance candles; nothing is committed
+
+
+
+The rest of this file is the log: the model, the adopt/reject decisions, and what was tried and
+rejected.
 
 ## Quick start
 
